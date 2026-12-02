@@ -3,7 +3,7 @@
             EXPORT  InitSDTbl,OSSSLOTINT,RBVSLOTINT,SIntInstall,SIntRemove,SlotInt
             EXPORT  SlotIntCommon
 
-            SECTION "SlotInterrupts",CODE
+            SECTION "SlotInterrupts",CODE,ALIGN[16]
 
 SINTCORE:
             cmpi.w  #6,(4,A0)
@@ -135,6 +135,5 @@ InitSDTbl:
             rts
 InitSPTbl:
             rts
-            ds.b    10
 
             EVEN

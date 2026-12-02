@@ -4,7 +4,7 @@
 
             IMPORT  CLISTENER,DOIMAGEDATA
 
-            SECTION "ATBoot_NewProto",CODE
+            SECTION "ATBoot_NewProto",CODE,ALIGN[2]                ; module of a linked resource: no gap
 
 BootStorage:
             movea.l (SP)+,A0

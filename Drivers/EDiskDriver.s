@@ -4,7 +4,7 @@
 
             IMPORT  BaseOfROM,RsrcEntryDRVR_m16511
 
-            SECTION "EDiskDriver",CODE
+            SECTION "EDiskDriver",CODE,ALIGN[16]
 
 RsrcEntryDRVR_51:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'DRVR' 51 ".EDisk" (2500 bytes) - Combo mask
@@ -931,6 +931,5 @@ HeaderTemplate:
             dc.w    $FFFF,$FFFF,$FFFF,$FFFF,$FFFF,$FFFF,$FFFF,$FFFF
             dc.w    $FFFF,$FFFF,$FFFF,$FFFF,$FFFF,$FFFF,$FFFF,$FFFF
             dc.w    $FFFF,$FFFF,$FFFF,$FFFF,$FFFF,$FFFF,$FFFF,$FFFE
-            ds.b    4
 
             EVEN

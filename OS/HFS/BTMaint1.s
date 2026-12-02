@@ -5,7 +5,7 @@
             IMPORT  BTAlloc,DeleteRec,GetNode,GetNodeSiz,GetRecA,InitNode
             IMPORT  InsertRec,LocRec,LocTPR,RelNode,SearchNode
 
-            SECTION "BTMaint1",CODE
+            SECTION "BTMaint1",CODE,ALIGN[16]
 
 BTMAINT1:
 ROTATELT:
@@ -264,6 +264,5 @@ RotRecLt:
             tst.w   D0
             movem.l (SP)+,A2-A3
             rts
-            ds.b    8
 
             EVEN

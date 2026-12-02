@@ -4,7 +4,7 @@
 
             IMPORT  AllocTempMem,FreeTempMem,FindKeyedNode,FindSubtest
 
-            SECTION "TestController",CODE
+            SECTION "TestController",CODE,ALIGN[16]
 
 FindTest:
             link.w  A6,#0
@@ -111,6 +111,5 @@ DoTest:
             movem.l (-$24,A6),D4-D7/A3-A4
             unlk    A6
             rts
-            ds.b    12
 
             EVEN

@@ -17,7 +17,7 @@
             IMPORT  SoundInitPatch,StartSDeclMgr,StartTest1,SysErrInitPatch,TEGlobalInit,ValidatePRAM
             IMPORT  WhichCPUPatch,MyBoot
 
-            SECTION "StartInit",CODE
+            SECTION "StartInit",CODE,ALIGN[16]
 
 ResetEntry:
             jmp     StartBoot
@@ -55,7 +55,7 @@ StartBoot:
             move    #$2700,SR
             lea     DisableMMUPatchReturn,A6
             bra.w   DisableMMUPatch
-            ds.b    4
+            CNOP    0,16
 DisableMMUPatchReturn:
             reset
             BSR6    JumpIntoROM                     ; Init the hardware
@@ -252,7 +252,7 @@ EDISKPATCH2:
             rts
 .L1:
             dc.b    6,'.EDisk'
-            ds.b    217
+            ds.b    9
 JmpTblInit:
             move.l  A0,D0
 JmpTbl2:
@@ -281,7 +281,7 @@ CompBootStack:
             subi.w  #$400,D0
             movea.l D0,A0
             rts
-            ds.b    10
+            CNOP    0,16
 SetUpSysAppZone:
             lea     SysHeap,A0
             move.b  MMFlags,-(SP)
@@ -353,7 +353,7 @@ InitShutdownMgr:
             clr.w   -(SP)
             _ShutDown
             rts
-            ds.b    10
+            CNOP    0,16
 InitHiMemGlobals:
             move.w  #$FFFF,PWMValue
             movea.l BufPtr,A0
@@ -443,7 +443,7 @@ InitGlobalVars:
             clr.w   (A0)
             clr.l   LockMemCT
             rts
-            ds.b    8
+            CNOP    0,16
 SwitchGoodies:
             dc.w    $0400,$0400,$0E00,$1000,$0B80,$0026,$0BAE,$0052
             dc.w    $0376,$0002,$0384,$0002,$0352,$0004,$02F8,$0002
@@ -467,7 +467,7 @@ InitSwitcherTable:
             _BlockMove
             move.l  A1,SwitcherTPtr
             rts
-            ds.b    12
+            CNOP    0,16
 GetPRAM:
             _InitUtil
             moveq   #0,D1
@@ -523,7 +523,7 @@ WhichBoard:
             move.b  ($12,A1),D7
             swap    D7
             rts
-            ds.b    4
+            CNOP    0,16
 SetUpTimeK:
             move.l  Lev1AutoVector,-(SP)
             move    SR,-(SP)
@@ -582,7 +582,6 @@ TimingTable:
             ds.b    14
 RunDiags:
             BigJmp  StartTest1,A0
-            ds.b    30
 STARTTESTFLAGS:
             ds.b    8
 SetupHWBases:
@@ -601,7 +600,6 @@ SetupHWBases:
             bra.b   .loop
 .exit:
             bra.l   SetupMiscSCSI
-            ds.b    20
 .BaseInitTable:
             dc.w    VIA1Exists,VIA
             dc.w    SCCRdExists,SCCRd
@@ -616,7 +614,6 @@ SetupHWBases:
             ds.b    4
 InitSCSI:
             bra.l   INITSCSIHW
-            ds.b    26
 InitIWM:
             btst    #IWMExists,(AddrMapFlags+3).w   ; TestFor IWMExists
             beq.b   .ExitInitIWM
@@ -641,7 +638,7 @@ InitIWM:
             tst.b   (q6L,A0)
 .ExitInitIWM:
             rts
-            ds.b    10
+            CNOP    0,16
 SCCInitTbl:
             dc.w    $09C0,$0940,$044C,$0200,$03C0,$0F00,$0010,$0010
             dc.w    $0100,$0980,$044C,$03C0,$0F00,$0010,$0010,$0100
@@ -669,7 +666,7 @@ sub_40800A54:
 .L2:
             dbra    D1,.L1
             rts
-            ds.b    12
+            CNOP    0,16
 ConfigureRAM:
             movea.l (SP)+,SP
             move.l  (4,A6),D3
@@ -705,7 +702,6 @@ ConfigureRAM:
             suba.l  A6,A2
             move.l  A2,(-8,A6)
             rts
-            ds.b    288
 InitVidGlobals:
             rts
             dc.w    $4E75
@@ -783,7 +779,7 @@ OpensDrvr:
             lea     ($118,SP),SP
             movea.l (SP)+,A2
             rts
-            ds.b    12
+            CNOP    0,16
 OpnVidDeflt:
             movea.l A0,A2
             subq.w  #2,SP
@@ -807,7 +803,7 @@ OpnVidDeflt:
             bsr.w   InitVidDeflt
 .L1:
             rts
-            ds.b    14
+            CNOP    0,16
 InitVidDeflt:
             movem.l D1-D2/A0-A1,-(SP)
             clr.l   -(SP)
@@ -827,7 +823,7 @@ InitVidDeflt:
             movem.l (SP)+,D1-D2/A0-A1
             moveq   #0,D0
             rts
-            ds.b    4
+            CNOP    0,16
 AddVidDevice:
             movem.l D1-D2/A0-A3,-(SP)
             move.w  ($18,A1),D1
@@ -855,7 +851,7 @@ AddVidDevice:
             movem.l (SP)+,D1-D2/A0-A3
             moveq   #0,D0
             rts
-            ds.b    10
+            CNOP    0,16
 GetDefVidMode:
             move.l  (4,A0),-(SP)
             move.b  ($32,A0),-(SP)
@@ -885,7 +881,7 @@ GetDefVidMode:
             move.b  (SP)+,($32,A0)
             move.l  (SP)+,(4,A0)
             rts
-            ds.b    8
+            CNOP    0,16
 InitDefGamma:
             link.w  A6,#-$4C
             movem.l A2-A3,-(SP)
@@ -966,7 +962,7 @@ InitDefGamma:
             movem.l (SP)+,A2-A3
             unlk    A6
             rts
-            ds.b    14
+            CNOP    0,16
 InitDummyScreen:
             moveq   #$20,D0
             move.w  D0,ColLines
@@ -1027,7 +1023,7 @@ InitDummyScreen:
             move.l  D1,(A0)+
             clr.l   (A0)+
             rts
-            ds.b    8
+            CNOP    0,16
 FROVideo:
             movea.l A0,A1
             link.w  A6,#-$38
@@ -1162,7 +1158,7 @@ InitMemMgr:
             clr.w   MMDefFlags
             BigJsr  InitMemVect,A0
             rts
-            ds.b    8
+            CNOP    0,16
 InitRsrcMgr:
             st      SysMap
             clr.l   TopMapHndl
@@ -1191,10 +1187,10 @@ InitSlots:
             bra.w   Critical
 .L1:
             rts
-            ds.b    12
+            CNOP    0,16
 GOOFYDoEject:
             BigJmp  DoEject,A0
-            ds.b    6
+            CNOP    0,16
 PATCHSPACE2:
 OPENNETBOOTPATCH:
             bsr.l   INSTALLSONYDRIVERPATCH
@@ -1242,7 +1238,7 @@ InitEgretPatch:
             move.l  A0,($644).w
 .L2:
             jmp     EgretPatchCont
-            ds.b    4
+            CNOP    0,16
 INITEGRETPATCH1:
             bsr.l   PowerMngr
             jsr     CheckForEgret
@@ -1273,6 +1269,5 @@ CheckForEgret:
             cmpi.b  #$20,D0
 .L1:
             rts
-            ds.b    22
 
             EVEN

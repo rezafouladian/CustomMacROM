@@ -5,7 +5,7 @@
 
             IMPORT  DequeueTrap,QStuff
 
-            SECTION "VerticalRetraceMgr",CODE
+            SECTION "VerticalRetraceMgr",CODE,ALIGN[16]
 
 VBLCore:
 VInstall:

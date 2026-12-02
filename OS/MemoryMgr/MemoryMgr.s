@@ -20,7 +20,7 @@
             IMPORT  a24GetSize,a24MakeBkF,a24PurgeHeap,a32EH,a32FreeBk,a32MakeBkF
             IMPORT  a32PurgeHeap
 
-            SECTION "MemoryMgr",CODE
+            SECTION "MemoryMgr",CODE,ALIGN[16]
 
 Heap:
             dc.w    0,$CD06,0,$CD2C,0,$CD5E,0,$CD5E

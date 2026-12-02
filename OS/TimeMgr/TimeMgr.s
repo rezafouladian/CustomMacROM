@@ -2,7 +2,7 @@
 
             EXPORT  InitTimeMgr,InsTime,PrimeTime,TimeMgr
 
-            SECTION "TimeMgr",CODE
+            SECTION "TimeMgr",CODE,ALIGN[16]
 
 TimeMgr:
 RmvTime:
@@ -235,6 +235,5 @@ InitTimeMgr:
             move    (SP)+,SR
             movem.l (SP)+,D0-D5/A0-A4
             rts
-            ds.b    6
 
             EVEN

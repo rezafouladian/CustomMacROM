@@ -2,7 +2,7 @@
 
             EXPORT  CMDDONEPATCH,DSHOOKPATCH
 
-            SECTION "FileMgrPatch",CODE
+            SECTION "FileMgrPatch",CODE,ALIGN[16]
 
 FILEMGRPATCH:
 CMDDONEPATCH:
@@ -29,6 +29,5 @@ DSHOOKPATCH:
             jsr     ([$6F4.w])
             move.l  (SP)+,D1
             jmp     ($B00).w
-            ds.b    1978
 
             EVEN

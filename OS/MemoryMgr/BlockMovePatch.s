@@ -4,7 +4,7 @@
 
             IMPORT  BMEXIT16,BMMOVELONGS,BMOVERLAP,BMVERYSHORT,FlushCRangeForBM
 
-            SECTION "BlockMovePatch",CODE
+            SECTION "BlockMovePatch",CODE,ALIGN[16]
 
 BLOCKMOVEPATCH:
 BlockMove68040:
@@ -76,6 +76,5 @@ Loop16:
             bge.b   Loop16
             mc68030
             bra.l   BMEXIT16
-            ds.b    1886
 
             EVEN

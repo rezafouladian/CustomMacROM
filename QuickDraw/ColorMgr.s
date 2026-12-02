@@ -1,6 +1,6 @@
 UpdatePixMap:
             rts
-            ds.b    14
+            CNOP    0,16
 MakeITable:
             link.w  A6,#-$16
             movem.l D3-D7/A2-A5,-(SP)
@@ -452,7 +452,7 @@ MAKEGRAYITAB:
             adda.w  D6,A2
             dbra    D1,.L10
             rts
-            ds.b    12
+            CNOP    0,16
 ITabMatch:
             link.w  A6,#-$A
             move.l  A2,-(SP)
@@ -565,7 +565,7 @@ ITabMatch:
             movea.l (SP)+,A2
             unlk    A6
             rtd     #8
-            ds.b    10
+            CNOP    0,16
 COLORTHING2INDEX:
             link.w  A6,#-4
             clr.l   -(SP)
@@ -691,7 +691,7 @@ Index2Color:
             move.b  D0,(A0)
             move.b  D0,(1,A0)
             bra.b   .L1
-            ds.b    6
+            CNOP    0,16
 InvertColor:
             move.l  A2,-(SP)
             movea.l ([TheGDevice.w]),A2
@@ -722,7 +722,7 @@ InvertColor:
             not.w   (A0)+
             not.w   (A0)
             bra.b   .L2
-            ds.b    14
+            CNOP    0,16
 RGBForeColor:
             moveq   #$50,D0
             moveq   #$24,D1
@@ -816,7 +816,7 @@ GetBackColor:
             moveq   #$54,D0
             moveq   #$2A,D1
             bra.b   GetForeColor.L1
-            ds.b    8
+            CNOP    0,16
 RealColor:
             link.w  A6,#-6
             clr.b   ($C,A6)
@@ -844,7 +844,7 @@ RealColor:
 .L1:
             unlk    A6
             rtd     #4
-            ds.b    12
+            CNOP    0,16
 SetEntries:
             link.w  A6,#-$28
             movem.l D3/A2,-(SP)
@@ -944,7 +944,7 @@ SetEntries:
 .L14:
             move.w  D0,QDErr
             bra.b   .L12
-            ds.b    10
+            CNOP    0,16
 RestoreEntries:
             link.w  A6,#-$28
             movem.l D3/A2-A3,-(SP)
@@ -1138,7 +1138,7 @@ ReserveEntry:
             jsr     ([$16A0.w])
             move.l  (SP)+,(A0)
             rtd     #4
-            ds.b    6
+            CNOP    0,16
 SetClientID:
             movea.l ([TheGDevice.w]),A0
             move.w  (4,SP),(2,A0)
@@ -1182,7 +1182,7 @@ AddComp:
             move.l  D1,(A0)
 .L1:
             jmp     (D2.l)
-            ds.b    4
+            CNOP    0,16
 DelSearch:
             move.l  (4,SP),D1
             movea.l ([TheGDevice.w]),A1
@@ -1203,7 +1203,7 @@ DelSearch:
             _DisposHandle
 .L3:
             rtd     #4
-            ds.b    4
+            CNOP    0,16
 DelComp:
             move.l  (4,SP),D1
             movea.l ([TheGDevice.w]),A1
@@ -1224,7 +1224,7 @@ DelComp:
             _DisposHandle
 .L3:
             rtd     #4
-            ds.b    4
+            CNOP    0,16
 GetSubTable:
             link.w  A6,#-$C
             movem.l D3/A2,-(SP)
@@ -1275,12 +1275,12 @@ GetSubTable:
             movem.l (SP)+,D3/A2
             unlk    A6
             rtd     #$A
-            ds.b    12
+            CNOP    0,16
 QDError:
             move.w  QDErr,(4,SP)
             clr.w   QDErr
             rts
-            ds.b    4
+            CNOP    0,16
 DELTARGB:
             link.w  A6,#0
             movem.l D0-D1/A0-A1,-(SP)
@@ -1485,4 +1485,4 @@ sub_4083CDBE:
             suba.l  A0,A0
 .L3:
             rtd     #2
-            ds.b    4
+            CNOP    0,16

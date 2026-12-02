@@ -12,7 +12,7 @@
             IMPORT  A24ACTUALSPATCH,A24MAXLIMITPATCH,A24SETSIZEPATCH,A32ACTUALSPATCH,A32MAXLIMITPATCH,A32SETSIZEPATCH
             IMPORT  DerefHandlePatch,V24PURGESPACEPATCH,V32PURGESPACEPATCH,ZoneCheckPatch
 
-            SECTION "MemoryMgrInternal",CODE
+            SECTION "MemoryMgrInternal",CODE,ALIGN[16]
 
 HeapGuts:
 ZCBUSERRHANDLER:
@@ -1086,10 +1086,8 @@ ToMaxLimit:
             sub.l   DefltStack,D2
 A24MAXLIMIT:
             bra.l   A24MAXLIMITPATCH
-            ds.b    20
 A32MAXLIMIT:
             bra.l   A32MAXLIMITPATCH
-            ds.b    16
 A24ZONEADJUSTEND:
             movem.l D0/A0/A2-A3,-(SP)
             movea.l A0,A3
@@ -1175,10 +1173,8 @@ a32GrowZone:
             rts
 A24ACTUALS:
             bra.l   A24ACTUALSPATCH
-            ds.b    14
 A32ACTUALS:
             bra.l   A32ACTUALSPATCH
-            ds.b    18
 a24GetSize:
             move.l  D1,-(SP)
             subq.l  #8,A0
@@ -2059,6 +2055,5 @@ StdGZ:
             move.l  D2,-(SP)
             rts
 MEMMGREND:
-            ds.b    10
 
             EVEN

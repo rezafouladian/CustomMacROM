@@ -6,7 +6,7 @@
             IMPORT  Glue_NGetTrapAddress_DRVR_49,Glue_PBClose_DRVR_49,Glue_PBControl_DRVR_49,Glue_PBHOpen_DRVR_49,Glue_sNextTypesRsrc_DRVR_49,Glue_sReadDrvrName_DRVR_49
             IMPORT  myExtFSFilter,pdbzero,TestPRam_DRVR_49
 
-            SECTION "NetBoot_C",CODE
+            SECTION "NetBoot_C",CODE,ALIGN[2]                ; module of a linked resource: no gap
 
 rwPRAM:
             link.w  A6,#0

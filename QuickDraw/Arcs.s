@@ -50,7 +50,7 @@ sub_4083BB98:
             move.w  (8,A6),-(SP)
             jsr     ([$1A24.w])
             rts
-            ds.b    8
+            CNOP    0,16
 FrameArc:
             moveq   #0,D0
             bra.b   CallArc
@@ -92,4 +92,4 @@ CallArc:
             movea.l ($14,A0),A0
 .L1:
             jmp     (A0)
-            ds.b    6
+            CNOP    0,16

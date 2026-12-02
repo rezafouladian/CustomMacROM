@@ -81,7 +81,6 @@ Toolbox/PackageMgr
 Toolbox/SexyDate
 Toolbox/FontMgr/FontMgr
 QuickDraw/CQD
-OS/MMU/MMUTablesPad
 Toolbox/SoundMgr/SoundMgr
 Toolbox/SoundMgr/SoundMgrGlue
 Toolbox/SoundMgr/SoundDispatch
@@ -104,21 +103,15 @@ OS/NetBoot/ATBoot/Hash
 OS/NetBoot/ATBoot/ATBootC
 OS/NetBoot/ATBoot/NetBootlmgr
 OS/NetBoot/ATBoot/Libraries
-Resources/Padding/RSRC_3
-Resources/Padding/apad_0
 Resources/MiscROMRsrcs
 Resources/ROMApple2Fonts
-Resources/Padding/RSRC_5
 Drivers/IOP/SWIMIOP
 Drivers/Serial/SerialIOP
 Drivers/IOP/SCCIOP
-Resources/Padding/apad_1
 Drivers/Serial/Serial
 Drivers/Sony/SonyHdr
 Toolbox/WindowMgr/WindowMgrRsrc
 QuickDraw/CQDRsrc
-Resources/Padding/RSRC_4
-Resources/Padding/apad_2
 Toolbox/WindowMgr/StandardWDEF
 Toolbox/WindowMgr/RoundedWDEF
 Toolbox/MenuMgr/StandardMDEF
@@ -186,5 +179,4 @@ Toolbox/InSANE/FP020
 Toolbox/InSANE/ELEMS020
 Toolbox/InSANE/FPHW
 Toolbox/InSANE/HWElemsControl
-Misc/CopyrightFill
 DeclData/DeclData

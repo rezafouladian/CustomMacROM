@@ -4,7 +4,7 @@
             EXPORT  Pack13,Pack14,Pack15,Pack2,Pack3,Pack4
             EXPORT  Pack5,Pack6,Pack7,Pack8,Pack9,PackDispatcher
 
-            SECTION "PackageMgr",CODE
+            SECTION "PackageMgr",CODE,ALIGN[16]
 
 PackDispatcher:
 InitPack:

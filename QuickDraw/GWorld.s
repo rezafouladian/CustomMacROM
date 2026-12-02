@@ -18,7 +18,7 @@ QDEXTDISPATCHER:
             move.w  #$FFCE,D0
             move.w  D0,QDErr
             jmp     (A0)
-            ds.b    12
+            CNOP    0,16
 NEWGWORLD:
             link.w  A6,#-$3E
             movem.l D3-D7/A2-A4,-(SP)
@@ -380,7 +380,7 @@ GETGWORLD:
             movea.l (4,SP),A0
             move.l  TheGDevice,(A0)
             rtd     #8
-            ds.b    12
+            CNOP    0,16
 SETGWORLD:
             movea.l (A5),A0
             move.l  (8,SP),(A0)
@@ -399,7 +399,7 @@ SETGWORLD:
 .L2:
             move.l  A1,TheGDevice
             rtd     #8
-            ds.b    10
+            CNOP    0,16
 DISPOSEGWORLD:
             movea.l (4,SP),A0
             move.w  (6,A0),D0
@@ -436,7 +436,7 @@ DISPOSEGWORLD:
             _DisposHandle
 .L5:
             rtd     #4
-            ds.b    4
+            CNOP    0,16
 GETGWORLDDEVICE:
             movea.l (4,SP),A0
             move.w  (6,A0),D0
@@ -450,7 +450,7 @@ GETGWORLDDEVICE:
             move.l  ($1A,A0),(8,SP)
 .L2:
             rtd     #4
-            ds.b    6
+            CNOP    0,16
 UPDATEGWORLD:
             link.w  A6,#-$66
             movem.l D5-D7/A2-A4,-(SP)
@@ -1215,7 +1215,7 @@ UPDATEGWORLD:
 QDDONE:
             move.b  #1,(8,SP)
             rtd     #4
-            ds.b    6
+            CNOP    0,16
 LOCKPIXELS:
             move.b  #1,(8,SP)
             movea.l ([4.w,SP]),A1
@@ -1235,7 +1235,7 @@ LOCKPIXELS:
             _HLock
 .L2:
             rtd     #4
-            ds.b    8
+            CNOP    0,16
 UNLOCKPIXELS:
             movea.l ([4.w,SP]),A1
             move.w  ($E,A1),D0
@@ -1249,7 +1249,7 @@ UNLOCKPIXELS:
             move.w  #2,($E,A1)
 .L1:
             rtd     #4
-            ds.b    8
+            CNOP    0,16
 PORTCHANGED:
             dc.w    $4E74,$0004
             ds.b    12
@@ -1265,7 +1265,7 @@ CTABCHANGED:
             movea.l ([4.w,SP]),A0
             move.l  D0,(A0)
             rtd     #4
-            ds.b    10
+            CNOP    0,16
 GDEVICECHANGED:
             dc.w    $4E74,$0004
             ds.b    12
@@ -1310,7 +1310,7 @@ GETPIXELSSTATE:
             move.l  D0,(8,SP)
 .L2:
             rtd     #4
-            ds.b    8
+            CNOP    0,16
 SETPIXELSSTATE:
             move.l  (4,SP),D0
             btst    #6,D0
@@ -1340,7 +1340,7 @@ SETPIXELSSTATE:
             move.b  (SP)+,D0
 .L4:
             rtd     #8
-            ds.b    12
+            CNOP    0,16
 GETPIXBASEADDR:
             movea.l ([4.w,SP]),A1
             movea.l (A1),A0
@@ -1369,7 +1369,7 @@ GETPIXBASEADDR:
             movea.l D1,A1
             bne.b   .L4
             bra.b   .L1
-            ds.b    10
+            CNOP    0,16
 NEWSCREENBUFFER:
             clr.b   D0
             bra.b   NewTempScreenBuffer.L1
@@ -1513,7 +1513,7 @@ NewTempScreenBuffer:
             move.l  (-$C,A6),D0
             _DisposHandle
             bra.b   .L8
-            ds.b    4
+            CNOP    0,16
 DISPOSESCREENBUFFER:
             movea.l ([4.w,SP]),A1
             movea.l (A1),A0
@@ -1529,9 +1529,9 @@ DISPOSESCREENBUFFER:
             _DisposHandle
 .L2:
             rtd     #4
-            ds.b    10
+            CNOP    0,16
 OFFSCREENVERSION:
             move.l  #$101,(4,SP)
             rts
-            ds.b    6
+            CNOP    0,16
 QDEXTEND:

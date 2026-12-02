@@ -5,7 +5,7 @@
 
             IMPORT  GetHardwareInfo,GotBusError,InitVIAs,ROMBERRANDVBRRTN
 
-            SECTION "UniversalPatch",CODE
+            SECTION "UniversalPatch",CODE,ALIGN[16]
 
 UNIVERSALPATCH:
 TestForFPU:
@@ -277,6 +277,5 @@ RELOADBERRVBR:
             beq.b   .L3
             BSR6    InitVIAs
             bra.w   ROMBERRANDVBRRTN
-            ds.b    960
 
             EVEN

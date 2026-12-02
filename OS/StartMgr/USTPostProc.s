@@ -124,4 +124,4 @@ NCErrorHandler:
             dbra    D4,.L4
 .L5:
             rts
-            ds.b    4
+            CNOP    0,16

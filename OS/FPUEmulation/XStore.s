@@ -152,4 +152,4 @@ sub_4088E89C:
             move.l  (A1)+,(A0)+
             move.l  (A1),(A0)
             rts
-            ds.b    14
+            CNOP    0,16

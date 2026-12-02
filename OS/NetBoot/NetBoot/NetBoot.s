@@ -4,7 +4,7 @@
 
             IMPORT  BaseOfROM,DOCLOSE,DOOPEN,DOREAD,myGrowZone,RsrcEntryPACK_5
 
-            SECTION "NetBoot",CODE
+            SECTION "NetBoot",CODE,ALIGN[16]
 
 RsrcEntryDRVR_49:
             dc.b    $18,$00,$00,$00,$00,$00,$00,$00 ; Resource 'DRVR' 49 ".netBOOT" (1988 bytes) - Combo mask

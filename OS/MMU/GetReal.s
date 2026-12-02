@@ -1,8 +1,8 @@
             include "Include/ROMHeader.s"
 
-            EXPORT  GetPageDescProc,GETREALPROC
+            EXPORT  GetPageDescProc,GETREALPROC,EDISKPROTECT
 
-            SECTION "GetReal",CODE
+            SECTION "GetReal",CODE,ALIGN[16]
 
 
 GETREALPROC:
@@ -303,7 +303,7 @@ checkLimit:
             cmp.w   D7,D6
 .L2:
             rts
-            ds.b    10
+            CNOP    0,16
 EDISKPROTECT:
             movem.l D2-D4/A2,-(SP)
             link.w  A6,#-$1A
@@ -366,6 +366,5 @@ skipMMUSwap:
             unlk    A6
             movem.l (SP)+,D2-D4/A2
             rts
-            ds.b    128
 
             EVEN

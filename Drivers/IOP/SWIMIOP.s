@@ -4,7 +4,7 @@
 
             IMPORT  BaseOfROM,RsrcEntryRSRC_5
 
-            SECTION "SWIMIOP",CODE
+            SECTION "SWIMIOP",CODE,ALIGN[16]
 
 RsrcEntryiopc_1:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'iopc' 1 (13316 bytes) - Combo mask
@@ -14,7 +14,6 @@ RsrcEntryiopc_1:
             dc.w    1                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            ds.b    12
             dc.l    $C0A00000,$00003410,$000001A4   ; Block header
 Rsrciopc_1:
             dc.b    $58,$00,$7C,$52,$18,$85,$87,$BD,$00,$78,$19,$00,$79,$0D,$00,$7A

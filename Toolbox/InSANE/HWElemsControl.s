@@ -4,7 +4,7 @@
 
             IMPORT  BaseOfROM,RsrcEntryPACK_4
 
-            SECTION "InSANE_HWElems",CODE
+            SECTION "InSANE_HWElems",CODE,ALIGN[16]
 
 ; HWElemsControl.a: PACK 5 SANE elementary functions (FPU)
 

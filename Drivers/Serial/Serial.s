@@ -4,7 +4,7 @@
 
             IMPORT  BaseOfROM,RsrcEntryapad_1
 
-            SECTION "Serial",CODE
+            SECTION "Serial",CODE,ALIGN[16]
 
 RsrcEntrySERD_0:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'SERD' 0 (6180 bytes) - Combo mask
@@ -14,7 +14,6 @@ RsrcEntrySERD_0:
             dc.w    0                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            ds.b    12
             dc.l    $C0A00000,$00001830,$0000017C   ; Block header
 RsrcSERD_0:
             dc.w    $600A,$0000,$5345,$5244,$0000,$0006,$487A,$0074

@@ -8,7 +8,7 @@
             SECTION "Header",CODE[$40800000]
 
 BaseOfROM:
-            dc.l    $420DBFF3                       ; Checksum
+            dc.l    0                               ; Checksum (computed by build/build.sh)
 StartPC:
             dc.l    ResetEntry-BaseOfROM
 ROMVersion:

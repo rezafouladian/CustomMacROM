@@ -6,7 +6,7 @@
 
             IMPORT  Glue_DisposPtr,Glue_NewPtrSysClear,Glue_VInstall,Glue_VRemove,InitPWMControls,InitRegControls,Sleep_Task
 
-            SECTION "Backlight",CODE
+            SECTION "Backlight",CODE,ALIGN[2]                ; module of a linked resource: no gap
 
 DRVROpen:
             link.w  A6,#0

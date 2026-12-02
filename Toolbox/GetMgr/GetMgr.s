@@ -5,7 +5,7 @@
 
             IMPORT  A
 
-            SECTION "GetMgr",CODE
+            SECTION "GetMgr",CODE,ALIGN[16]
 
 GetPattern:
 GMGR:

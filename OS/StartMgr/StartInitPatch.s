@@ -2,13 +2,13 @@
 
             EXPORT  BOOTBLOCKFLUSHPATCH,DisableMMUPatch,DrawBeepScreenPatch,EnableCachesPatch,InitHWRoutines,INITMEMDISPANDSHUTDOWNMGRS
             EXPORT  InitMemMgrPatch,INITSNDNORAM,INSTALLSONYDRIVERPATCH,POWERDWNPTCH,SetupMiscSCSI,SysErrInitPatch
-            EXPORT  WhichCPUPatch
+            EXPORT  WhichCPUPatch,SETUPSCSITIME
 
             IMPORT  BOOTBLOCKFLUSHRETURN,CacheFlush,DrawBeepScreen,DrawBeepScreenReturn,GetHardwareInfo,InitIWM
             IMPORT  InitMemMgr,InitMemoryDispatch,InitSCC,InitSCSI,InitShutdownMgr,InstallFPSP
             IMPORT  INSTALLPRIVTRAP,RdXByte,SysErrInit
 
-            SECTION "StartInitPatch",CODE
+            SECTION "StartInitPatch",CODE,ALIGN[16]
 
 WhichCPUPatch:
             sub.l   D7,D7
@@ -294,6 +294,5 @@ INITSNDNORAM:
             move.b  #$80,($F28,A3)
 .L6:
             RTS6
-            ds.b    694
 
             EVEN

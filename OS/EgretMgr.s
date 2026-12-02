@@ -5,7 +5,7 @@
             IMPORT  CHECKPACKETPATCH,DELAY100PATCH,EGRETPATCHTOO,Error1Handler,GetHardwareInfo,SETTRANSFERPARMSPATCH
             IMPORT  SHIFTREGIRQPATCH
 
-            SECTION "EgretMgr",CODE
+            SECTION "EgretMgr",CODE,ALIGN[16]
 
 EgretMgr:
 InitEgret:
@@ -561,6 +561,5 @@ delay100us:
             tst.b   (A1)
             dbra    D3,.L22
             RTS5
-            ds.b    588
 
             EVEN

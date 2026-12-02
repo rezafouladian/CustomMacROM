@@ -8,7 +8,7 @@
 
             IMPORT  A
 
-            SECTION "DialogMgr",CODE
+            SECTION "DialogMgr",CODE,ALIGN[16]
 
 DMGR:
             dc.w    $000A,$0014,$002A,$0034

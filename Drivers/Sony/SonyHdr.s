@@ -5,6 +5,8 @@
             IMPORT  BaseOfROM,RsrcEntrySERD_0
 
             SECTION "Sony",CODE
+            SECTION "Sony",CODE,ALIGN[16]
+RsrcBase:
 
 RsrcEntryDRVR_4:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'DRVR' 4 ".Sony" (26820 bytes) - Combo mask
@@ -14,7 +16,6 @@ RsrcEntryDRVR_4:
             dc.w    4                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    5,'.Sony'                       ; Name
-            ds.b    7
             dc.l    $C0A00000,$000068D0,$00000174   ; Block header
 RsrcDRVR_4:
             dc.w    $4F00                           ; drvrFlags
@@ -34,11 +35,9 @@ SonyOpen:
 SonyPrime:
             move.l  ($226).w,-(SP)
             rts
-            ds.b    8
 SonyCtl:
             move.l  ($242).w,-(SP)                  ; JControl
             rts
-            ds.b    8
 SonyStatus:
             btst    #0,($DD1).w                     ; TestFor SWIMIOPExists
             beq.w   DiskStatus

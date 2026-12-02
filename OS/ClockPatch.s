@@ -2,7 +2,7 @@
 
             EXPORT  CLKNOMEMPATCH,CLOCKPATCH
 
-            SECTION "ClockPatch",CODE
+            SECTION "ClockPatch",CODE,ALIGN[16]
 
 CLOCKPATCH:
 PRAMIO:
@@ -225,6 +225,5 @@ sub_40884210:
             dbra    D4,.L1
             bset    #0,($400,A1)
             rts
-            ds.b    464
 
             EVEN

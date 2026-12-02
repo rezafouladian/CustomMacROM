@@ -2,12 +2,11 @@
 
             EXPORT  CODEENTRY,PATCHSTART
 
-            SECTION "ScriptMgrHeader",CODE
+            SECTION "ScriptMgrHeader",CODE,ALIGN[16]
 
 CODEENTRY:
 VERSIONADDRESS:
             dc.w    $0215
 PATCHSTART:
-            ds.b    14
 
             EVEN

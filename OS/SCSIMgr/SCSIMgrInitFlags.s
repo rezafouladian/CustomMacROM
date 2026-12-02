@@ -4,7 +4,7 @@
 
             IMPORT  SCSISETFLAGSPATCH
 
-            SECTION "SCSIMgrInitFlags",CODE
+            SECTION "SCSIMgrInitFlags",CODE,ALIGN[16]
 
 SCSISetFlags:
             movem.l D1/A0,-(SP)

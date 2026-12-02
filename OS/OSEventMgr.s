@@ -4,7 +4,7 @@
 
             IMPORT  DequeueTrap,OSEVENTAVAILPATCH,OSEVENTMGRPATCH,QStuff,SMGRPOSTMUNGING
 
-            SECTION "OSEventMgr",CODE
+            SECTION "OSEventMgr",CODE,ALIGN[16]
 
 Events:
 PostEvent:
@@ -150,6 +150,5 @@ FlushEvents:
             ext.l   D0
             move    (SP)+,SR
             rts
-            ds.b    12
 
             EVEN

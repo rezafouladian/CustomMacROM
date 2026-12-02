@@ -2,7 +2,7 @@
 
             IMPORT  A
 
-            SECTION "Lib881",CODE
+            SECTION "Lib881",CODE,ALIGN[16]
 
 _FC2X:
             movem.l D0-D1,-(SP)
@@ -29,7 +29,7 @@ _FC2X:
 .L4:
             fmove.s #"$7FC01400",FP0
             bra.b   .L2
-            ds.b    4
+            CNOP    0,16
 _fprocENTRYsp:
             fmove.l (SP)+,FPIAR
             clr.l   -(SP)
@@ -43,7 +43,7 @@ _fprocENTRYsp:
             clr.l   (SP)+
             fmove.l FPIAR,-(SP)
             rts
-            ds.b    6
+            CNOP    0,16
 _fprocEXITsp:
             fmove.w D1,FP1
             fmove.l FPSR,-(SP)
@@ -66,6 +66,5 @@ _fprocEXITsp:
             move.l  (SP),($14,SP)
             lea     ($14,SP),SP
             rts
-            ds.b    8
 
             EVEN

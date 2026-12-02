@@ -4,7 +4,7 @@
 
             IMPORT  BaseOfROM,RsrcEntryiopc_1
 
-            SECTION "SerialIOP",CODE
+            SECTION "SerialIOP",CODE,ALIGN[16]
 
 RsrcEntrySERD_61:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'SERD' 61 "IOP Async B" (3092 bytes) - Combo mask
@@ -14,7 +14,6 @@ RsrcEntrySERD_61:
             dc.w    61                              ; ID
             dc.b    $58                             ; Attributes
             dc.b    11,'IOP Async B'                ; Name
-            dc.b    $00
             dc.l    $C0A00000,$00000C20,$0000019C   ; Block header
 RsrcSERD_61:
             dc.w    $8008,$4CB0,$564C,$C857,$A2AA,$A032,$7400,$E888
@@ -211,7 +210,7 @@ RsrcSERD_61:
             dc.w    $0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
             dc.w    $0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
             dc.w    $0000,$0000
-            ds.b    12
+            CNOP    0,16
 RsrcEntrySERD_60:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'SERD' 60 "IOP Async A" (3092 bytes) - Combo mask
             dc.l    RsrcEntrySERD_61-BaseOfROM      ; Next entry
@@ -220,7 +219,6 @@ RsrcEntrySERD_60:
             dc.w    60                              ; ID
             dc.b    $58                             ; Attributes
             dc.b    11,'IOP Async A'                ; Name
-            dc.b    $00
             dc.l    $C0A00000,$00000C20,$00000194   ; Block header
 RsrcSERD_60:
             dc.w    $8008,$4C5B,$2D4C,$732E,$A255,$A032,$7400,$E888
@@ -417,6 +415,5 @@ RsrcSERD_60:
             dc.w    $0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
             dc.w    $0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
             dc.w    $0000,$0000
-            ds.b    12
 
             EVEN

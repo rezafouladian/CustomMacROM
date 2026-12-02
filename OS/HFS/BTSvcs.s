@@ -10,7 +10,7 @@
             IMPORT  LocTPR,RelNode,SearchNode,UpdDRec,UpdIKey,FlushCache
             IMPORT  GetBlock,MarkBlock,RelBlock
 
-            SECTION "BTSvcs",CODE
+            SECTION "BTSvcs",CODE,ALIGN[16]
 
 BTSvcs:
 ; BTClose
@@ -751,6 +751,5 @@ CalBTVars:
             jsr     (GetMaxKey.w,PC)
             addi.w  #$34,D0
             rts
-            ds.b    14
 
             EVEN

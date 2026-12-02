@@ -4,7 +4,7 @@
 
             IMPORT  GetHardwareInfo
 
-            SECTION "SizeMem",CODE
+            SECTION "SizeMem",CODE,ALIGN[16]
 
 SizeMemory:
             move.l  A6,D3
@@ -430,6 +430,5 @@ MergeDone:
             move.l  A5,-(SP)
             moveq   #0,D6
             jmp     (A2)
-            ds.b    14
 
             EVEN

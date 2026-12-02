@@ -88,7 +88,7 @@ DisposGDHandles:
             movea.l (SP)+,A1
             move.l  (SP)+,(SP)
             rts
-            ds.b    8
+            CNOP    0,16
 InitGDevice:
             link.w  A6,#-$54
             movem.l D2/A2-A3,-(SP)
@@ -189,7 +189,7 @@ InitGDevice:
             movem.l (SP)+,D2/A2-A3
             unlk    A6
             rtd     #$A
-            ds.b    12
+            CNOP    0,16
 GetDevPixMap:
             link.w  A6,#-$3A
             movem.l D3-D5/A2-A4,-(SP)
@@ -629,34 +629,34 @@ GammaControl:
             movem.l (SP)+,D6-D7/A2-A4
             unlk    A6
             rts
-            ds.b    10
+            CNOP    0,16
 GetGDevice:
             movea.l (SP)+,A0
             move.l  TheGDevice,(SP)
             jmp     (A0)
-            ds.b    8
+            CNOP    0,16
 SetGDevice:
             movea.l (SP)+,A0
             move.l  (SP)+,TheGDevice
             jmp     (A0)
-            ds.b    8
+            CNOP    0,16
 GetDeviceList:
             movea.l (SP)+,A0
             move.l  DeviceList,(SP)
             jmp     (A0)
-            ds.b    8
+            CNOP    0,16
 GetMainDevice:
             movea.l (SP)+,A0
             move.l  MainDevice,(SP)
             jmp     (A0)
-            ds.b    8
+            CNOP    0,16
 GetNextDevice:
             movea.l (SP)+,A0
             movea.l (SP)+,A1
             movea.l (A1),A1
             move.l  ($1E,A1),(SP)
             jmp     (A0)
-            ds.b    4
+            CNOP    0,16
 TestDeviceAttribute:
             movea.l (SP)+,A1
             move.w  (SP)+,D0
@@ -669,7 +669,7 @@ TestDeviceAttribute:
             addq.b  #1,(SP)
 .L1:
             jmp     (A1)
-            ds.b    10
+            CNOP    0,16
 SetDeviceAttribute:
             movea.l (SP)+,A1
             move.b  (SP)+,D0
@@ -720,7 +720,7 @@ GetMaxDevice:
             movem.l (SP)+,D3/A3
             unlk    A6
             rtd     #4
-            ds.b    4
+            CNOP    0,16
 GetDevPix:
             movea.l TheGDevice,A0
             movea.l (A0),A0

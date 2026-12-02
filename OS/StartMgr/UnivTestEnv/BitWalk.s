@@ -2,7 +2,7 @@
 
             EXPORT  BitWalk16,BitWalk32,BitWalk8
 
-            SECTION "BitWalk",CODE
+            SECTION "BitWalk",CODE,ALIGN[16]
 
 BitWalk8:
             link.w  A6,#0
@@ -109,7 +109,7 @@ BitWalk8:
             movem.l (-8,A6),A3-A4
             unlk    A6
             rts
-            ds.b    12
+            CNOP    0,16
 BitWalk16:
             link.w  A6,#0
             movem.l A3-A4,-(SP)
@@ -215,7 +215,7 @@ BitWalk16:
             movem.l (-8,A6),A3-A4
             unlk    A6
             rts
-            ds.b    12
+            CNOP    0,16
 BitWalk32:
             link.w  A6,#0
             movem.l A3-A4,-(SP)
@@ -312,6 +312,5 @@ BitWalk32:
             movem.l (-8,A6),A3-A4
             unlk    A6
             rts
-            ds.b    14
 
             EVEN

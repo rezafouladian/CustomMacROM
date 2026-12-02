@@ -6,7 +6,7 @@
             IMPORT  FindDrive,ExtendFile,GetNode,GetRecA,InitNode,RelNode
             IMPORT  GetBlock,MarkBlock,RelBlock
 
-            SECTION "BTAlloc",CODE
+            SECTION "BTAlloc",CODE,ALIGN[16]
 
 BTAlloc:
 AllocNode:

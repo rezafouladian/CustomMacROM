@@ -5,7 +5,7 @@
             IMPORT  FLUSHDCACHEPATCH,FLUSHICACHEPATCH,GETREALPROC,HWPrivPatch,NEWLOCKMEMORY,NEWLOCKMEMORYCONTIGUOUS
             IMPORT  NEWUNLOCKMEMORY,SWAPDCACHEPATCH,UNWRITEPROTECTPROC,WRITEPROTECTPROC
 
-            SECTION "HwPriv",CODE
+            SECTION "HwPriv",CODE,ALIGN[16]
 
 HWPRIVPROC:
             dc.w    HWPRIV.L2-HWPRIVPROC
@@ -34,10 +34,8 @@ HWPRIV:
             dc.w    $60FF,$0008,$1C26
 .L4:
             bra.l   SWAPDCACHEPATCH
-            ds.b    24
 .L5:
             bra.l   FLUSHDCACHEPATCH
-            ds.b    10
 EnableExtCache:
             move    SR,-(SP)
             ori     #$700,SR
@@ -76,7 +74,7 @@ sub_408054F4:
             bsr.b   sub_408054F4
             bsr.b   EnableExtCache
             rts
-            ds.b    12
+            CNOP    0,16
 MEMORYDPROC:
             dc.w    MEMORYDISPATCH.L2-MEMORYDPROC
             dc.w    MEMORYDISPATCH.L3-MEMORYDPROC
@@ -86,7 +84,6 @@ MEMORYDPROC:
             dc.w    MEMORYDISPATCH.L7-MEMORYDPROC
             dc.w    sub_408055DE.L11-MEMORYDPROC
             dc.w    sub_408055DE.L12-MEMORYDPROC
-            ds.b    8
 MEMORYDISPATCH:
             cmpi.w  #7,D0
             bhi.b   .L1
@@ -248,7 +245,6 @@ sub_408055DE:
 .L12:
             bra.l   UNWRITEPROTECTPROC
 WAITFORSCSIDEVSNUB:
-            dc.w    $60FF,$0008,$1D88
-            ds.b    406
+            bra.l   WAITFORSCSIDEVS
 
             EVEN

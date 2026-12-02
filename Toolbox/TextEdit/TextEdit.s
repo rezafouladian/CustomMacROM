@@ -9,7 +9,7 @@
 
             IMPORT  A
 
-            SECTION "TextEdit",CODE
+            SECTION "TextEdit",CODE,ALIGN[16]
 
 TextEdit:
             dc.w    $2912,$360E,$3A1E,$386A,$3A88,$3A9A,$3B32,$3C40
@@ -6290,6 +6290,5 @@ sub_40825C4C:
             move.b  D0,(8,A2)
             movem.l (SP)+,D3-D7/A4
             rts
-            ds.b    10
 
             EVEN

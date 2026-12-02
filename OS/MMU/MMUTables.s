@@ -4,7 +4,7 @@
 
             IMPORT  BaseOfROM,CLOCKPATCH,Critical
 
-            SECTION "MMUTables",CODE
+            SECTION "MMUTables",CODE,ALIGN[16]
 
 TOP512KOFROM:
 MMUSTUFF:
@@ -572,7 +572,7 @@ InitMMU:
             movea.l (-4,A3),A6
             move.l  (A3),D5
             bra.b   .L11
-            ds.b    10
+            CNOP    0,16
 .L11:
             beq.b   .L9
             mc68040
@@ -987,7 +987,7 @@ FindInfo:
             bfffo   D0{0:0},D0
             subq.w  #5,D0
             muls.w  #$FFEE,D0
-            lea     ($408800A2.w,PC,D0.w),A0
+            lea     ((Contig32.L2+$7E).w,PC,D0.w),A0
             lea     Contig32.L2,A1
 .endSwitch:
             movem.l (SP)+,D2-D6/A2
@@ -1499,8 +1499,8 @@ SpanAndCount:
             moveq   #0,D2
             moveq   #0,D3
             subq.w  #1,D0
-            move.b  ($408817E4.w,PC,D0.w*2),D2
-            move.b  ($408817E5.w,PC,D0.w*2),D3
+            move.b  ((.L4+$E).w,PC,D0.w*2),D2
+            move.b  ((.L4+$F).w,PC,D0.w*2),D3
             moveq   #$E,D0
             btst    D0,(A0)
             beq.b   .L1
@@ -1819,6 +1819,6 @@ GetVISASize:
             dc.b    $00,$00,$B0
             ds.b    6
             dc.b    $02,$B0
-            ds.b    9465
+            ds.b    9
 
             EVEN

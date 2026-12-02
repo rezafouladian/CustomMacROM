@@ -14,7 +14,7 @@
             IMPORT  INITWINDOWSRGNPATCH,WINDOWMGRPATCH,CalcMBHeight,CallMBarProc,DrawMBar,FIXSMGRWORLD
             IMPORT  A
 
-            SECTION "WindowMgr",CODE
+            SECTION "WindowMgr",CODE,ALIGN[16]
 
 WMGR:
             addq.w  #2,A0
@@ -614,7 +614,6 @@ InitWindows:
             _HidePen
             _OpenRgn
             bra.l   INITWINDOWSRGNPATCH
-            ds.b    4
 INITWINDOWSRGNRETURN:
             move.l  D5,-(SP)
             _CloseRgn
@@ -631,7 +630,7 @@ INITWINDOWSRGNRETURN:
             move.l  (-$82,A0),-(SP)
             _SetClip
             bra.l   WINDOWMGRPATCH
-            ds.b    4
+            CNOP    0,16
 INITWINDOWSCRTRETURN:
             move.l  #$30003,-(SP)
             _PenSize
@@ -2450,6 +2449,5 @@ GetAuxGuts:
             addq.w  #8,SP
             jmp     (A0)
 WMGREND:
-            ds.b    6
 
             EVEN

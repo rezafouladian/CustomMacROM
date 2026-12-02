@@ -552,7 +552,7 @@ SetCrsrData:
             sub.w   (2,A0),D0
             move.w  D0,RowBits
             rts
-            ds.b    4
+            CNOP    0,16
 AllocCrsr:
             movem.l D0-D6/A0-A4/A6,-(SP)
             move.l  TheZone,-(SP)
@@ -995,7 +995,7 @@ BLITCURSOR:
             movem.l (SP)+,D0-D7/A0-A6
 .L35:
             rts
-            ds.b    10
+            CNOP    0,16
 UNBLITCURSOR:
             tst.l   CrsrPtr
             bmi.b   .L2
@@ -1023,11 +1023,11 @@ UNBLITCURSOR:
             movem.l (SP)+,D1-D4/A0-A2
 .L2:
             rts
-            ds.b    10
+            CNOP    0,16
 ScrnAddress:
             move.l  ScrnBase,(4,SP)
             rts
-            ds.b    8
+            CNOP    0,16
 ScrnSize:
             move.l  (SP)+,D0
             movea.l MainDevice,A0
@@ -1042,7 +1042,7 @@ ScrnSize:
             move.w  D1,(A1)
             movea.l D0,A0
             jmp     (A0)
-            ds.b    12
+            CNOP    0,16
 ScrnBitMap:
             move.l  (SP)+,D0
             movea.l MainDevice,A0
@@ -1058,4 +1058,4 @@ ScrnBitMap:
             move.l  (A0)+,(A1)+
             movea.l D0,A0
             jmp     (A0)
-            ds.b    14
+            CNOP    0,16

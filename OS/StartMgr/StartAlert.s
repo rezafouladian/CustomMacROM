@@ -4,7 +4,7 @@
 
             IMPORT  CritErr
 
-            SECTION "StartAlert",CODE
+            SECTION "StartAlert",CODE,ALIGN[16]
 
 AllocFakeRgns:
             lea     ($18,A6),A1
@@ -687,6 +687,5 @@ notAs:
             bne.w   getNumber
             lea     seVars,A0
             bra.b   doReg
-            ds.b    4
 
             EVEN

@@ -2,7 +2,7 @@
 
             EXPORT  FindFirstNode,FindKeyedNode,FindNextNode,InitList,InitNode_2,InsertNode
 
-            SECTION "UTEList",CODE
+            SECTION "UTEList",CODE,ALIGN[16]
 
 InitNode_2:
             movem.l A3-A4,-(SP)
@@ -59,7 +59,7 @@ FindNextNode:
             move.l  A3,D0
             movem.l (SP)+,A3-A4
             rts
-            ds.b    8
+            CNOP    0,16
 FindPrevNode:
             movem.l A3-A4,-(SP)
             movea.l ($C,SP),A4
@@ -76,7 +76,7 @@ FindPrevNode:
             move.l  A3,D0
             movem.l (SP)+,A3-A4
             rts
-            ds.b    10
+            CNOP    0,16
 FindFirstNode:
             movem.l A3-A4,-(SP)
             movea.l ($C,SP),A3
@@ -95,7 +95,7 @@ FindFirstNode:
             move.l  A4,D0
             movem.l (SP)+,A3-A4
             rts
-            ds.b    8
+            CNOP    0,16
 FindLastNode:
             movem.l A3-A4,-(SP)
             movea.l ($C,SP),A4
@@ -111,7 +111,7 @@ FindLastNode:
             move.l  A3,D0
             movem.l (SP)+,A3-A4
             rts
-            ds.b    14
+            CNOP    0,16
 FindKeyedNode:
             link.w  A6,#-4
             movem.l D7/A3-A4,-(SP)
@@ -158,7 +158,7 @@ InsertNode:
             move.l  A3,D0
             movem.l (SP)+,A3-A4
             rts
-            ds.b    10
+            CNOP    0,16
 AppendNode:
             movem.l A3-A4,-(SP)
             movea.l ($C,SP),A4
@@ -174,7 +174,7 @@ AppendNode:
             move.l  A3,D0
             movem.l (SP)+,A3-A4
             rts
-            ds.b    4
+            CNOP    0,16
 RemoveNode:
             move.l  A3,-(SP)
             movea.l (8,SP),A3
@@ -188,6 +188,5 @@ RemoveNode:
             move.l  A3,D0
             movea.l (SP)+,A3
             rts
-            ds.b    14
 
             EVEN

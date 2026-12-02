@@ -4,7 +4,7 @@
 
             IMPORT  DoBeep,GetHardwareInfo,INITSNDNORAM,OrigBootBeep6,RdXByte
 
-            SECTION "BootSound",CODE
+            SECTION "BootSound",CODE,ALIGN[16]
 
 BOOTBEEPPATCH:
             moveq   #0,D0
@@ -37,7 +37,7 @@ BOOTBEEPPATCH:
             BigBSR5 INITSNDNORAM,A0
             movea.l D6,A0
             bra.l   BootSound
-            ds.b    8
+            CNOP    0,16
 BootSound:
             movea.l A3,A6
             cmpi.w  #1,(A0)

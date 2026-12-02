@@ -2,15 +2,14 @@
 
             EXPORT  MACEVERSION
 
-            SECTION "SoundMgrVersion",CODE
+            SECTION "SoundMgrVersion",CODE,ALIGN[16]
 
 SNDSOUNDMANAGERVERSION:
             move.l  #$2000000,(4,SP)
             rts
-            ds.b    6
+            CNOP    0,16
 MACEVERSION:
             move.l  #$2000000,(4,SP)
             rts
-            ds.b    6
 
             EVEN

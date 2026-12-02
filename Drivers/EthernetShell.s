@@ -4,7 +4,7 @@
 
             IMPORT  BaseOfROM
 
-            SECTION "EthernetShell",CODE
+            SECTION "EthernetShell",CODE,ALIGN[16]
 
 RsrcEntryDRVR_127:
             dc.b    $38,$00,$00,$00,$00,$00,$00,$00 ; Resource 'DRVR' 127 ".ENET" (340 bytes) - Combo mask

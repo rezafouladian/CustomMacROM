@@ -8,7 +8,7 @@
             IMPORT  Lg2Phys,TFSVCBTst,CacheIO,RDBLOCKS,WRBLOCKS,WRITEBLOCK
             IMPORT  WriteOwnBuf
 
-            SECTION "Cache",CODE
+            SECTION "Cache",CODE,ALIGN[16]
 
 Cache:
             moveq   #0,D0

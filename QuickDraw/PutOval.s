@@ -107,4 +107,4 @@ PUTPT:
             move.w  D6,(A3)+
             move.w  D5,(A3)+
             rts
-            ds.b    10
+            CNOP    0,16

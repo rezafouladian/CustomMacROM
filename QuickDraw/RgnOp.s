@@ -201,7 +201,7 @@ EXPAND:
             movem.l (SP)+,D3-D7/A2-A4
             unlk    A6
             rtd     #$14
-            ds.b    8
+            CNOP    0,16
 SectScan:
             clr.w   D2
             clr.w   D3
@@ -250,7 +250,7 @@ UnionScan:
 .L9:
             move.w  #$7FFF,(A2)+
             rts
-            ds.b    4
+            CNOP    0,16
 InsetScan:
             tst.w   D2
             blt.b   .L2

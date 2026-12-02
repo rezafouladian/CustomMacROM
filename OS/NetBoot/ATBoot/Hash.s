@@ -4,7 +4,7 @@
 
             IMPORT  Glue_NewPtr_DRVR_50
 
-            SECTION "ATBoot_Hash",CODE
+            SECTION "ATBoot_Hash",CODE,ALIGN[2]                ; module of a linked resource: no gap
 
 do_hash:
             link.w  A6,#-$34

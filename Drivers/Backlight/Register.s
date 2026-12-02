@@ -5,7 +5,7 @@
             IMPORT  abs,GetBacklightInfo,KeyHookVars,PortableMaxTbl,PortableTable7V,PortableTbl5V
             IMPORT  SaveBacklightInfo,SleepEntry
 
-            SECTION "BacklightRegister",CODE
+            SECTION "BacklightRegister",CODE,ALIGN[2]                ; module of a linked resource: no gap
 
 InitRegControls:
             movem.l D7/A3-A4,-(SP)

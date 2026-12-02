@@ -96,7 +96,7 @@ cmd6:
             add.w   D1,D1
             lea     .return-32(PC,D1.w),A6
             RTS5
-.return
+.return:
             moveq   #8,D1
             bra.b   .checkErrors
             moveq   #9,D1

@@ -6,7 +6,7 @@
             EXPORT  NewSysPtr,RecoverHandle_2,RemoveXTimer,SetHandleSize_3,SetNextInterrupt,SLODMULTIPLIERS
             EXPORT  SMGlobalLoc,SndAllOff,StripAddress_3,UnBlockInts,UnholdMemory,WaitBit
 
-            SECTION "SoundMgrGlue",CODE
+            SECTION "SoundMgrGlue",CODE,ALIGN[16]
 
 CallPascal:
 CALLCALLBACKROUTINE:
@@ -15,7 +15,7 @@ CALLMODIFIERROUTINE:
             movea.l (SP)+,A1
             move.l  A0,-(SP)
             jmp     (A1)
-            ds.b    8
+            CNOP    0,16
 InstallXTimer:
 TimerCode:
             movea.l (4,SP),A0
@@ -58,61 +58,61 @@ RemoveXTimer:
             movea.l (4,SP),A0
             _RmvTime
             rts
-            ds.b    4
+            CNOP    0,16
 NewPtr_2:
             move.l  (4,SP),D0
             _NewPtrClear
             move.l  A0,D0
             rts
-            ds.b    6
+            CNOP    0,16
 NewSysPtr:
             move.l  (4,SP),D0
             _NewPtrSysClear
             move.l  A0,D0
             rts
-            ds.b    6
+            CNOP    0,16
 NewSysHandle:
             move.l  (4,SP),D0
             _NewHandleClear async
             move.l  A0,D0
             rts
-            ds.b    6
+            CNOP    0,16
 DisposPtr_2:
             movea.l (4,SP),A0
             _DisposPtr
             rts
-            ds.b    8
+            CNOP    0,16
 HLock_3:
             movea.l (4,SP),A0
             _HLock
             rts
-            ds.b    8
+            CNOP    0,16
 HUnlock_3:
             movea.l (4,SP),A0
             _HUnlock
             rts
-            ds.b    8
+            CNOP    0,16
 MoveHHi_2:
             movea.l (4,SP),A0
             _MoveHHi
             rts
-            ds.b    8
+            CNOP    0,16
 HGetState_2:
             movea.l (4,SP),A0
             _HGetState
             rts
-            ds.b    8
+            CNOP    0,16
 HSetState_2:
             movea.l (4,SP),A0
             move.l  (8,SP),D0
             _HSetState
             rts
-            ds.b    4
+            CNOP    0,16
 GetHandleSize_3:
             movea.l (4,SP),A0
             _GetHandleSize
             rts
-            ds.b    8
+            CNOP    0,16
 BlockMove_3:
             movea.l ($C,SP),A0
             movea.l (8,SP),A1
@@ -124,17 +124,17 @@ SetHandleSize_3:
             move.l  (8,SP),D0
             _SetHandleSize
             rts
-            ds.b    4
+            CNOP    0,16
 MemError:
             moveq   #0,D0
             move.w  MemErr,D0
             rts
-            ds.b    8
+            CNOP    0,16
 StripAddress_3:
             move.l  (4,SP),D0
             _StripAddress
             rts
-            ds.b    8
+            CNOP    0,16
 RecoverHandle_2:
             movea.l (4,SP),A0
             _RecoverHandle
@@ -152,7 +152,7 @@ CALCULATESLOD:
             mulu.w  #$A60,D0
             divu.w  TimeDBRA,D0
             rts
-            ds.b    14
+            CNOP    0,16
 WaitBit:
             movea.l (4,SP),A0
             move.l  (8,SP),D0
@@ -181,22 +181,22 @@ inAppHeap:
             moveq   #0,D0
             addq.w  #4,SP
             rts
-            ds.b    6
+            CNOP    0,16
 SndAllOff:
             movea.l VIA,A0
             bset    #7,(vBufB,A0)
             rts
-            ds.b    6
+            CNOP    0,16
 BlockInts:
             move    SR,D0
             ori     #$700,SR
             andi    #$FAFF,SR
             rts
-            ds.b    4
+            CNOP    0,16
 UnBlockInts:
             move    (6,SP),SR
             rts
-            ds.b    10
+            CNOP    0,16
 GestaltCall:
             move.w  #$A1AD,D0
             _GetOSTrapAddress
@@ -251,7 +251,7 @@ SMGlobalLoc:
             lea     ($110,A0),A0
             move.l  A0,D0
             rts
-            ds.b    4
+            CNOP    0,16
 IsVMPresent:
             move.l  #$766D2020,D0
             _Gestalt
@@ -261,7 +261,7 @@ IsVMPresent:
 .L1:
             move.l  A0,D0
             rts
-            ds.b    14
+            CNOP    0,16
 NewVMPtr:
             move.l  (4,SP),D0
             _NewPtrClear
@@ -279,7 +279,7 @@ NewVMPtr:
             move.l  (SP)+,D0
 .L2:
             rts
-            ds.b    14
+            CNOP    0,16
 DisposVMPtr:
             movea.l (4,SP),A0
             _GetPtrSize
@@ -296,7 +296,7 @@ DisposVMPtr:
 .L1:
             move.l  (SP)+,D0
             rts
-            ds.b    12
+            CNOP    0,16
 RangeCommon:
             move.l  (SP)+,D1
             movea.l (SP)+,A1
@@ -318,23 +318,23 @@ DebuggerRangeCommon:
 HoldMemory:
             moveq   #0,D0
             bra.b   RangeCommon
-            ds.b    12
+            CNOP    0,16
 UnholdMemory:
             moveq   #1,D0
             bra.b   RangeCommon
-            ds.b    12
+            CNOP    0,16
 LockMemory:
             moveq   #2,D0
             bra.b   RangeCommon
-            ds.b    12
+            CNOP    0,16
 LOCKMEMORYCONTIGUOUS:
             moveq   #4,D0
             bra.b   RangeCommon
-            ds.b    12
+            CNOP    0,16
 UnlockMemory:
             moveq   #3,D0
             bra.b   RangeCommon
-            ds.b    12
+            CNOP    0,16
 GETPHYSICAL:
             move.l  (SP)+,D1
             move.l  (SP)+,D2
@@ -348,7 +348,7 @@ GETPHYSICAL:
             move.l  A0,(A1)
             movea.l D1,A1
             jmp     (A1)
-            ds.b    8
+            CNOP    0,16
 DEFERUSERFN:
             move.l  (SP)+,D1
             move.l  (SP)+,D0
@@ -372,20 +372,19 @@ PAGEFAULTFATAL:
             _DebugUtil
             move.b  D0,(4,SP)
             rts
-            ds.b    6
+            CNOP    0,16
 DebuggerLockMemory:
             moveq   #6,D0
             bra.w   DebuggerRangeCommon
-            ds.b    10
+            CNOP    0,16
 DebuggerUnlockMemory:
             moveq   #7,D0
             bra.w   DebuggerRangeCommon
-            ds.b    10
+            CNOP    0,16
 EnterSupervisorMode:
             moveq   #8,D0
             _DebugUtil
             move.w  D0,(4,SP)
             rts
-            ds.b    6
 
             EVEN

@@ -5,7 +5,7 @@
 
             IMPORT  BOOTBLOCKFLUSHPATCH,SCSIBoots,CenterRect
 
-            SECTION "StartSearch",CODE
+            SECTION "StartSearch",CODE,ALIGN[16]
 
 FindStartupDevice:
             bsr.w   EmbarkOnSearch
@@ -35,17 +35,17 @@ GetDefaultStartup:
             move.l  #$40078,D0
             _ReadXPRam
             rts
-            ds.b    6
+            CNOP    0,16
 SetDefaultStartup:
             move.l  #$40078,D0
             _WriteXPRam
             rts
-            ds.b    6
+            CNOP    0,16
 GetOSDefault:
             move.l  #$20076,D0
             _ReadXPRam
             rts
-            ds.b    6
+            CNOP    0,16
 SetOSDefault:
             cmpi.l  #$9961010,SetOSPassword
             bne.b   .L1
@@ -61,12 +61,12 @@ GetVideoDefault:
             move.l  #$20080,D0
             _ReadXPRam
             rts
-            ds.b    6
+            CNOP    0,16
 SetVideoDefault:
             move.l  #$20080,D0
             _WriteXPRam
             rts
-            ds.b    6
+            CNOP    0,16
 InternalWait:
             move.l  A0,D1
             cmpi.w  #9,D1
@@ -101,7 +101,7 @@ EmbarkOnSearch:
             movea.l Ticks,A4
             clr.w   D6
             rts
-            ds.b    4
+            CNOP    0,16
 WaitForInternal:
             movem.l D5/A2,-(SP)
             movea.w #2,A0
@@ -157,7 +157,7 @@ WaitForInternal:
 .L8:
             movem.l (SP)+,D5/A2
             rts
-            ds.b    12
+            CNOP    0,16
 LoadSlotDrvrs:
             tst.w   D4
             ble.b   .L3
@@ -195,7 +195,7 @@ LoadSlotDrvrs:
             lea     ($50,SP),SP
 .L3:
             rts
-            ds.b    6
+            CNOP    0,16
 LoadDrivers:
             moveq   #-1,D0
             cmpi.w  #$8805,($17A).w
@@ -208,14 +208,14 @@ LoadDrivers:
             BigJsr  SCSIBoots,A0
             movea.l (SP)+,A0
             rts
-            ds.b    14
+            CNOP    0,16
 PlanStrategy:
             cmpi.w  #$FFFB,D4
             beq.b   .L1
             lea     IsItAnything,A3
 .L1:
             rts
-            ds.b    4
+            CNOP    0,16
 FindNextCandidate:
             bsr.w   NextDQEntry
             beq.b   .L1
@@ -226,7 +226,7 @@ FindNextCandidate:
 .L1:
             move.l  A2,D0
             rts
-            ds.b    12
+            CNOP    0,16
 NextDQEntry:
             move.l  A2,D0
             bne.b   .L1
@@ -253,7 +253,6 @@ CheckMouseEject:
             bsr.w   EjectMe
 .L1:
             rts
-            ds.b    4
 GetStartupInfo:
             move.w  #1,($2C,A0)
             clr.l   ($2E,A0)
@@ -276,7 +275,7 @@ ReactToFailure:
             bsr.w   ShowDeviceFail
 .L3:
             rts
-            ds.b    4
+            CNOP    0,16
 VisualUpdate:
             bset    #8,D6
             beq.b   .L4
@@ -305,21 +304,21 @@ VisualUpdate:
 EnableXFlash:
             bset    #$A,D6
             rts
-            ds.b    14
+            CNOP    0,16
 ShowDeviceFail:
             bsr.w   IsItFloppy
             bne.b   .L1
             bsr.b   EnableXFlash
 .L1:
             rts
-            ds.b    6
+            CNOP    0,16
 ShowSuccess:
             _HideCursor
             movem.l A5-A6,-(SP)
             BSR6    HappyMac
             movem.l (SP)+,A5-A6
             rts
-            ds.b    12
+            CNOP    0,16
 EjectMe:
             lea     (-$400,A6),A0
             move.w  #7,($1A,A0)
@@ -334,20 +333,20 @@ IsReject:
             btst    D1,D0
 .L1:
             rts
-            ds.b    14
+            CNOP    0,16
 IsItFlopOrDef:
             cmp.w   (8,A2),D4
             bne.b   IsItFloppy
             rts
-            ds.b    8
+            CNOP    0,16
 IsItFloppy:
             cmpi.w  #$FFFB,(8,A2)
             rts
-            ds.b    8
+            CNOP    0,16
 IsItAnything:
             cmp.w   D0,D0
             rts
-            ds.b    12
+            CNOP    0,16
 NeverAgain:
             bsr.w   InBootMask
             bne.b   .L1
@@ -357,14 +356,14 @@ NeverAgain:
             move.w  D0,BootMask
 .L1:
             rts
-            ds.b    10
+            CNOP    0,16
 InBootMask:
             cmpi.w  #$F,(6,A2)
             bhi.b   .L1
             moveq   #0,D0
 .L1:
             rts
-            ds.b    4
+            CNOP    0,16
 HappyMac:
             bsr.w   EraseMyIcon
             lea     EraseMyIcon.L1,A0
@@ -502,7 +501,7 @@ iGetTimeOut:
             jsr     GetRawTimeout
             andi.b  #$1F,D0
             rts
-            ds.b    6
+            CNOP    0,16
 iSetTimeOut:
             move.b  D0,-(SP)
             jsr     GetRawTimeout
@@ -514,12 +513,12 @@ iSetTimeOut:
             andi.b  #$E0,D0
             or.b    D1,D0
             jmp     SetRawTimeout
-            ds.b    6
+            CNOP    0,16
 iGetWaitFlags:
             jsr     GetRawTimeout
             andi.b  #$E0,D0
             rts
-            ds.b    6
+            CNOP    0,16
 iSetWaitFlags:
             move.b  D0,-(SP)
             jsr     GetRawTimeout
@@ -528,7 +527,7 @@ iSetWaitFlags:
             andi.b  #$1F,D0
             or.b    D1,D0
             jmp     SetRawTimeout
-            ds.b    10
+            CNOP    0,16
 iDisableDynWait:
             movea.w #2,A0
             _InternalWait
@@ -536,7 +535,7 @@ iDisableDynWait:
             movea.w #3,A0
             _InternalWait
             rts
-            ds.b    14
+            CNOP    0,16
 iEnableDynWait:
             movea.w #2,A0
             _InternalWait
@@ -544,7 +543,7 @@ iEnableDynWait:
             movea.w #3,A0
             _InternalWait
             rts
-            ds.b    14
+            CNOP    0,16
 iDisablePermWait:
             movea.w #2,A0
             _InternalWait
@@ -552,7 +551,7 @@ iDisablePermWait:
             movea.w #3,A0
             _InternalWait
             rts
-            ds.b    14
+            CNOP    0,16
 iEnablePermWait:
             movea.w #2,A0
             _InternalWait
@@ -560,7 +559,7 @@ iEnablePermWait:
             movea.w #3,A0
             _InternalWait
             rts
-            ds.b    14
+            CNOP    0,16
 GetRawTimeout:
             clr.b   -(SP)
             movea.l SP,A0
@@ -569,7 +568,7 @@ GetRawTimeout:
             moveq   #0,D0
             move.b  (SP)+,D0
             rts
-            ds.b    14
+            CNOP    0,16
 SetRawTimeout:
             move.b  D0,-(SP)
             movea.l SP,A0

@@ -2,7 +2,7 @@
 
             EXPORT  SONIC_InterruptHandler
 
-            SECTION "SONIC_Interrupt",CODE
+            SECTION "SONIC_Interrupt",CODE,ALIGN[16]
 
 SONIC_InterruptHandler:
             link.w  A6,#-4
@@ -147,6 +147,5 @@ SONIC_InterruptHandler:
             movem.l (-$1C,A6),D4-D7/A3-A4
             unlk    A6
             rts
-            ds.b    14
 
             EVEN

@@ -278,4 +278,4 @@ sub_40890C9C:
             addq.l  #4,SP
             unlk    A2
             rts
-            ds.b    8
+            CNOP    0,16

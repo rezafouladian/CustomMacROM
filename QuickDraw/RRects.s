@@ -59,7 +59,7 @@ sub_408345E0:
             move.w  #$168,-(SP)
             jsr     ([$1A24.w])
             rts
-            ds.b    10
+            CNOP    0,16
 FrameRoundRect:
             moveq   #0,D0
             bra.b   CallRRect
@@ -101,4 +101,4 @@ CallRRect:
             movea.l ($C,A0),A0
 .L1:
             jmp     (A0)
-            ds.b    6
+            CNOP    0,16

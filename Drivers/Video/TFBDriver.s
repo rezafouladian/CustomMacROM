@@ -1,6 +1,6 @@
             include "Include/ROMHeader.s"
 
-            SECTION "TFBDriver",CODE
+            SECTION "TFBDriver",CODE,ALIGN[16]
 
 TFBDRVR:
             dc.b    $4C

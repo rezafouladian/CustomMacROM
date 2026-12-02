@@ -4,7 +4,7 @@
 
             IMPORT  BOOTBEEPPATCH,OrigBootBeep6,OrigErrorBeep1,OrigErrorBeep2,OrigErrorBeep3,OrigErrorBeep4
 
-            SECTION "BootBeep",CODE
+            SECTION "BootBeep",CODE,ALIGN[16]
 
 BootBeep:
             BSR6    BOOTBEEP6

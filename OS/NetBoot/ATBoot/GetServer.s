@@ -7,7 +7,7 @@
             IMPORT  mySetA5,NBPExtract,sub_40856368,sub_40856390,sub_408564EC,sub_408564FC
             IMPORT  sub_408565D0,sub_40856614
 
-            SECTION "ATBoot_GetServer",CODE
+            SECTION "ATBoot_GetServer",CODE,ALIGN[2]                ; module of a linked resource: no gap
 
 setupGrafWorld:
             move.l  A3,-(SP)

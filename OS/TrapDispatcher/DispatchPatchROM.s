@@ -4,7 +4,7 @@
 
             IMPORT  EMT1010
 
-            SECTION "DispatchPatchROM",CODE
+            SECTION "DispatchPatchROM",CODE,ALIGN[16]
 
 DISPATCHPATCH:
 SETTRAPADDRESSPATCH:
@@ -21,13 +21,12 @@ CACHEVECTORPATCH:
             move.l  A1,($6F4).w
 .L1:
             rts
-            ds.b    4
+            CNOP    0,16
 .L2:
             nop
             mc68040
             cpusha  BC
             mc68030
             rts
-            ds.b    970
 
             EVEN

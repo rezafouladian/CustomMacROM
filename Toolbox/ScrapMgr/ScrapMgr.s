@@ -2,7 +2,7 @@
 
             EXPORT  GetScrap,InfoScrap,LoadScrap,PutScrap,UnloadScrap,ZeroScrap
 
-            SECTION "ScrapMgr",CODE
+            SECTION "ScrapMgr",CODE,ALIGN[16]
 
 InfoScrap:
 SCRAPMGR:
@@ -225,6 +225,5 @@ DoPut:
             movea.l A3,A0
             _Write
             rts
-            ds.b    10
 
             EVEN

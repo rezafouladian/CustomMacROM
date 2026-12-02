@@ -20,7 +20,7 @@ InitRgn:
             dbra    D1,.L1
             move.l  SP,(8,A1)
             jmp     (A0)
-            ds.b    12
+            CNOP    0,16
 SeekRgn:
             cmp.w   ($10,A1),D0
             bge.b   SEEKDOWN
@@ -165,4 +165,4 @@ SEEKUP:
 .L13:
             eor.l   D1,(A3)
             jmp     (A4)
-            ds.b    14
+            CNOP    0,16

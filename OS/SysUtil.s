@@ -7,7 +7,7 @@
 
             IMPORT  ClkRW,ReadPRamPatch,ReadTimePatch,WritePRamPatch,WRITETIMEPATCH
 
-            SECTION "SysUtil",CODE
+            SECTION "SysUtil",CODE,ALIGN[16]
 
 SYSUTIL:
 ASYNCPATCH:
@@ -395,7 +395,7 @@ sub_4080C73C:
             addq.b  #4,D1
             dbra    D3,sub_4080C73C
             rts
-            ds.b    6
+            CNOP    0,16
 SYSENVIRONS:
             movem.l D2/A0,-(SP)
             movea.l A0,A2
@@ -497,7 +497,7 @@ SYSENVIRONS:
             move.w  D2,D0
             movem.l (SP)+,D2/A0
             rts
-            ds.b    8
+            CNOP    0,16
 INITRELIABILITY:
             subq.w  #4,SP
             move.l  TimeLM,D1

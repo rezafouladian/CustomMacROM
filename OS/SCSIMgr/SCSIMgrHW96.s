@@ -6,7 +6,7 @@
 
             IMPORT  ClearSCSIInt,ERROR,SCSIPCTO32BIT
 
-            SECTION "SCSIMgrHW96",CODE
+            SECTION "SCSIMgrHW96",CODE,ALIGN[16]
 
 SCSIHW96:
 INITHW_SCSI96:
@@ -809,6 +809,5 @@ sub_408999CC:
             moveq   #5,D0
 .L1:
             rts
-            ds.b    12
 
             EVEN

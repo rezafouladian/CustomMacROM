@@ -1,10 +1,10 @@
             include "Include/ROMHeader.s"
 
-            EXPORT  DDPCloseSocket,DDPOpenSocket,Glue_BlockMove_DRVR_50,Glue_DisposPtr_DRVR_50,Glue_GetPtrSize_DRVR_50,Glue_NewPtr_DRVR_50
+            EXPORT  DDPCloseSocket,DDPOpenSocket,Glue_BlockMove_DRVR_50,Glue_DisposPtr_DRVR_50,Glue_GetPtrSize_DRVR_50,Glue_NewPtr_DRVR_50,ATBOOT_End
             EXPORT  Glue_NewPtrSys_DRVR_50,Glue_NewPtrSysClear_DRVR_50,memset,MPPOpen_piMAIN,NBPExtract,sub_40856368
             EXPORT  sub_40856390,sub_408564EC,sub_408564FC,sub_408565D0,sub_40856614
 
-            SECTION "ATBoot_Libraries",CODE
+            SECTION "ATBoot_Libraries",CODE,ALIGN[2]                ; module of a linked resource: no gap
 
             move.l  (4,SP),D0
             move.l  (8,SP),D1
@@ -683,4 +683,5 @@ memset:
             dc.b    $86,$6D,$65,$6D,$73,$65,$74
             ds.b    13
 
+ATBOOT_End:
             EVEN

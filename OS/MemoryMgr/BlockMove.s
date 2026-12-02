@@ -2,7 +2,7 @@
 
             EXPORT  BlockMove68020,BMEXIT16,BMMOVELONGS,BMOVERLAP,BMVERYSHORT
 
-            SECTION "BlockMove",CODE
+            SECTION "BlockMove",CODE,ALIGN[16]
 
 BLOCKMOVES:
             move.l  (A0)+,(A1)+
@@ -289,7 +289,7 @@ BMVERYSHORT:
             move.b  -(A0),-(A1)
             moveq   #0,D0
             rts
-            ds.b    12
+            CNOP    0,16
 .L7:
             move.l  A1,D1
             moveq   #3,D2
@@ -319,6 +319,5 @@ BMVERYSHORT:
             sub.l   D2,D0
             bge.b   .L10
             jmp     .L6(PC,D0.w*2)
-            ds.b    8
 
             EVEN

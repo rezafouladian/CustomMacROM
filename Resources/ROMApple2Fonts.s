@@ -4,7 +4,7 @@
 
             IMPORT  BaseOfROM,RsrcEntryPICT_501
 
-            SECTION "ROMApple2Fonts",CODE
+            SECTION "ROMApple2Fonts",CODE,ALIGN[16]
 
 RsrcEntryattx_1:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'attx' 1 (5124 bytes) - Combo mask
@@ -14,7 +14,6 @@ RsrcEntryattx_1:
             dc.w    1                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            ds.b    12
             dc.l    $C0A00000,$00001410,$000001B4   ; Block header
 Rsrcattx_1:
             dc.b    $00,$00,$00,$00,$00,$00,$00,$0F,$00,$00,$00,$F0,$00,$00,$00,$FF

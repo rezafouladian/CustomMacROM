@@ -99,4 +99,4 @@
 .L25:
             fmovem.x (A0),FP0
             rts
-            ds.b    8
+            CNOP    0,16

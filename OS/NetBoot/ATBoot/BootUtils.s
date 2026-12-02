@@ -2,7 +2,7 @@
 
             EXPORT  myGetA5,myGetIcn,myGetMask,mySetA5,TestPRam
 
-            SECTION "ATBoot_BootUtils",CODE
+            SECTION "ATBoot_BootUtils",CODE,ALIGN[2]                ; module of a linked resource: no gap
 
 TestPRam:
             movea.l (4,SP),A0

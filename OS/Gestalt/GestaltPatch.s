@@ -2,7 +2,7 @@
 
             EXPORT  getAddrModePatch,getFPUTypePatch,getPageSizePatch
 
-            SECTION "GestaltPatch",CODE
+            SECTION "GestaltPatch",CODE,ALIGN[16]
 
 GestaltPatch:
 getPageSizePatch:
@@ -88,6 +88,5 @@ getAddrModePatch:
             movea.l (SP)+,A0
             addq.l  #8,SP
             jmp     (A0)
-            ds.b    1842
 
             EVEN

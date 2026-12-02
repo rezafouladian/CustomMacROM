@@ -80,4 +80,4 @@ PackRgn:
             movem.l (SP)+,D0-D7/A1-A4
             unlk    A6
             rtd     #$A
-            ds.b    8
+            CNOP    0,16

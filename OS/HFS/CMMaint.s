@@ -5,7 +5,7 @@
 
             IMPORT  FlushMDB,MarkVCB,BTFlush,BTSEARCH
 
-            SECTION "CMMaint",CODE
+            SECTION "CMMaint",CODE,ALIGN[16]
 
 CMMAINT:
 BUILDKEY:
@@ -122,6 +122,5 @@ UPDCNAME:
             _BlockMove
             movem.l (SP)+,D0-D1/A0-A1
             rts
-            ds.b    10
 
             EVEN

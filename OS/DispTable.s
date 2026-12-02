@@ -1456,21 +1456,5 @@ DispTable:
             DispFar XFINDWORD,XTrimMeasure          ; $A0FE
             DispFar XFINDLINE,XFINDWORD             ; $A0FF
             dc.w    0                               ; End of table
-            dc.b    $B0,$50
-            REPT    395
-            dc.b    'KEBALJWKDMLPATWT'
-            dc.b    'OSGSG DEVAJMP>>['
-            dc.b    '(c) Copyright Ap'
-            dc.b    'ple Computer, In'
-            dc.b    'c. 1989-1990][',$11,$54
-            dc.b    'ue, Jul 18, 1989'
-            dc.b    ']<<HJRBGMSHJMAAG'
-            dc.b    'CSLRWHBBMGGDCCHD'
-            dc.b    'AFDJWGMRSWCRLESR'
-            dc.b    'CSMBP'
-            ENDR
-            dc.b    'KEBALJWKDMLPATWTOSGSG DEVAJMP>>[(c) Copyright Apple Computer'
-            dc.b    ', Inc. 1989-1990]['
-            dc.w    $1154
 
             EVEN

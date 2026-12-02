@@ -2,7 +2,7 @@
 
             EXPORT  AddMyDrive,DoATBootOpen,myExtFSFilter,myGrowZone,pdbzero,TestPRam_DRVR_49
 
-            SECTION "NetBoot_BootUtils",CODE
+            SECTION "NetBoot_BootUtils",CODE,ALIGN[2]                ; module of a linked resource: no gap
 
 TestPRam_DRVR_49:
             movea.l (4,SP),A0

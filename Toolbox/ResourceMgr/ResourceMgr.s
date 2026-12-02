@@ -12,7 +12,7 @@
 
             IMPORT  RSRCMGRPATCH,FIXSMGRWORLD,SmgrInitialize,A
 
-            SECTION "ResourceMgr",CODE
+            SECTION "ResourceMgr",CODE,ALIGN[16]
 
 RMGR:
             dc.b    $00,$00,$01,$00,$00,$00,$01
@@ -2396,6 +2396,5 @@ sub_4081C092:
             move.l  (SP)+,($E,SP)
             rts
 IAPPEND:
-            ds.b    6
 
             EVEN

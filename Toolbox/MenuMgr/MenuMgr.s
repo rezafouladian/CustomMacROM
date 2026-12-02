@@ -11,7 +11,7 @@
 
             IMPORT  SMGRCALCRECT,SwapIcon,A
 
-            SECTION "MenuMgr",CODE
+            SECTION "MenuMgr",CODE,ALIGN[16]
 
 InitProcMenu:
 MMGR:
@@ -2155,6 +2155,5 @@ PlotIcon:
 .L1:
             bra.w   sub_40817928.L5
 MMGREND:
-            ds.b    12
 
             EVEN

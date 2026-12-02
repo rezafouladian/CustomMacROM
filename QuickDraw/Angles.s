@@ -133,4 +133,4 @@ PtToAngle:
             movem.l (SP)+,D6-D7/A4
             unlk    A6
             rtd     #$C
-            ds.b    6
+            CNOP    0,16

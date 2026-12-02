@@ -4,7 +4,7 @@
 
             IMPORT  SCSIMISCPATCH
 
-            SECTION "SCSIBoot",CODE
+            SECTION "SCSIBoot",CODE,ALIGN[16]
 
 SCSIBoots:
 SCSILoad:
@@ -227,7 +227,6 @@ sub_4080738A:
             bra.w   .L1
 .L5:
             bra.l   SCSIMISCPATCH
-            ds.b    6
 sub_40807444:
             moveq   #0,D0
             moveq   #0,D7
@@ -243,6 +242,5 @@ sub_40807444:
             subq.w  #1,D0
 .L3:
             rts
-            ds.b    4
 
             EVEN

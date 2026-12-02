@@ -4,7 +4,7 @@
 
             IMPORT  BaseOfROM,RsrcEntryCDEF_0
 
-            SECTION "BinDec",CODE
+            SECTION "BinDec",CODE,ALIGN[16]
 
 RsrcEntryPACK_7:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'PACK' 7 (1380 bytes) - Combo mask
@@ -14,7 +14,6 @@ RsrcEntryPACK_7:
             dc.w    7                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            ds.b    12
             dc.l    $C0A00000,$00000570,$000000E4   ; Block header
 Pkg7:
             bra.b   .L1

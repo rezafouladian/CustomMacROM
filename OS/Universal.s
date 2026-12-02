@@ -6,7 +6,7 @@
             IMPORT  SNDCNTLTIM,TestForFPU,TESTFORIOP,TESTFORRPU,TESTFORRVIER,TESTFORSCSI96
             IMPORT  TestForSCSIDMA,TESTFORVIER,TESTVIERWRAP
 
-            SECTION "Universal",CODE
+            SECTION "Universal",CODE,ALIGN[16]
 
 JumpIntoROM:
 Universal:
@@ -1163,6 +1163,5 @@ GotBusError:
             RTS6
 .L1:
             dc.w    $FFFF,$FFFF
-            dc.b    'GaryGary'
 
             EVEN

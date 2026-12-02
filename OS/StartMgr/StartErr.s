@@ -4,7 +4,7 @@
 
             IMPORT  DSErrorHandler,SEPARITYPATCH
 
-            SECTION "StartErr",CODE
+            SECTION "StartErr",CODE,ALIGN[16]
 
 SysErrInit:
             suba.l  A0,A0
@@ -41,7 +41,7 @@ SysErrInit:
             clr.l   MacJmp
             clr.b   MacJmpFlag
             RTS6
-            ds.b    12
+            CNOP    0,16
 Debugger:
             movem.l D0-D7/A0-A7,seVars
             bset    #7,MacJmpFlag
@@ -69,7 +69,7 @@ DebugProlog:
             move.b  MacJmpFlag,D3
             add.b   D3,D3
             rts
-            ds.b    4
+            CNOP    0,16
 ToDeepShit:
             move    #$2700,SR
             tst.b   MacJmpFlag
@@ -95,7 +95,7 @@ ToDeepShit:
 .L3:
             addq.w  #6,SP
             bra.b   SysErr2
-            ds.b    14
+            CNOP    0,16
 GenExcps:
             bsr.b   ToDeepShit
             bsr.b   ToDeepShit
@@ -115,7 +115,7 @@ NMIExcp:
             bset    #7,NMIFlag
             beq.b   IRQException
             rte
-            ds.b    12
+            CNOP    0,16
 SystemError:
             movem.l D0-D7/A0-A7,seVars           
 SysErr1:

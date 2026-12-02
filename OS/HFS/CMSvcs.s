@@ -6,7 +6,7 @@
             IMPORT  MarkVCBTime,CMFLUSH,CMMAINT,LOCCNODE,LOCCREC,UPDCNAME
             IMPORT  BTDelete,BTGetRecord,BTINSERT,BTUpdate
 
-            SECTION "CMSvcs",CODE
+            SECTION "CMSvcs",CODE,ALIGN[16]
 
 CMSvcs:
 CMCreateCN:

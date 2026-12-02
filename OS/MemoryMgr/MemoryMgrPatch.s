@@ -7,7 +7,7 @@
 
             IMPORT  A24BKCOMPACTS,a24CompactHp,A32BKCOMPACTS,A32COMPACTHP,DHBusErrHandler,HeapGuts
 
-            SECTION "MemoryMgrPatch",CODE
+            SECTION "MemoryMgrPatch",CODE,ALIGN[16]
 
 MEMORYMGRPATCH:
 v24HlockPatch:
@@ -391,6 +391,5 @@ V32MAXAPPLPATCH:
 .L2:
             move.l  D0,D1
             rts
-            ds.b    1032
 
             EVEN

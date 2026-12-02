@@ -8,7 +8,7 @@
 
             IMPORT  GetNewRgn,A
 
-            SECTION "ControlMgr",CODE
+            SECTION "ControlMgr",CODE,ALIGN[16]
 
 NewControl:
 CMGR:
@@ -769,6 +769,5 @@ FindControl:
             move.w  D0,($14,A6)
             bra.b   .L2
 CMGREND:
-            ds.b    6
 
             EVEN

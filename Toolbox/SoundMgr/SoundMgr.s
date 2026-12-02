@@ -9,7 +9,7 @@
             IMPORT  RecoverHandle_2,RemoveXTimer,SetHandleSize_3,SetNextInterrupt,SLODMULTIPLIERS,SMGlobalLoc
             IMPORT  SndAllOff,StripAddress_3,UnBlockInts,UnholdMemory,WaitBit
 
-            SECTION "SoundMgr",CODE
+            SECTION "SoundMgr",CODE,ALIGN[16]
 
 MYGETRESOURCE:
             link.w  A6,#0
@@ -61,7 +61,7 @@ MYGETRESOURCE:
             movea.l (SP)+,A0
             addq.w  #6,SP
             jmp     (A0)
-            ds.b    6
+            CNOP    0,16
 IsAscMac:
             link.w  A6,#-4
             move.l  D7,-(SP)
@@ -74,7 +74,7 @@ IsAscMac:
             move.l  (-8,A6),D7
             unlk    A6
             rts
-            ds.b    12
+            CNOP    0,16
 INITGLOBALS:
             link.w  A6,#-4
             movem.l D3/D6-D7/A3-A4,-(SP)
@@ -325,7 +325,7 @@ SetDivTable:
 .L7:
             movem.l (SP)+,D3-D7/A3-A4
             rts
-            ds.b    10
+            CNOP    0,16
 InsertInQueue:
             movem.l D7/A3-A4,-(SP)
             movea.l ($14,SP),A4
@@ -371,7 +371,7 @@ InsertInQueue:
 .L4:
             movem.l (SP)+,D7/A3-A4
             rts
-            ds.b    8
+            CNOP    0,16
 NextFromQueue:
             movem.l A3-A4,-(SP)
             movea.l ($10,SP),A4
@@ -613,7 +613,7 @@ ChannelModifier:
             movem.l (-$C,A6),D3/A3-A4
             unlk    A6
             rts
-            ds.b    10
+            CNOP    0,16
 processCommandFrom:
             link.w  A6,#0
             movem.l D6-D7/A3-A4,-(SP)
@@ -653,7 +653,7 @@ processCommandFrom:
             movem.l (-$10,A6),D6-D7/A3-A4
             unlk    A6
             rts
-            ds.b    10
+            CNOP    0,16
 processCommand:
             movem.l A3-A4,-(SP)
             movea.l ($10,SP),A4
@@ -693,7 +693,7 @@ processNextCommand:
             movea.l (-$C,A6),A3
             unlk    A6
             rts
-            ds.b    12
+            CNOP    0,16
 sendEmptyCommand:
             link.w  A6,#-8
             movem.l A3-A4,-(SP)
@@ -721,7 +721,7 @@ sendEmptyCommand:
             movem.l (-$10,A6),A3-A4
             unlk    A6
             rts
-            ds.b    4
+            CNOP    0,16
 tickleModifier:
             link.w  A6,#-8
             movem.l A3-A4,-(SP)
@@ -735,7 +735,7 @@ tickleModifier:
             movem.l (-$10,A6),A3-A4
             unlk    A6
             rts
-            ds.b    4
+            CNOP    0,16
 findModifier:
             link.w  A6,#-4
             movem.l D3/A3-A4,-(SP)
@@ -773,7 +773,7 @@ findModifier:
             movem.l (-$10,A6),D3/A3-A4
             unlk    A6
             rts
-            ds.b    12
+            CNOP    0,16
 disposChannel:
             link.w  A6,#-$C
             movem.l D3/A3-A4,-(SP)
@@ -897,7 +897,7 @@ disposChannel:
             movem.l (-$18,A6),D3/A3-A4
             unlk    A6
             rts
-            ds.b    14
+            CNOP    0,16
 checkChannel:
             move.l  A3,-(SP)
             movea.l (8,SP),A3
@@ -912,7 +912,7 @@ checkChannel:
 .L2:
             movea.l (SP)+,A3
             rts
-            ds.b    6
+            CNOP    0,16
 MyHoldMemory:
             link.w  A6,#-4
             movem.l D7/A3,-(SP)
@@ -932,7 +932,7 @@ MyHoldMemory:
             movem.l (-$C,A6),D7/A3
             unlk    A6
             rts
-            ds.b    6
+            CNOP    0,16
 MyUnholdMemory:
             link.w  A6,#-4
             movem.l D7/A3,-(SP)
@@ -952,7 +952,7 @@ MyUnholdMemory:
             movem.l (-$C,A6),D7/A3
             unlk    A6
             rts
-            ds.b    6
+            CNOP    0,16
 pumpResource:
             link.w  A6,#-$C
             movem.l D3/D6-D7/A3-A4,-(SP)
@@ -1015,7 +1015,7 @@ pumpResource:
             movem.l (-$20,A6),D3/D6-D7/A3-A4
             unlk    A6
             rts
-            ds.b    8
+            CNOP    0,16
 OnHowOften:
             link.w  A6,#-4
             movem.l A3-A4,-(SP)
@@ -1049,7 +1049,7 @@ OnHowOften:
             movem.l (-$C,A6),A3-A4
             unlk    A6
             rts
-            ds.b    14
+            CNOP    0,16
 OnWait:
             link.w  A6,#-4
             movem.l D7/A3-A4,-(SP)
@@ -1097,7 +1097,7 @@ OnWait:
             movem.l (-$10,A6),D7/A3-A4
             unlk    A6
             rts
-            ds.b    8
+            CNOP    0,16
 SndAppDead:
             movem.l D3/A3-A4,-(SP)
             jsr     (SMGlobalLoc.w,PC)
@@ -1129,7 +1129,7 @@ SndAppDead:
             jsr     (SndAllOff.w,PC)
             movem.l (SP)+,D3/A3-A4
             rts
-            ds.b    14
+            CNOP    0,16
 ASYNCHCALLBACK:
             movem.l A3-A4,-(SP)
             movea.l ($10,SP),A4
@@ -1214,7 +1214,7 @@ SndDoCommand:
             movea.l (SP)+,A0
             adda.w  #$A,SP
             jmp     (A0)
-            ds.b    12
+            CNOP    0,16
 SndDoImmediate:
             link.w  A6,#-8
             movem.l A3-A4,-(SP)
@@ -1257,7 +1257,7 @@ SndDoImmediate:
             movea.l (SP)+,A0
             addq.w  #8,SP
             jmp     (A0)
-            ds.b    6
+            CNOP    0,16
 SndNewChannel:
             link.w  A6,#0
             movem.l D3-D7/A3-A4,-(SP)
@@ -1422,7 +1422,7 @@ SndNewChannel:
             movea.l (SP)+,A0
             adda.w  #$E,SP
             jmp     (A0)
-            ds.b    14
+            CNOP    0,16
 SndDisposeChannel:
             link.w  A6,#-8
             move.l  A3,-(SP)
@@ -1478,7 +1478,7 @@ SndDisposeChannel:
             movea.l (SP)+,A0
             addq.w  #6,SP
             jmp     (A0)
-            ds.b    4
+            CNOP    0,16
 SndPlay:
             link.w  A6,#-$C
             movem.l D4-D7/A3-A4,-(SP)
@@ -1748,7 +1748,7 @@ SndPlay:
             movea.l (SP)+,A0
             adda.w  #$A,SP
             jmp     (A0)
-            ds.b    12
+            CNOP    0,16
 SndControl:
             link.w  A6,#-4
             movem.l D4-D7/A3-A4,-(SP)
@@ -1864,7 +1864,7 @@ SndControl:
             movea.l (SP)+,A0
             addq.w  #6,SP
             jmp     (A0)
-            ds.b    8
+            CNOP    0,16
 SndAddModifier:
             link.w  A6,#-$C
             movem.l D4-D7/A3-A4,-(SP)
@@ -2242,6 +2242,5 @@ SndAddModifier:
             movea.l (SP)+,A0
             adda.w  #$E,SP
             jmp     (A0)
-            ds.b    8
 
             EVEN

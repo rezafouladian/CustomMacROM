@@ -225,7 +225,7 @@ StdDraw_Text:
             move.l  (8,A6),-(SP)
             jsr     DrText
             rts
-            ds.b    8
+            CNOP    0,16
 CallText:
             movea.l (SP)+,A0
             move.l  #$10001,-(SP)
@@ -260,7 +260,7 @@ CharWidth:
             movea.l (SP)+,A0
             addq.w  #2,SP
             jmp     (A0)
-            ds.b    12
+            CNOP    0,16
 TextFont:
             moveq   #$44,D0
             bra.b   TextSize.L2
@@ -276,7 +276,7 @@ TextSize:
             moveq   #$4A,D0
 .L2:
             jmp     PortWord
-            ds.b    4
+            CNOP    0,16
 SpaceExtra:
             movea.l (A5),A0
             movea.l (A0),A0
@@ -300,7 +300,7 @@ DrawText2:
 .L1:
             move.l  (SP)+,(SP)
             rts
-            ds.b    10
+            CNOP    0,16
 StringWidth:
             movea.l (SP)+,A1
             movea.l (SP)+,A0
@@ -346,7 +346,7 @@ TextWidth:
 .L3:
             unlk    A6
             rtd     #8
-            ds.b    10
+            CNOP    0,16
 StdTxMeas:
             link.w  A6,#-$14
             move.l  A4,-(SP)
@@ -412,7 +412,7 @@ StdTxMeas:
             movea.l (SP)+,A4
             unlk    A6
             rtd     #$12
-            ds.b    8
+            CNOP    0,16
 MeasureText:
             link.w  A6,#-$14
             movem.l D3-D6/A2-A4,-(SP)
@@ -506,7 +506,7 @@ MeasureText:
             movem.l (SP)+,D3-D6/A2-A4
             unlk    A6
             rtd     #$A
-            ds.b    4
+            CNOP    0,16
 GetFontInfo:
             link.w  A6,#-8
             move.l  #$10001,(-4,A6)
@@ -565,7 +565,7 @@ SCALE:
             divu.w  (-8,A6),D0
             move.w  D0,(A1)+
             rts
-            ds.b    14
+            CNOP    0,16
 CalcCharExtra:
             movem.l D1-D2/A0-A1,-(SP)
             subq.w  #8,SP
@@ -590,7 +590,7 @@ CalcCharExtra:
             jsr     ([$FA0.w])
             movem.l (SP)+,D0-D2/A0-A1
             rts
-            ds.b    14
+            CNOP    0,16
 CharExtra:
             movea.l ([A5]),A0
             tst.w   (6,A0)
@@ -618,4 +618,4 @@ CharExtra:
             move.w  D0,($C,A0)
 .L3:
             rtd     #4
-            ds.b    14
+            CNOP    0,16

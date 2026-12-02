@@ -5,7 +5,7 @@
 
             IMPORT  TFSVCBTst
 
-            SECTION "CacheIO",CODE
+            SECTION "CacheIO",CODE,ALIGN[16]
 
 CacheIO:
 ReadOwnBuf:
@@ -160,6 +160,5 @@ VSETUPTAGS:
 .L3:
             move.l  TimeLM,BufTgDate
             rts
-            ds.b    12
 
             EVEN

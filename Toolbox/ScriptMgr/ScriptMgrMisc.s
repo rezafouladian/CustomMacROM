@@ -1,10 +1,10 @@
             include "Include/ROMHeader.s"
 
-            EXPORT  SMGRPOSTMUNGING,SMGRCALCRECT,SwapIcon,FIXSMGRWORLD,SwapKybd,SMGRINITFONTS
+            EXPORT  SMGRPOSTMUNGING,SMGRCALCRECT,SwapIcon,FIXSMGRWORLD,SwapKybd,SMGRINITFONTS,XFIXSMGRWORLD,XSwapIcon,XSwapKybd
 
             IMPORT  STDUNLINK,A
 
-            SECTION "ScriptMgrMisc",CODE
+            SECTION "ScriptMgrMisc",CODE,ALIGN[16]
 
 SwapIcon:
             movea.l IntlSpec,A0
@@ -388,6 +388,5 @@ SMGRPOSTMUNGING:
 .L5:
             movem.l (SP)+,D0-D2/A0-A4
             rts
-            ds.b    8
 
             EVEN

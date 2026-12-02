@@ -57,7 +57,7 @@ StdDraw_Ovals:
             move.w  #$168,-(SP)
             jsr     ([$1A24.w])
             rts
-            ds.b    14
+            CNOP    0,16
 FrameOval:
             moveq   #0,D0
             bra.b   CallOval
@@ -97,4 +97,4 @@ CallOval:
             movea.l ($10,A0),A0
 .L1:
             jmp     (A0)
-            ds.b    10
+            CNOP    0,16

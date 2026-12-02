@@ -1,6 +1,6 @@
             include "Include/ROMHeader.s"
 
-            SECTION "TFBPrimaryInit",CODE
+            SECTION "TFBPrimaryInit",CODE,ALIGN[16]
 
 TFBPRIMARYINIT:
             dc.w    $6020
@@ -104,6 +104,5 @@ TFBPRIMARYINIT:
             dbra    D3,.L11
             movem.l (SP)+,D0-D3/A0-A2
             rts
-            ds.b    6
 
             EVEN

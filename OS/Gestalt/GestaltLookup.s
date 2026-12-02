@@ -4,7 +4,7 @@
 
             IMPORT  SetHandleSize_2
 
-            SECTION "GestaltLookup",CODE
+            SECTION "GestaltLookup",CODE,ALIGN[16]
 
 newGestalt:
             link.w  A6,#-4
@@ -166,7 +166,7 @@ removeLong:
             movem.l (-$10,A6),D7/A3-A4
             unlk    A6
             rts
-            ds.b    6
+            CNOP    0,16
 findLong:
             movem.l D4-D7/A3-A4,-(SP)
             movea.l ($20,SP),A4
@@ -215,6 +215,5 @@ findLong:
 .L5:
             movem.l (SP)+,D4-D7/A3-A4
             rts
-            ds.b    4
 
             EVEN

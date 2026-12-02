@@ -2,7 +2,7 @@
 
             EXPORT  AllocPermMem,AllocTempMem,FreeTempMem,InitHeap
 
-            SECTION "UTEHeap",CODE
+            SECTION "UTEHeap",CODE,ALIGN[16]
 
 InitHeap:
             movem.l A3-A4,-(SP)
@@ -24,7 +24,7 @@ InitHeap:
             move.l  ($24,A3),D0
             movem.l (SP)+,A3-A4
             rts
-            ds.b    6
+            CNOP    0,16
 AllocPermMem:
             link.w  A6,#-4
             movem.l D7/A3-A4,-(SP)
@@ -52,7 +52,7 @@ AllocPermMem:
             movem.l (-$10,A6),D7/A3-A4
             unlk    A6
             rts
-            ds.b    8
+            CNOP    0,16
 AllocTempMem:
             link.w  A6,#-4
             movem.l D6-D7/A3-A4,-(SP)
@@ -90,7 +90,7 @@ AllocTempMem:
             movem.l (-$14,A6),D6-D7/A3-A4
             unlk    A6
             rts
-            ds.b    4
+            CNOP    0,16
 FreeTempMem:
             move.l  A3,-(SP)
             movea.l (8,SP),A3

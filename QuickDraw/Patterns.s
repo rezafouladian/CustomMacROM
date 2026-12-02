@@ -126,7 +126,7 @@ NewPixPat:
             move.w  #1,(A0)
             move.w  #$FFFF,($E,A0)
             rts
-            ds.b    8
+            CNOP    0,16
 DisposCCursor:
 DisposPixPat:
             move.l  (4,SP),D0
@@ -175,7 +175,7 @@ DisposPixPat:
 .L6:
             move.l  (SP)+,(SP)
             rts
-            ds.b    14
+            CNOP    0,16
 SetFillPat:
             movea.l (4,SP),A1
             movea.l (A5),A0
@@ -198,7 +198,7 @@ SetFillPat:
             move.l  (A1)+,(A0)+
 .L3:
             rtd     #4
-            ds.b    12
+            CNOP    0,16
 PenPixPat:
             moveq   #$3A,D0
             moveq   #$3A,D1
@@ -251,7 +251,7 @@ BackPixPat:
 .L5:
             move.l  (SP)+,(SP)
             rts
-            ds.b    10
+            CNOP    0,16
 CopyPixPat:
             moveq   #4,D0
             movea.l (8,SP),A0
@@ -277,7 +277,7 @@ CopyPixPat:
             movea.l (SP)+,A0
             addq.w  #8,SP
             jmp     (A0)
-            ds.b    12
+            CNOP    0,16
 OLDPATTONEW:
             link.w  A6,#0
             movem.l A2-A3,-(SP)
@@ -322,7 +322,7 @@ OLDPATTONEW:
             movem.l (SP)+,A2-A3
             unlk    A6
             rtd     #8
-            ds.b    10
+            CNOP    0,16
 PATEXPAND:
             tst.b   (-$A6,A6)
             bne.w   sub_4083093E.L11
@@ -603,7 +603,7 @@ sub_4083093E:
 .L27:
             dbra    D5,.L21
             bra.w   .L17
-            ds.b    10
+            CNOP    0,16
 PATCONVERT:
             link.w  A6,#-$40
             movem.l D3-D7/A0/A2-A4,-(SP)
@@ -805,7 +805,7 @@ PATCONVERT:
 .L21:
             dbra    D2,.L19
             bra.w   .L11
-            ds.b    8
+            CNOP    0,16
 MAKESCALETBL:
             movea.l (SP)+,A0
             move.w  (SP)+,D2
@@ -1044,7 +1044,7 @@ hocuspocus:
             movem.l (SP)+,A4
             unlk    A6
             rts
-            ds.b    6
+            CNOP    0,16
 MAKERGBPAT:
             link.w  A6,#0
             movem.l A2-A3,-(SP)
@@ -1095,7 +1095,7 @@ MAKERGBPAT:
             movem.l (SP)+,A2-A3
             unlk    A6
             rtd     #8
-            ds.b    12
+            CNOP    0,16
 GetCIcon:
             link.w  A6,#0
             movem.l D3-D4/A2-A4,-(SP)
@@ -1153,7 +1153,7 @@ GetCIcon:
             movem.l (SP)+,D3-D4/A2-A4
             unlk    A6
             rtd     #2
-            ds.b    12
+            CNOP    0,16
 PlotCIcon:
             link.w  A6,#-$70
             movem.l D3/A2-A4,-(SP)
@@ -1269,7 +1269,7 @@ PlotCIcon:
             movem.l (SP)+,D3/A2-A4
             unlk    A6
             rtd     #8
-            ds.b    10
+            CNOP    0,16
 DisposCIcon:
             movea.l (SP)+,A1
             movea.l (SP),A0
@@ -1282,4 +1282,4 @@ DisposCIcon:
             movea.l (SP)+,A0
             _DisposHandle
             jmp     (A1)
-            ds.b    6
+            CNOP    0,16

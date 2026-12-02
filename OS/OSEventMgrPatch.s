@@ -2,7 +2,7 @@
 
             EXPORT  OSEVENTAVAILPATCH,OSEVENTMGRPATCH
 
-            SECTION "OSEventMgrPatch",CODE
+            SECTION "OSEventMgrPatch",CODE,ALIGN[16]
 
 OSEVENTMGRPATCH:
 POSTEVENTPATCH:
@@ -28,6 +28,5 @@ OSEVENTAVAILPATCH:
             subq.w  #1,D0
             bne.b   .L1
             rts
-            ds.b    976
 
             EVEN

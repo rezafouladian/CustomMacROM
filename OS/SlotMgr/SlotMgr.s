@@ -5,7 +5,7 @@
             IMPORT  ALLOCSLOTOVERPATCH1,ALLOCSLOTOVERPATCH2,INITJMPTBLPATCH,Overpatch,SLOTBUSEXCPTNPTCH,SLOTGETDRIVERPATCH
             IMPORT  SLOTMGRPATCH,SLOTPRIMARYINITPATCH,STATLOADPATCH
 
-            SECTION "SlotMgr",CODE
+            SECTION "SlotMgr",CODE,ALIGN[16]
 
 READSLOTBYTE:
             move.l  (4,A0),-(SP)
@@ -17,7 +17,7 @@ READSLOTBYTE:
 .L1:
             move.l  (SP)+,(4,A0)
             rts
-            ds.b    4
+            CNOP    0,16
 READSLOTWORD:
             move.l  (4,A0),-(SP)
             clr.w   (2,A0)
@@ -28,7 +28,7 @@ READSLOTWORD:
 .L1:
             move.l  (SP)+,(4,A0)
             rts
-            ds.b    4
+            CNOP    0,16
 READSLOTLONG:
             move.l  (4,A0),-(SP)
             clr.l   (A0)
@@ -123,14 +123,14 @@ GETSLOTBLOCK:
 .L2:
             move.l  (SP)+,(4,A0)
             rts
-            ds.b    10
+            CNOP    0,16
 FINDSLOTSTRUCT:
             _sOffsetData
             bne.b   .L1
             _sCalcsPointer
 .L1:
             rts
-            ds.b    4
+            CNOP    0,16
 READSLOTSTRUCT:
             movem.l D1-D3/A1-A3,-(SP)
             move.b  ($31,A0),-(SP)
@@ -180,7 +180,7 @@ sub_40805A26:
             movem.l (SP)+,D1-D3/A1-A3
             tst.w   D0
             rts
-            ds.b    8
+            CNOP    0,16
 READSLOTINFO:
             movem.l A2,-(SP)
             movea.l (A0),A2
@@ -197,7 +197,7 @@ READSLOTINFO:
             move.l  (SP)+,(A0)
             movem.l (SP)+,A2
             rts
-            ds.b    12
+            CNOP    0,16
 SLOTDISPOSPTR:
             move.l  A0,-(SP)
             movea.l (4,A0),A0
@@ -207,7 +207,7 @@ SLOTDISPOSPTR:
 .L1:
             movea.l (SP)+,A0
             rts
-            ds.b    12
+            CNOP    0,16
 READSLOTDRVRNAME:
             movem.l A2-A3,-(SP)
             move.b  ($32,A0),D2
@@ -250,7 +250,7 @@ READSLOTDRVRNAME:
             move.b  D2,($32,A0)
             movem.l (SP)+,A2-A3
             rts
-            ds.b    14
+            CNOP    0,16
 FINDDEVBASE:
             move.l  A1,-(SP)
             move.b  ($32,A0),-(SP)
@@ -319,7 +319,7 @@ CARDCHANGED:
             moveq   #0,D0
 .L1:
             rts
-            ds.b    6
+            CNOP    0,16
 SLOTEXEC:
             dc.w    $6028
 sub_40805C12:
@@ -349,7 +349,7 @@ sub_40805C12:
             bne.b   .L4
             bsr.l   SLOTMGRPATCH
             bra.b   .L4
-            ds.b    8
+            CNOP    0,16
 .L4:
             exg     D0,D2
             exg     A3,A0
@@ -360,7 +360,7 @@ sub_40805C12:
             move.l  (SP)+,(4,A0)
             movem.l (SP)+,D3-D4/A2-A3
             rts
-            ds.b    12
+            CNOP    0,16
 CALCSPOINTER:
             movem.l D3-D6,-(SP)
             movea.l (4,A0),A1
@@ -514,7 +514,7 @@ StartSDeclMgr:
 .L2:
             lea     ($38,SP),SP
             rts
-            ds.b    8
+            CNOP    0,16
 INITSLOTMGR:
             movem.l D1/A1-A2,-(SP)
             bsr.w   sub_40805E48
@@ -981,7 +981,7 @@ sub_4080636E:
             movea.l (SP)+,A1
             tst.w   D0
             rts
-            ds.b    10
+            CNOP    0,16
 SLOTPRAM:
 READSLOTPRAM:
             moveq   #0,D0
@@ -1051,7 +1051,7 @@ FINDSINFORECPTR:
             move.w  #$FEAF,D0
 .L2:
             rts
-            ds.b    4
+            CNOP    0,16
 FINDSRSRCPTR:
             clr.b   ($33,A0)
             clr.l   ($18,A0)
@@ -1093,7 +1093,7 @@ PTRTOSLOT:
             tst.w   D0
             movem.l (SP)+,D1-D2
             rts
-            ds.b    14
+            CNOP    0,16
 READFHEADER:
             movem.l A1-A2,-(SP)
             movea.l (A0),A2
@@ -1113,7 +1113,7 @@ READFHEADER:
 .L1:
             movem.l (SP)+,A1-A2
             rts
-            ds.b    14
+            CNOP    0,16
 CKCARDSTAT:
             move.l  A2,-(SP)
             _sFindsInfoRecPtr
@@ -1549,7 +1549,7 @@ PSRTOSPBLOCK:
             move.l  #1,($18,A0)
 .L1:
             rts
-            ds.b    6
+            CNOP    0,16
 CALCSTEP:
             movem.l D1-D3/A1,-(SP)
             move.w  #$FEA6,D0
@@ -1687,7 +1687,7 @@ sub_40806C24:
             movem.l (SP)+,D1/A1
             tst.w   D0
             rts
-            ds.b    8
+            CNOP    0,16
 PREAD4BYTES:
             movem.l D1-D4/A1-A2,-(SP)
             move.l  ($18,A0),D2
@@ -1720,7 +1720,7 @@ sub_40806C6E:
 sub_40806C9E:
             movem.l (SP)+,D1-D4/A1-A2
             rts
-            ds.b    12
+            CNOP    0,16
 PBUSEXCEPTION:
             move.l  D0,-(SP)
             move.w  ($E,SP),D0
@@ -1771,7 +1771,7 @@ PRIMARY_INIT:
             suba.w  #$18,SP
             movea.l SP,A2
             jmp     PRIMARYINITRTN
-            ds.b    12
+            CNOP    0,16
 INITJMPTBL:
             movem.l A0-A2,-(SP)
             cmpi.l  #$FFFFFFFF,SDMJmpTblPtr
@@ -1866,6 +1866,5 @@ SlotManager:
 SlotEmpty:
             move.w  #-338,D0
             rts
-            ds.b    6
 
             EVEN

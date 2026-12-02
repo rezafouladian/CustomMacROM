@@ -5,7 +5,7 @@
 
             IMPORT  LoadSegPatch,UnloadSegPatch
 
-            SECTION "SegmentLoader",CODE
+            SECTION "SegmentLoader",CODE,ALIGN[16]
 
 Loader:
 LoadSeg:
@@ -66,7 +66,6 @@ LoadCode:
             rts
 UnloadSeg:
             bra.l   UnloadSegPatch
-            ds.b    66
 AppZoneAddr:
             _StripAddress
             move.l  ApplZone,-(SP)

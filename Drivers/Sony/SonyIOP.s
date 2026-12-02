@@ -251,7 +251,7 @@ IopDiskStatus:
 .L2:
             bsr.w   sub_4087112E
             bra.b   .SearchLoop
-            ds.b    12
+            CNOP    0,16
 .SearchLoop:
             cmp.w   (A2),D2
             addq.l  #8,A2

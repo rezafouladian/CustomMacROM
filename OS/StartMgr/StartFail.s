@@ -4,7 +4,7 @@
 
             IMPORT  TMRestart
 
-            SECTION "StartFail",CODE
+            SECTION "StartFail",CODE,ALIGN[16]
 
 CritErr:
             movem.l D0-D7/A0-A7,seVars

@@ -4,7 +4,7 @@
 
             IMPORT  BaseOfROM,RsrcEntryDRVR_51
 
-            SECTION "InSANE_FP020",CODE
+            SECTION "InSANE_FP020",CODE,ALIGN[16]
 
 ; FP020.a: PACK 4 SANE floating point (68020)
 

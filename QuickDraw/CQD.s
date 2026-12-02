@@ -76,7 +76,7 @@
             EXPORT  Translate24To32,TrimRect,UnionRect,UnionRgn,UnpackBits,UpdatePixMap
             EXPORT  XorRgn,XorSlab,A,GetDevPix
 
-            SECTION "CQD",CODE
+            SECTION "CQD",CODE,ALIGN[16]
 
 BLOCKHEAD:
 

@@ -1,9 +1,9 @@
             include "Include/ROMHeader.s"
 
-            EXPORT  Glue_Dequeue_DRVR_49,Glue_DisposPtr_DRVR_49,Glue_GetTrapAddress_DRVR_49,Glue_NewPtrSysClear_DRVR_49,Glue_NGetTrapAddress_DRVR_49,Glue_PBClose_DRVR_49
+            EXPORT  Glue_Dequeue_DRVR_49,Glue_DisposPtr_DRVR_49,Glue_GetTrapAddress_DRVR_49,Glue_NewPtrSysClear_DRVR_49,Glue_NGetTrapAddress_DRVR_49,Glue_PBClose_DRVR_49,netBOOT_End
             EXPORT  Glue_PBControl_DRVR_49,Glue_PBHOpen_DRVR_49,Glue_sNextTypesRsrc_DRVR_49,Glue_sReadDrvrName_DRVR_49
 
-            SECTION "NetBoot_Libraries",CODE
+            SECTION "NetBoot_Libraries",CODE,ALIGN[2]                ; module of a linked resource: no gap
 
 Glue_CompactMem_DRVR_49:
             movea.l (SP)+,A1
@@ -107,4 +107,5 @@ Glue_PBHOpen_DRVR_49:
             move.w  D0,(SP)
             jmp     (A1)
 
+netBOOT_End:
             EVEN

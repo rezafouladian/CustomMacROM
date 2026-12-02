@@ -4,7 +4,7 @@
 
             IMPORT  getAddrModePatch,getFPUTypePatch,getPageSizePatch,findLong,newGestalt,A
 
-            SECTION "GestaltFunction",CODE
+            SECTION "GestaltFunction",CODE,ALIGN[16]
 
 GestaltTrap_:
             cmpi.w  #$A1AD,D1

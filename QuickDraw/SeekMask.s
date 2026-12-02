@@ -24,7 +24,7 @@ ALLOCRUNBUF:
             movea.l SP,A0
             addq.w  #4,A0
             jmp     (D2.l)
-            ds.b    6
+            CNOP    0,16
 GetSeek:
             move.l  (4,SP),D3
             lea     ($C,SP,D3.w*4),A3
@@ -157,7 +157,7 @@ gsSeekTbl:
 SEEKOK:
             move.w  #$7FFF,D2
             rts
-            ds.b    6
+            CNOP    0,16
 RECTMASK:
             movem.l D3-D5/A4-A6,-(SP)
             movea.l (-$34,A6),A1
@@ -180,7 +180,7 @@ RETRECTM:
 .L1:
             moveq   #1,D2
             rts
-            ds.b    6
+            CNOP    0,16
 A:
             lea     (-$3C,A6),A1
             move.w  (-4,A6),D0
@@ -238,7 +238,7 @@ AX:
             movem.l (SP)+,D3-D5/A4-A6
             moveq   #1,D2
             rts
-            ds.b    12
+            CNOP    0,16
             move.w  (-4,A6),D0
             lea     (-$3C,A6),A1
             bsr.b   .L90
@@ -324,7 +324,7 @@ AX:
             movem.l (SP)+,D2-D5/A4-A6
             moveq   #1,D2
             rts
-            ds.b    14
+            CNOP    0,16
             move.w  (-4,A6),D0
             lea     (-$3C,A6),A1
             bsr.w   .L90
@@ -543,7 +543,7 @@ AX:
             move.l  D1,(A2)
             movem.l (SP)+,D1/D3-D6
             rts
-            ds.b    6
+            CNOP    0,16
             dc.w    $206E,$FFF8
             movem.l D1-D7/A3-A5,-(SP)
             movea.l (-$C,A6),A2
@@ -630,7 +630,7 @@ AX:
             move.l  D1,(A2)
             movem.l (SP)+,D1-D7/A3-A5
             rts
-            ds.b    14
+            CNOP    0,16
             dc.w    $206E,$FFF8
             movem.l D1-D7/A3-A4,-(SP)
             movea.l (-$C,A6),A2
@@ -773,7 +773,7 @@ AX:
             move.l  D1,(A2)
             movem.l (SP)+,D1-D6/A4
             rts
-            ds.b    14
+            CNOP    0,16
             dc.w    $206E,$FFF8
             movem.l D1-D6/A4,-(SP)
             movea.l (-$C,A6),A2
@@ -952,7 +952,7 @@ endRun16:
             move.l  D3,(A2)
             movem.l (SP)+,D3-D5
             rts
-            ds.b    10
+            CNOP    0,16
 RUN16:
             lea     AX.L104(PC),A0
             move.l  A0,(-$18,A6)
@@ -1059,7 +1059,7 @@ RUN16:
             dbra    D5,.blit1
             move.l  D3,(A2)+
             bra.w   endRun16
-            ds.b    4
+            CNOP    0,16
 Forwards32:
             dc.w    $206E,$FFF8
             movem.l D3-D5,-(SP)
@@ -1102,7 +1102,7 @@ endRun32:
             move.l  D3,(A2)
             movem.l (SP)+,D3-D5
             rts
-            ds.b    14
+            CNOP    0,16
 RUN32:
             lea     Forwards32,A0
             move.l  A0,(-$18,A6)
@@ -1155,4 +1155,4 @@ RUN32:
             dbra    D5,.blit1
             move.l  D3,(A2)+
             bra.w   endRun32
-            ds.b    12
+            CNOP    0,16

@@ -20,7 +20,7 @@
             IMPORT  GetBlock,InitCache,MarkA5Block,MarkBlock,RelBlock,TrashBlocks
             IMPORT  TrashFBlocks,TrashVBlks
 
-            SECTION "TFS",CODE
+            SECTION "TFS",CODE,ALIGN[16]
 
 TurboFS:
 TFSDispatch:

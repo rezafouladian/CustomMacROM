@@ -619,7 +619,7 @@ INITIOPMGR:
             suba.l  A3,A3
             bsr.b   .InstallIOP
 .SWIMIOPdone:
-.Done
+.Done:
             move    (SP)+,SR
             movem.l (SP)+,D0/A0-A3
             rts

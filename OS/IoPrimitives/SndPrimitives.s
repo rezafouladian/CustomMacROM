@@ -4,7 +4,7 @@
 
             IMPORT  USTPMGRSENDBYTE,ClearASCInt,DisableASCInts,EnableASCInts,SendEgretCmd
 
-            SECTION "SndPrimitives",CODE
+            SECTION "SndPrimitives",CODE,ALIGN[16]
 
 SNDPRIM:
             dc.w    11                          ; number of entries, TIM (PowerBook 140/170)
@@ -377,6 +377,5 @@ DBLiteDFACSend:
             lea     ($E,SP),SP
             movem.l (SP)+,D1-D2/A0-A1
             rts
-            ds.b    1966
 
             EVEN

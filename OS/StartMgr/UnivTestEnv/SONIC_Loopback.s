@@ -1,6 +1,6 @@
             include "Include/ROMHeader.s"
 
-            SECTION "SONIC_Loopback",CODE
+            SECTION "SONIC_Loopback",CODE,ALIGN[16]
 
 SONIC_Loopback:
             link.w  A6,#-$2E
@@ -881,6 +881,5 @@ SONIC_Loopback:
             movem.l (-$4A,A6),D3-D7/A3-A4
             unlk    A6
             rts
-            ds.b    10
 
             EVEN

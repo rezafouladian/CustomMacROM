@@ -784,6 +784,5 @@ AddDrive:
             jsr     (QStuff.w,PC)
             moveq   #0,D0
             rts
-            ds.b    10
 
             EVEN

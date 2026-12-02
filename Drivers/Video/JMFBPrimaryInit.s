@@ -1,6 +1,6 @@
             include "Include/ROMHeader.s"
 
-            SECTION "JMFBPrimaryInit",CODE
+            SECTION "JMFBPrimaryInit",CODE,ALIGN[16]
 
 JMFBPRIMARYINIT:
             dc.w    $4E71

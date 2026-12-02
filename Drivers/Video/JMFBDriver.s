@@ -1,6 +1,6 @@
             include "Include/ROMHeader.s"
 
-            SECTION "JMFBDriver",CODE
+            SECTION "JMFBDriver",CODE,ALIGN[16]
 
 JMFBDRVR:
             dc.b    $4C

@@ -7,7 +7,7 @@
             IMPORT  NMRemove,NewSCPtr,NewSHandle,StripAddress_2,equalstring,disable
             IMPORT  spl_,A
 
-            SECTION "NotificationMgrC",CODE
+            SECTION "NotificationMgrC",CODE,ALIGN[16]
 
 getpid:
             subq.l  #4,SP
@@ -33,7 +33,7 @@ getpid:
             moveq   #-1,D0
 .L2:
             rts
-            ds.b    14
+            CNOP    0,16
 GetFreeAux:
             movem.l A3-A4,-(SP)
             movea.l ($C,SP),A4
@@ -49,7 +49,7 @@ GetFreeAux:
 .L2:
             movem.l (SP)+,A3-A4
             rts
-            ds.b    14
+            CNOP    0,16
 AddAuxRec:
             link.w  A6,#0
             movem.l A3-A4,-(SP)
@@ -70,7 +70,7 @@ AddAuxRec:
             movem.l (-8,A6),A3-A4
             unlk    A6
             rts
-            ds.b    8
+            CNOP    0,16
 LinkAuxRec:
             movem.l A3-A4,-(SP)
             movea.l ($C,SP),A4
@@ -81,7 +81,7 @@ LinkAuxRec:
             move.l  A3,(8,A4)
             movem.l (SP)+,A3-A4
             rts
-            ds.b    10
+            CNOP    0,16
 UnLinkAuxRecs:
             movem.l A3-A4,-(SP)
             movea.l ($C,SP),A4
@@ -97,7 +97,7 @@ UnLinkAuxRecs:
             bne.b   .L1
             movem.l (SP)+,A3-A4
             rts
-            ds.b    10
+            CNOP    0,16
 InsertMarkRec:
             movem.l D6-D7/A3-A4,-(SP)
             movea.l ($14,SP),A4
@@ -139,7 +139,7 @@ InsertMarkRec:
             move.l  A3,D0
             movem.l (SP)+,D6-D7/A3-A4
             rts
-            ds.b    12
+            CNOP    0,16
 InsertIconRec:
             movem.l A3-A4,-(SP)
             movea.l ($C,SP),A4
@@ -159,7 +159,7 @@ InsertIconRec:
             move.l  A3,D0
             movem.l (SP)+,A3-A4
             rts
-            ds.b    12
+            CNOP    0,16
 ValidIconRec:
             movem.l A3-A4,-(SP)
             movea.l ($C,SP),A4
@@ -201,7 +201,7 @@ NMInit:
             move.l  D0,($2A,A0)
             addq.l  #8,SP
             rts
-            ds.b    6
+            CNOP    0,16
 _NMInstall_:
             move.l  A3,-(SP)
             movea.l (8,SP),A3
@@ -225,7 +225,7 @@ _NMInstall_:
 .L2:
             movea.l (SP)+,A3
             rts
-            ds.b    6
+            CNOP    0,16
 _NMRemove_:
             movem.l D7/A3,-(SP)
             movea.l ($C,SP),A3
@@ -257,7 +257,7 @@ _NMRemove_:
 .L4:
             movem.l (SP)+,D7/A3
             rts
-            ds.b    4
+            CNOP    0,16
 AddrInRange:
             link.w  A6,#0
             movem.l A3-A4,-(SP)
@@ -288,7 +288,7 @@ AddrInRange:
             movem.l (-8,A6),A3-A4
             unlk    A6
             rts
-            ds.b    4
+            CNOP    0,16
 CopyString:
             movem.l A3-A4,-(SP)
             movea.l ($C,SP),A4
@@ -305,7 +305,7 @@ CopyString:
             movea.l (SP)+,A0
             addq.w  #8,SP
             jmp     (A0)
-            ds.b    6
+            CNOP    0,16
 FlushApplNM:
             movem.l D7/A3-A4,-(SP)
             move.l  SysZone,D0
@@ -339,7 +339,7 @@ FlushApplNM:
 .L4:
             movem.l (SP)+,D7/A3-A4
             rts
-            ds.b    14
+            CNOP    0,16
 NMFILTER:
             link.w  A6,#-$E
             movem.l D7/A3-A4,-(SP)
@@ -426,7 +426,7 @@ DEFBUTPROC:
             movea.l (SP)+,A0
             addq.w  #6,SP
             jmp     (A0)
-            ds.b    6
+            CNOP    0,16
 FindItem:
             link.w  A6,#-$100
             movem.l D7/A3-A4,-(SP)
@@ -676,7 +676,7 @@ SWAPDAMARK:
             movea.l (SP)+,A0
             addq.w  #8,SP
             jmp     (A0)
-            ds.b    10
+            CNOP    0,16
 MarkItem:
             link.w  A6,#0
             movem.l A3-A4,-(SP)
@@ -725,7 +725,7 @@ RotateIcon:
             movea.l (-4,A6),A3
             unlk    A6
             rts
-            ds.b    14
+            CNOP    0,16
 DoSound:
             link.w  A6,#0
             movem.l A3-A4,-(SP)
@@ -924,7 +924,7 @@ DoDialog:
             movem.l (-$12C,A6),D5-D7/A3-A4
             unlk    A6
             rts
-            ds.b    4
+            CNOP    0,16
 DoRespProc:
             link.w  A6,#0
             movem.l A3-A4,-(SP)
@@ -949,7 +949,7 @@ DoRespProc:
             movem.l (-8,A6),A3-A4
             unlk    A6
             rts
-            ds.b    12
+            CNOP    0,16
 NMGNEFILTER:
             movem.l D7/A3-A4,-(SP)
             movea.l ($B60).w,A0
@@ -1212,6 +1212,5 @@ NMTask:
             movem.l (-$1C,A6),D4-D7/A3-A4
             unlk    A6
             rts
-            ds.b    8
 
             EVEN

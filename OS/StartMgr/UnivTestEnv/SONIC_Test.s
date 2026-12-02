@@ -2,7 +2,7 @@
 
             IMPORT  SONIC_InterruptHandler
 
-            SECTION "SONIC_Test",CODE
+            SECTION "SONIC_Test",CODE,ALIGN[16]
 
 Timeout:
             movem.l D5-D7/A3,-(SP)
@@ -26,7 +26,7 @@ Timeout:
 .L4:
             movem.l (SP)+,D5-D7/A3
             rts
-            ds.b    4
+            CNOP    0,16
 SONIC_Init_CAMDMA_params:
             link.w  A6,#-4
             movem.l D3/D6-D7/A3-A4,-(SP)
@@ -73,7 +73,7 @@ SONIC_Init_CAMDMA_params:
             movem.l (-$18,A6),D3/D6-D7/A3-A4
             unlk    A6
             rts
-            ds.b    4
+            CNOP    0,16
 SONIC_Init_Loopback_params:
             movem.l D3/D6-D7/A3-A4,-(SP)
             movea.l ($18,SP),A4
@@ -249,7 +249,7 @@ SONIC_Init_Loopback_params:
 .L13:
             movem.l (SP)+,D3/D6-D7/A3-A4
             rts
-            ds.b    14
+            CNOP    0,16
 SONIC_Install_Interrupt_Handler:
             link.w  A6,#-4
             movem.l A3-A4,-(SP)
@@ -292,7 +292,7 @@ SONIC_Install_Interrupt_Handler:
             movem.l (-$C,A6),A3-A4
             unlk    A6
             rts
-            ds.b    10
+            CNOP    0,16
 SONIC_Remove_Interrupt_Handler:
             link.w  A6,#-4
             movem.l A3-A4,-(SP)
@@ -336,7 +336,7 @@ SONIC_Remove_Interrupt_Handler:
             movem.l (-$C,A6),A3-A4
             unlk    A6
             rts
-            ds.b    6
+            CNOP    0,16
 SONIC_Test:
             link.w  A6,#-$208
             movem.l D5-D7/A3-A4,-(SP)
@@ -548,6 +548,5 @@ SONIC_Test:
             movem.l (-$21C,A6),D5-D7/A3-A4
             unlk    A6
             rts
-            ds.b    8
 
             EVEN

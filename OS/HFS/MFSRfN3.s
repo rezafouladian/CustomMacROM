@@ -230,4 +230,4 @@ DAlBlks:
             bsr.w   MarkVCB
 .L2:
             rts
-            ds.b    12
+            CNOP    0,16

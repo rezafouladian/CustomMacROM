@@ -5,7 +5,7 @@
 
             IMPORT  DEBUGPWRMGRADBPATCH2,EGRETPOWEROFF,INITRELIABILITY,SETRESPONSEPARAMS
 
-            SECTION "EgretPatchesToo",CODE
+            SECTION "EgretPatchesToo",CODE,ALIGN[16]
 
 EGRETPATCHTOO:
 EGRETDISPATCHPATCH:
@@ -205,6 +205,5 @@ sub_40885604:
             subi.l  #$40000,D0
             movem.l (SP)+,D0
             rts
-            ds.b    1508
 
             EVEN

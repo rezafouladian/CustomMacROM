@@ -1,6 +1,6 @@
             include "Include/ROMHeader.s"
 
-            SECTION "SONIC_CAMDMA",CODE
+            SECTION "SONIC_CAMDMA",CODE,ALIGN[16]
 
 SONIC_CAMDMA:
             link.w  A6,#-4
@@ -229,6 +229,5 @@ SONIC_CAMDMA:
             movem.l (-$1C,A6),D4-D7/A3-A4
             unlk    A6
             rts
-            ds.b    14
 
             EVEN

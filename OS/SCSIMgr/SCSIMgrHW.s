@@ -1,11 +1,11 @@
             include "Include/ROMHeader.s"
 
-            EXPORT  DMAPENDINGPATCH,FASTREADOSS,FASTWRITEOSS,PFastReadOSS,PFASTWRITEOSS,SCSIIntHnd
+            EXPORT  DMAPENDINGPATCH,FASTREADOSS,FASTWRITEOSS,PFastReadOSS,PFASTWRITEOSS,SCSIIntHnd,ARB,BUSERRHANDLER,CLEARIRQ,DELAY22,DISENABLE,FASTWRITE,FastComp,FastRead,PFASTWRITE,PFastRead,Sel,SlowComp,SlowRead,SlowWrite,Transfer
             EXPORT  VFASTREADOSS,VFASTWRITEOSS
 
-            IMPORT  ClearSCSIInt,DisableSCSIInts,EnableSCSIInts
+            IMPORT  ClearSCSIInt,DisableSCSIInts,EnableSCSIInts,SCSI96BUSERRPATCH
 
-            SECTION "SCSIMgrHW",CODE
+            SECTION "SCSIMgrHW",CODE,ALIGN[16]
 
 SCSIHW:
 CLEARIRQ:
@@ -43,8 +43,7 @@ sub_40808A7A:
             move.w  D0,-(SP)
             rte
 .L4:
-            dc.w    $60FF,$0008,$FC04
-            ds.b    6
+            bra.l   SCSI96BUSERRPATCH
 ARB:
             movem.l D1-D2/A0-A3,-(SP)
             move.w  #2,($E,A5)
@@ -999,6 +998,5 @@ FastComp:
             sub.l   D5,D1
             moveq   #6,D3
             rts
-            ds.b    4
 
             EVEN

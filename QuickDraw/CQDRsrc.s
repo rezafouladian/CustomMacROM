@@ -4,7 +4,7 @@
 
             IMPORT  BaseOfROM,RsrcEntrywctb_0
 
-            SECTION "CQDRsrc",CODE
+            SECTION "CQDRsrc",CODE,ALIGN[16]
 
 RsrcEntrymitq_0:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'mitq' 0 (20 bytes) - Combo mask
@@ -14,10 +14,10 @@ RsrcEntrymitq_0:
             dc.w    0                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            ds.b    12
             dc.l    $C0A00000,$00000020,$0000015C   ; Block header
 Rsrcmitq_0:
             dc.l    $000012A0,$00002200,$00003C00,$00000000
+            CNOP    0,16
 RsrcEntrygama_0:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'gama' 0 "StdGamma" (276 bytes) - Combo mask
             dc.l    RsrcEntrymitq_0-BaseOfROM       ; Next entry
@@ -26,7 +26,6 @@ RsrcEntrygama_0:
             dc.w    0                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    8,'StdGamma'                    ; Name
-            ds.b    4
             dc.l    $C0A00000,$00000120,$00000154   ; Block header
 Rsrcgama_0:
             dc.w    $0000,$0000,$0000,$0001,$0100,$0008,$0005,$090B
@@ -46,6 +45,7 @@ Rsrcgama_0:
             dc.w    $E0E1,$E1E2,$E3E4,$E4E5,$E6E7,$E7E8,$E9E9,$EAEB
             dc.w    $ECEC,$EDEE,$EEEF,$F0F1,$F1F2,$F3F3,$F4F5,$F5F6
             dc.w    $F7F8,$F8F9,$FAFA,$FBFC,$FCFD,$FEFF,$0000,$0000
+            CNOP    0,16
 RsrcEntryclut_127:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'clut' 127 "DefQDColors" (84 bytes) - Combo mask
             dc.l    RsrcEntrygama_0-BaseOfROM       ; Next entry
@@ -54,7 +54,6 @@ RsrcEntryclut_127:
             dc.w    127                             ; ID
             dc.b    $58                             ; Attributes
             dc.b    11,'DefQDColors'                ; Name
-            dc.b    $00
             dc.l    $C0A00000,$00000060,$0000014C   ; Block header
 Rsrcclut_127:
             dc.w    $0000,$007F,$0000,$0007,$0000,$0000,$0000,$0000
@@ -70,7 +69,6 @@ RsrcEntryclut_8:
             dc.w    8                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    7,'8BitStd'                     ; Name
-            ds.b    5
             dc.l    $C0A00000,$00000820,$00000144   ; Block header
 Rsrcclut_8:
             dc.w    $0000,$0008,$8000,$00FF,$0000,$FFFF,$FFFF,$FFFF
@@ -210,7 +208,6 @@ RsrcEntryclut_4:
             dc.w    4                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    7,'4BitStd'                     ; Name
-            ds.b    5
             dc.l    $C0A00000,$000000A0,$0000013C   ; Block header
 Rsrcclut_4:
             dc.w    $0000,$0004,$8000,$000F,$0000,$FFFF,$FFFF,$FFFF
@@ -230,7 +227,6 @@ RsrcEntryclut_2:
             dc.w    2                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    7,'2BitStd'                     ; Name
-            ds.b    5
             dc.l    $C0A00000,$00000040,$00000134   ; Block header
 Rsrcclut_2:
             dc.w    $0000,$0002,$8000,$0003,$0000,$FFFF,$FFFF,$FFFF
@@ -244,7 +240,6 @@ RsrcEntryclut_1:
             dc.w    1                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    7,'1BitStd'                     ; Name
-            ds.b    5
             dc.l    $C0A00000,$00000030,$0000012C   ; Block header
 Rsrcclut_1:
             dc.w    $0000,$0001,$8000,$0001,$0000,$FFFF,$FFFF,$FFFF

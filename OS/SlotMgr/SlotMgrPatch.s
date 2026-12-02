@@ -5,7 +5,7 @@
 
             IMPORT  CacheFlush,ENDGETSLOTDRVR,GOTSLOTHANDLER,INTHANDLERNOVIA2,ORIGGETSLOTDRVR,SlotIntCommon
 
-            SECTION "SlotMgrPatch",CODE
+            SECTION "SlotMgrPatch",CODE,ALIGN[16]
 
 ; SlotMgrPatch.a: Slot Manager ROM overpatches (1K-aligned overpatch slot at $8BC00).
 ; Later rolled into SlotMgr.a, SlotMgrInit.a and SlotInterrupts.a.
@@ -241,6 +241,5 @@ ALLOCSLOTOVERPATCH2:
             lea     ($18,A0),A0
             move.w  #$FECF,(4,A0)
             rts
-            ds.b    1356
 
             EVEN

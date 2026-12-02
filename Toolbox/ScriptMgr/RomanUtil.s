@@ -4,7 +4,7 @@
 
             IMPORT  BitBucket,STDEXIT,STDUNLINK,A
 
-            SECTION "RomanUtil",CODE
+            SECTION "RomanUtil",CODE,ALIGN[16]
 
 RomanPrint:
             rts
@@ -533,7 +533,7 @@ FixSpExtra:
             lsl.l   #8,D1
             move.l  D1,(4,SP)
             rts
-            ds.b    8
+            CNOP    0,16
 XVisibleLength:
             link.w  A6,#0
             movea.l ($10,A6),A0
@@ -565,7 +565,7 @@ XVisibleLength:
             move.l  D2,($14,A6)
             move.w  #$C,D0
             bra.w   STDUNLINK
-            ds.b    12
+            CNOP    0,16
 PrintAction:
             movem.l D0-D7/A0-A6,-(SP)
             movea.l IntlSpec,A4

@@ -2,9 +2,10 @@
 
             EXPORT  RsrcEntryDRVR_50
 
-            IMPORT  BaseOfROM,DoATControl,DoOpenLap,RsrcEntryDRVR_49
+            IMPORT  BaseOfROM,DoATControl,DoOpenLap,RsrcEntryDRVR_49,ATBOOT_End
 
-            SECTION "ATBoot",CODE
+            SECTION "ATBoot",CODE,ALIGN[16]
+RsrcBase:
 
 RsrcEntryDRVR_50:
             dc.b    $18,$00,$00,$00,$00,$00,$00,$00 ; Resource 'DRVR' 50 ".ATBOOT" (17796 bytes) - Combo mask
@@ -14,8 +15,8 @@ RsrcEntryDRVR_50:
             dc.w    50                              ; ID
             dc.b    $58                             ; Attributes
             dc.b    7,'.ATBOOT'                     ; Name
-            ds.b    5
-            dc.l    $C0A00000,$00004590,$000001D4   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(ATBOOT_End-ATBOOT+27)&-16,$000001A4   ; Block header
 ATBOOT:
             dc.w    $4400                           ; drvrFlags
             dc.w    0                               ; drvrDelay

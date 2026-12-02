@@ -5,7 +5,7 @@
 
             IMPORT  NMTask,A
 
-            SECTION "DeskMgr",CODE
+            SECTION "DeskMgr",CODE,ALIGN[16]
 
 DeskMgr:
 SystemEvent:

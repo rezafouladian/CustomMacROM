@@ -4,7 +4,7 @@
 
             IMPORT  SwapIcon,SwapKybd,A
 
-            SECTION "ScriptMgrUtil",CODE
+            SECTION "ScriptMgrUtil",CODE,ALIGN[16]
 
 STDUNLINK:
             unlk    A6

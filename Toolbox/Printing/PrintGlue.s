@@ -4,7 +4,7 @@
 
             IMPORT  A
 
-            SECTION "PrintGlue",CODE
+            SECTION "PrintGlue",CODE,ALIGN[16]
 
 PrGlue:
             link.w  A6,#0

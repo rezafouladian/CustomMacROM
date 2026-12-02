@@ -2,7 +2,7 @@
 
             EXPORT  HMMMMMM
 
-            SECTION "OverPatchPicture",CODE
+            SECTION "OverPatchPicture",CODE,ALIGN[16]
 
 ; Compressed copyright picture drawn by DrawCopyrightPicture in OverPatch
 ; (PictureData in OverPatch.a). Decoded by GetPictureHandle.

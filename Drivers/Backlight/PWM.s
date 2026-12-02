@@ -4,7 +4,7 @@
 
             IMPORT  abs,asahiTbl,PotInputRangeShiftTblPWM,PWMMaxTbl,timTbl,timTblLow
 
-            SECTION "BacklightPWM",CODE
+            SECTION "BacklightPWM",CODE,ALIGN[2]                ; module of a linked resource: no gap
 
 InitPWMControls:
             movem.l D6-D7/A3,-(SP)

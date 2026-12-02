@@ -4,19 +4,18 @@
 
             IMPORT  _NMInstall_,_NMRemove_
 
-            SECTION "NotificationMgr",CODE
+            SECTION "NotificationMgr",CODE,ALIGN[16]
 
 __NMINSTALL:
             move.l  A0,-(SP)
             bsr.w   _NMInstall_
             addq.l  #4,SP
             rts
-            ds.b    6
+            CNOP    0,16
 __NMREMOVE:
             move.l  A0,-(SP)
             bsr.w   _NMRemove_
             addq.l  #4,SP
             rts
-            ds.b    6
 
             EVEN

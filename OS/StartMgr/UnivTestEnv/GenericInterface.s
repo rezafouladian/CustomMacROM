@@ -7,7 +7,7 @@
             IMPORT  InitHeap,FindFirstNode,FindKeyedNode,FindNextNode,InitList,InitNode_2
             IMPORT  InsertNode,DoSubtest,DoTest
 
-            SECTION "GenericInterface",CODE
+            SECTION "GenericInterface",CODE,ALIGN[16]
 
 GI_InitInterface:
             link.w  A6,#0
@@ -62,14 +62,14 @@ GI_InitInterface:
             movem.l (-8,A6),D7/A3
             unlk    A6
             rts
-            ds.b    12
+            CNOP    0,16
 GI_GetVersion:
             move.l  A3,-(SP)
             movea.l (8,SP),A3
             move.l  A3,D0
             movea.l (SP)+,A3
             rts
-            ds.b    4
+            CNOP    0,16
 GI_InstallTest:
             link.w  A6,#0
             movem.l D7/A3-A4,-(SP)
@@ -139,7 +139,7 @@ GI_InstallSubtest:
             movem.l (-$C,A6),D7/A3-A4
             unlk    A6
             rts
-            ds.b    6
+            CNOP    0,16
 GI_FindTest:
             link.w  A6,#0
             move.l  A3,-(SP)
@@ -159,7 +159,7 @@ GI_FindFirstTest:
             addq.l  #4,SP
             movea.l (SP)+,A3
             rts
-            ds.b    12
+            CNOP    0,16
 GI_FindNextTest:
             move.l  A3,-(SP)
             movea.l (8,SP),A3
@@ -168,7 +168,7 @@ GI_FindNextTest:
             addq.l  #4,SP
             movea.l (SP)+,A3
             rts
-            ds.b    12
+            CNOP    0,16
 GI_FindSubtest:
             link.w  A6,#0
             move.l  A3,-(SP)
@@ -188,7 +188,7 @@ GI_FindFirstSubtest:
             addq.l  #4,SP
             movea.l (SP)+,A3
             rts
-            ds.b    12
+            CNOP    0,16
 GI_FindNextSubtest:
             move.l  A3,-(SP)
             movea.l (8,SP),A3
@@ -197,7 +197,7 @@ GI_FindNextSubtest:
             addq.l  #4,SP
             movea.l (SP)+,A3
             rts
-            ds.b    12
+            CNOP    0,16
 GI_ExecuteTest:
             link.w  A6,#0
             move.l  A3,-(SP)
@@ -211,7 +211,7 @@ GI_ExecuteTest:
             movea.l (-4,A6),A3
             unlk    A6
             rts
-            ds.b    8
+            CNOP    0,16
 GI_AllocPermMem:
             link.w  A6,#0
             move.l  A3,-(SP)
@@ -222,7 +222,7 @@ GI_AllocPermMem:
             movea.l (-4,A6),A3
             unlk    A6
             rts
-            ds.b    4
+            CNOP    0,16
 GI_AllocTempMem:
             link.w  A6,#0
             move.l  A3,-(SP)
@@ -233,7 +233,7 @@ GI_AllocTempMem:
             movea.l (-4,A6),A3
             unlk    A6
             rts
-            ds.b    4
+            CNOP    0,16
 GI_FreeTempMem:
             move.l  A3,-(SP)
             movea.l (8,SP),A3
@@ -242,7 +242,7 @@ GI_FreeTempMem:
             addq.l  #4,SP
             movea.l (SP)+,A3
             rts
-            ds.b    14
+            CNOP    0,16
 GI_GetLastTestID:
             move.l  A3,-(SP)
             movea.l (8,SP),A3

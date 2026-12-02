@@ -4,7 +4,7 @@
 
             IMPORT  BaseOfROM,RsrcEntryPACK_5_2
 
-            SECTION "InSANE_FPHW",CODE
+            SECTION "InSANE_FPHW",CODE,ALIGN[16]
 
 ; FPHW.a: PACK 4 SANE floating point (FPU)
 

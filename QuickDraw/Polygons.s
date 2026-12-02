@@ -62,7 +62,7 @@ StdDraw_Polygons:
             jsr     DrawPoly
 .L2:
             rts
-            ds.b    6
+            CNOP    0,16
 FramePoly:
             moveq   #0,D0
             bra.b   CallPoly
@@ -102,7 +102,7 @@ CallPoly:
             movea.l ($18,A0),A0
 .L1:
             jmp     (A0)
-            ds.b    10
+            CNOP    0,16
 OpenPoly:
             jsr     ([$1058.w])
             clr.l   -(SP)
@@ -121,7 +121,7 @@ OpenPoly:
             clr.l   (A1)+
             clr.l   (A1)+
             rts
-            ds.b    10
+            CNOP    0,16
 ClosePoly:
             movem.l D3-D7/A4,-(SP)
             movea.l (A5),A4
@@ -180,7 +180,7 @@ KillPoly:
             movea.l (SP)+,A0
             _DisposHandle
             jmp     (A1)
-            ds.b    8
+            CNOP    0,16
 OffsetPoly:
             movea.l (SP)+,A0
             move.w  (SP)+,D0
@@ -196,7 +196,7 @@ OffsetPoly:
             add.w   D1,(A1)+
             dbra    D2,.L1
             jmp     (A0)
-            ds.b    4
+            CNOP    0,16
 MapPoly:
             link.w  A6,#0
             movem.l D7/A2-A4,-(SP)
@@ -233,7 +233,7 @@ MapPoly:
             movem.l (SP)+,D7/A2-A4
             unlk    A6
             rtd     #$C
-            ds.b    4
+            CNOP    0,16
 FrPoly:
             link.w  A6,#0
             movem.l D6-D7/A4,-(SP)
@@ -262,7 +262,7 @@ FrPoly:
             bset    #7,HiliteMode
             unlk    A6
             rtd     #4
-            ds.b    14
+            CNOP    0,16
 
             include "QuickDraw/QuickPolys.s"
 
@@ -410,4 +410,4 @@ DrawPoly:
 .L14:
             unlk    A6
             rtd     #$A
-            ds.b    10
+            CNOP    0,16

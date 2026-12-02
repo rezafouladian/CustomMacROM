@@ -6,18 +6,18 @@
 
             IMPORT  A
 
-            SECTION "NotificationMgr_Libraries",CODE
+            SECTION "NotificationMgr_Libraries",CODE,ALIGN[16]
 
 NMInstall:
             movea.l (4,SP),A0
             _NMInstall
             rts
-            ds.b    8
+            CNOP    0,16
 NMRemove:
             movea.l (4,SP),A0
             _NMRemove
             rts
-            ds.b    8
+            CNOP    0,16
 NewSPtr:
             move.l  (4,SP),D0
             _NewPtrSys
@@ -91,7 +91,7 @@ equalstring:
             movea.l (SP)+,A0
             lea     ($C,SP),SP
             jmp     (A0)
-            ds.b    10
+            CNOP    0,16
 NGETTRAPADDRESS:
             movea.l (SP)+,A1
             move.b  (SP)+,D1
@@ -106,31 +106,31 @@ NGETTRAPADDRESS:
 .L2:
             move.l  A0,(4,SP)
             rts
-            ds.b    8
+            CNOP    0,16
 DisposPtr:
             movea.l (4,SP),A0
             _DisposPtr
             move.w  D0,MemErr
             rts
-            ds.b    4
+            CNOP    0,16
 DisposHandle:
             movea.l (4,SP),A0
             _DisposHandle
             move.w  D0,MemErr
             rts
-            ds.b    4
+            CNOP    0,16
 HLock_2:
             movea.l (4,SP),A0
             _HLock
             move.w  D0,MemErr
             rts
-            ds.b    4
+            CNOP    0,16
 HUnlock_2:
             movea.l (4,SP),A0
             _HUnlock
             move.w  D0,MemErr
             rts
-            ds.b    4
+            CNOP    0,16
 SetHandleSize_2:
             movea.l (4,SP),A0
             move.l  (8,SP),D0
@@ -141,7 +141,7 @@ GetHandleSize_2:
             movea.l (4,SP),A0
             _GetHandleSize
             rts
-            ds.b    8
+            CNOP    0,16
 BlockMove_2:
             movea.l (4,SP),A0
             movea.l (8,SP),A1
@@ -149,12 +149,12 @@ BlockMove_2:
             _BlockMove
             move.w  D0,MemErr
             rts
-            ds.b    12
+            CNOP    0,16
 HGetState:
             movea.l (4,SP),A0
             _HGetState
             rts
-            ds.b    8
+            CNOP    0,16
 HSetState:
             movea.l (4,SP),A0
             move.l  (8,SP),D0
@@ -165,24 +165,23 @@ StripAddress_2:
             move.l  (4,SP),D0
             _StripAddress
             rts
-            ds.b    8
+            CNOP    0,16
 Enqueue_2:
             movea.l (4,SP),A0
             movea.l (8,SP),A1
             _Enqueue
             rts
-            ds.b    4
+            CNOP    0,16
 Dequeue_2:
             movea.l (4,SP),A0
             movea.l (8,SP),A1
             _Dequeue
             rts
-            ds.b    4
+            CNOP    0,16
 Delay_2:
             movea.l (4,SP),A0
             _Delay
             move.l  D0,(8,SP)
             rts
-            ds.b    4
 
             EVEN

@@ -4,7 +4,7 @@
 
             IMPORT  BaseOfROM,RsrcEntryCDEF_1
 
-            SECTION "ButtonCDEF",CODE
+            SECTION "ButtonCDEF",CODE,ALIGN[16]
 
 RsrcEntryCDEF_0:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'CDEF' 0 (1268 bytes) - Combo mask
@@ -14,7 +14,6 @@ RsrcEntryCDEF_0:
             dc.w    0                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            ds.b    12
             dc.l    $C0A00000,$00000500,$000000EC   ; Block header
 RsrcCDEF_0:
             bra.b   .L1

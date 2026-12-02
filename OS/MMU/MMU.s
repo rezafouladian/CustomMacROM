@@ -2,7 +2,7 @@
 
             EXPORT  InitMMUGlobals,InitMMUTrap,MMUCleanupFor8Mb
 
-            SECTION "MMU",CODE
+            SECTION "MMU",CODE,ALIGN[16]
 
 MMUSTUFF:
 ; InitMMUTrap
@@ -188,6 +188,5 @@ SwapHMMU:
             move    (SP)+,SR
 .L3:
             rts
-            ds.b    38
 
             EVEN

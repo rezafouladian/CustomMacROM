@@ -45,7 +45,7 @@ StdDraw_Rects:
             jsr     DrawRect
 .L3:
             rts
-            ds.b    12
+            CNOP    0,16
 STDDEVLOOP:
             link.w  A6,#-$26
             clr.l   (-$C,A6)
@@ -208,7 +208,7 @@ STDDEVLOOP:
             bset    #7,HiliteMode
             unlk    A6
             rtd     #8
-            ds.b    10
+            CNOP    0,16
 PINIT:
             tst.w   (-2,A0)
             bpl.b   .L1
@@ -217,7 +217,7 @@ PINIT:
 .L1:
             move.w  #$8002,(-2,A0)
             rts
-            ds.b    10
+            CNOP    0,16
 PUSHVERB:
             movea.l (SP)+,A0
             move.w  #8,-(SP)
@@ -254,7 +254,7 @@ PUSHVERB:
             pea     ($3A,A3)
 .L6:
             jmp     (A0)
-            ds.b    12
+            CNOP    0,16
 FillRect:
             moveq   #0,D0
             bra.b   FillCRect.L1
@@ -294,7 +294,7 @@ CallRect:
             movea.l (8,A0),A0
 .L1:
             jmp     (A0)
-            ds.b    10
+            CNOP    0,16
 DrawRect:
             link.w  A6,#0
             movea.l (A5),A0
@@ -318,7 +318,7 @@ DrawRect:
 .L1:
             unlk    A6
             rtd     #$A
-            ds.b    8
+            CNOP    0,16
 FrmRect:
             link.w  A6,#-$1C
             movea.l (A5),A0
@@ -395,7 +395,7 @@ DORECT:
 .L2:
             unlk    A6
             rtd     #4
-            ds.b    4
+            CNOP    0,16
 SetRect:
             movea.l (SP)+,A0
             move.l  (SP)+,D1
@@ -420,7 +420,7 @@ EqualRect:
 .L2:
             move.l  D0,-(SP)
             rts
-            ds.b    6
+            CNOP    0,16
 EmptyRect:
             movea.l (SP)+,A1
             movea.l (SP)+,A0
@@ -436,7 +436,7 @@ EmptyRect:
             move.b  #1,(SP)
 .L2:
             jmp     (A1)
-            ds.b    6
+            CNOP    0,16
 OffsetRect:
             movea.l (SP)+,A0
             move.w  (SP)+,D1
@@ -447,7 +447,7 @@ OffsetRect:
             add.w   D1,(A1)+
             add.w   D0,(A1)+
             jmp     (A0)
-            ds.b    14
+            CNOP    0,16
 InsetRect:
             movea.l (SP)+,A0
             move.w  (SP)+,D1
@@ -458,7 +458,7 @@ InsetRect:
             sub.w   D1,(A1)+
             sub.w   D0,(A1)+
             jmp     (A0)
-            ds.b    14
+            CNOP    0,16
 SectRect:
             link.w  A6,#0
             move.l  ($10,A6),-(SP)
@@ -524,7 +524,7 @@ RSECT:
             movea.l (SP)+,A0
             adda.w  D0,SP
             jmp     (A0)
-            ds.b    8
+            CNOP    0,16
 UnionRect:
             movea.l ($C,SP),A0
             movea.l (8,SP),A1
@@ -576,7 +576,7 @@ Pt2Rect:
             movea.l (SP)+,A0
             lea     ($C,SP),SP
             jmp     (A0)
-            ds.b    12
+            CNOP    0,16
 PtInRect:
             link.w  A6,#0
             movea.l (8,A6),A0
@@ -633,4 +633,4 @@ PUTRECT:
 .L3:
             unlk    A6
             rtd     #$10
-            ds.b    6
+            CNOP    0,16

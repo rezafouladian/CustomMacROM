@@ -116,4 +116,4 @@ PutLine:
             movea.l (SP)+,A0
             lea     ($14,SP),SP
             jmp     (A0)
-            ds.b    6
+            CNOP    0,16

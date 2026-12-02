@@ -30,7 +30,7 @@ RSetHSize:
             _SetHandleSize
             bne.b   NewHandle.L2
             rts
-            ds.b    10
+            CNOP    0,16
 NEWTEMPHANDLE:
             movem.l D1-D3,-(SP)
             move.l  D0,D3
@@ -53,7 +53,7 @@ NEWTEMPHANDLE:
 .L2:
             movem.l (SP)+,D1-D3
             rts
-            ds.b    14
+            CNOP    0,16
 NewTempBuffer:
             movem.l D1-D3,-(SP)
             move.l  D0,D3
@@ -111,7 +111,7 @@ DisposeTempBuffer:
             _OSDispatch
 .L1:
             rts
-            ds.b    14
+            CNOP    0,16
 InitGraf:
             link.w  A6,#0
             movem.l D2/A2/A4,-(SP)
@@ -253,7 +253,7 @@ InitPort:
             movea.l (SP)+,A2
             move.l  (SP)+,(SP)
             rts
-            ds.b    8
+            CNOP    0,16
 InitShared:
             movea.l (A5),A0
             move.l  A2,(A0)
@@ -304,7 +304,7 @@ SetStdProcs:
             move.l  ($11B8).w,(A1)+
             move.l  ($11C0).w,(A1)+
             jmp     (A0)
-            ds.b    6
+            CNOP    0,16
 SetStdCProcs:
             move.l  (4,SP),-(SP)
             jsr     ([$11A8.w])
@@ -369,11 +369,11 @@ GetPort:
             movea.l (4,SP),A1
             move.l  (A0),(A1)
             bra.b   SubPt.L2
-            ds.b    14
+            CNOP    0,16
 GrafDevice:
             moveq   #0,D0
             jmp     PortWord
-            ds.b    10
+            CNOP    0,16
 SetPortBits:
             movea.l (A5),A0
             movea.l (A0),A0
@@ -402,7 +402,7 @@ BackPat:
             pea     ($20,A0)
             jsr     ([$1A44.w])
             bra.b   SetPortBits.L2
-            ds.b    14
+            CNOP    0,16
 PortSize:
             movea.l (A5),A0
             movea.l (A0),A0
@@ -462,7 +462,7 @@ ClipRect:
             move.l  (8,SP),-(SP)
             jsr     ([$117C.w])
             bra.b   SetOrigin.L1
-            ds.b    12
+            CNOP    0,16
 SetClip:
             movea.l (SP)+,A0
             movea.l (A5),A1
@@ -485,7 +485,7 @@ SetPt:
             movea.l (SP)+,A1
             move.l  D0,(A1)
             jmp     (A0)
-            ds.b    6
+            CNOP    0,16
 EqualPt:
             movea.l (SP)+,A0
             move.l  (SP)+,D0
@@ -493,7 +493,7 @@ EqualPt:
             seq     (SP)
             neg.b   (SP)
             jmp     (A0)
-            ds.b    4
+            CNOP    0,16
 InsPortList:
             clr.l   -(SP)
             move.l  PortList,-(SP)
@@ -511,7 +511,7 @@ InsPortList:
             addq.w  #1,(A0)
             move.l  (SP)+,(SP)
             rts
-            ds.b    6
+            CNOP    0,16
 DelPortList:
             movea.l PortList,A0
             movea.l (A0),A0

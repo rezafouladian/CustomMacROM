@@ -16,7 +16,7 @@ FillOneBit:
             move.l  D1,(A0)+
             clr.l   (A0)+
             jmp     (A1)
-            ds.b    14
+            CNOP    0,16
 PortToMap:
             addq.w  #2,A0
 BitsToMap:
@@ -28,7 +28,7 @@ BitsToMap:
             movea.l (A0),A0
 .L1:
             rts
-            ds.b    10
+            CNOP    0,16
 OpenCPort:
             move.l  (4,SP),-(SP)
             move.l  (SP),-(SP)
@@ -161,7 +161,7 @@ SETCPORTPIX:
             move.l  (4,SP),(2,A0)
 .L1:
             rtd     #4
-            ds.b    12
+            CNOP    0,16
 NEWCTAB:
             clr.l   -(SP)
             move.w  #$18,-(SP)
@@ -176,7 +176,7 @@ DisposCTable:
             _DisposHandle
 .L1:
             jmp     (A1)
-            ds.b    4
+            CNOP    0,16
 GETCTSEED:
             move.l  D0,-(SP)
             move.l  TableSeed,D0
@@ -190,7 +190,7 @@ GETCTSEED:
             move.l  (SP)+,D0
             move.l  TableSeed,(4,SP)
             rts
-            ds.b    10
+            CNOP    0,16
 OpenPixMap:
             clr.l   -(SP)
             move.w  #$32,-(SP)
@@ -224,7 +224,7 @@ DisposPixMap:
 .L2:
             move.l  (SP)+,(SP)
             rts
-            ds.b    14
+            CNOP    0,16
 InitPixMap:
             movea.l TheGDevice,A0
             movea.l (A0),A0
@@ -259,7 +259,7 @@ CopyPixMap:
             movea.l (SP)+,A0
             addq.w  #8,SP
             jmp     (A0)
-            ds.b    6
+            CNOP    0,16
 BitsToPix:
             moveq   #0,D2
             move.w  (4,A1),D0
@@ -402,11 +402,11 @@ SetCPixel:
             jsr     ([$1064.w])
             unlk    A6
             rtd     #8
-            ds.b    12
+            CNOP    0,16
 HiliteColor:
             moveq   #6,D0
             bra.b   SETGRAFVARSCOMMON
-            ds.b    12
+            CNOP    0,16
 OPCOLOR:
             moveq   #0,D0
 SETGRAFVARSCOMMON:

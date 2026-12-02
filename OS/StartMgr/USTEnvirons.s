@@ -462,4 +462,4 @@ diagROMentry:
             movem.l (SP)+,A6
             unlk    A6
             rts
-            ds.b    8
+            CNOP    0,16

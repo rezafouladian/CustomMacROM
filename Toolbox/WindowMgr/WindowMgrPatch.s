@@ -4,7 +4,7 @@
 
             IMPORT  INITWINDOWSCRTRETURN,INITWINDOWSLCDRETURN,INITWINDOWSRGNRETURN
 
-            SECTION "WindowMgrPatch",CODE
+            SECTION "WindowMgrPatch",CODE,ALIGN[16]
 
 WINDOWMGRPATCH:
 INITWINDOWSFRAMEPATCH:
@@ -29,6 +29,5 @@ INITWINDOWSRGNPATCH:
             move.l  #$100010,-(SP)
             _FrameRoundRect
             bra.l   INITWINDOWSRGNRETURN
-            ds.b    444
 
             EVEN

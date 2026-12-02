@@ -5,7 +5,7 @@
 
             IMPORT  DivUp,MarkVCB,RoundAlloc,GetBlock,MarkBlock
 
-            SECTION "vsm",CODE
+            SECTION "vsm",CODE,ALIGN[16]
 
 BlkAlloc:
 VSM:

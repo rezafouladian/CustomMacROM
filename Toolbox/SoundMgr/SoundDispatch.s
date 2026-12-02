@@ -2,7 +2,7 @@
 
             EXPORT  DispAddTool,InitSndDispatch
 
-            SECTION "SoundDispatch",CODE
+            SECTION "SoundDispatch",CODE,ALIGN[16]
 
 InitSndDispatch:
             movea.l ExpandMem,A1
@@ -47,7 +47,6 @@ DispFuncDisp:
             movea.l ($2A,A0),A0
             movea.l ($24,A0,D0.w),A0
             jmp     (A0)
-            ds.b    22
 UnimplFunction:
             tst.w   D0
             bne.b   .L1
@@ -55,7 +54,7 @@ UnimplFunction:
             rts
 .L1:
             rts
-            ds.b    4
+            CNOP    0,16
 DispVersion:
             move.w  (4,SP),D0
             beq.b   .L2
@@ -76,7 +75,7 @@ DispVersion:
             addq.l  #6,SP
             jmp     (A0)
             rts
-            ds.b    14
+            CNOP    0,16
 DispAddTool:
             move.w  (8,SP),D0
             cmpi.w  #$24,D0
@@ -94,7 +93,7 @@ DispAddTool:
             movea.l (SP),A0
             adda.w  #$A,SP
             jmp     (A0)
-            ds.b    14
+            CNOP    0,16
 DispRemTool:
             move.w  (4,SP),D0
             cmpi.w  #$24,D0

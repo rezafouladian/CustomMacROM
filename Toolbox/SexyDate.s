@@ -2,7 +2,7 @@
 
             EXPORT  Date2Secs,SexyDate
 
-            SECTION "SexyDate",CODE
+            SECTION "SexyDate",CODE,ALIGN[16]
 
 SexyDate:
 Secs2Date:
@@ -101,6 +101,5 @@ Date2Secs:
             add.l   D1,D0
             movem.l (SP)+,D1-D4
             rts
-            ds.b    6
 
             EVEN

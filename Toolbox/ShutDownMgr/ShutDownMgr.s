@@ -4,7 +4,7 @@
 
             IMPORT  SHUTRESTARTANNEX
 
-            SECTION "ShutDownMgr",CODE
+            SECTION "ShutDownMgr",CODE,ALIGN[16]
 
 ShutDown:
             bra.w   .L1

@@ -7,7 +7,7 @@
 
             IMPORT  GetBlock,RelBlock
 
-            SECTION "BTMaint2",CODE
+            SECTION "BTMaint2",CODE,ALIGN[16]
 
 BTMaint2:
 BuildIRec:

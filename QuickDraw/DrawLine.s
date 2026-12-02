@@ -388,7 +388,7 @@ DrawLine:
             movem.l (SP)+,D0-D7/A1-A5
             unlk    A6
             rtd     #8
-            ds.b    12
+            CNOP    0,16
 FASTLINE:
             moveq   #1,D0
             move.w  D1,-(SP)
@@ -443,7 +443,7 @@ FASTLINE:
             or.l    D5,D3
             move.l  D3,(A4)
             bra.w   DrawLine.L31
-            ds.b    8
+            CNOP    0,16
 .L6:
             and.l   D3,D6
             and.l   D6,D5
@@ -473,7 +473,7 @@ FASTLINE:
             and.l   D3,D6
             eor.l   D6,(A4)
             bra.w   DrawLine.L31
-            ds.b    12
+            CNOP    0,16
 .L12:
             bsr.b   HVSETUP
             moveq   #-1,D2
@@ -514,13 +514,13 @@ FASTLINE:
             adda.w  D7,A4
             dbra    D1,.L16
             bra.w   DrawLine.L31
-            ds.b    4
+            CNOP    0,16
 .L17:
             or.l    D2,(A4)
             adda.w  D7,A4
             dbra    D1,.L17
             bra.w   DrawLine.L31
-            ds.b    4
+            CNOP    0,16
 .L18:
             not.l   D2
 .L19:
@@ -621,7 +621,7 @@ FASTSLANT:
             addx.l  D0,D4
             dbra    D6,.L18
             bra.w   DrawLine.L31
-            ds.b    10
+            CNOP    0,16
 .L17:
             bfins   D1,(A4){D4:D2}
             adda.l  A3,A4
@@ -629,7 +629,7 @@ FASTSLANT:
             subx.l  D0,D4
             dbra    D6,.L17
             bra.w   DrawLine.L31
-            ds.b    14
+            CNOP    0,16
             tst.l   D7
             bmi.b   .L19
 .L20:
@@ -642,7 +642,7 @@ FASTSLANT:
             add.l   D2,D4
             dbra    D6,.L20
             bra.w   DrawLine.L31
-            ds.b    4
+            CNOP    0,16
 .L19:
             bfins   D1,(A4){D4:2}
             adda.l  A3,A4
@@ -653,7 +653,7 @@ FASTSLANT:
             sub.l   D2,D4
             dbra    D6,.L19
             bra.w   DrawLine.L31
-            ds.b    8
+            CNOP    0,16
             tst.l   D7
             bmi.b   .L21
 .L22:
@@ -666,7 +666,7 @@ FASTSLANT:
             add.l   D2,D4
             dbra    D6,.L22
             bra.w   DrawLine.L31
-            ds.b    4
+            CNOP    0,16
 .L21:
             bfins   D1,(A4){D4:4}
             adda.l  A3,A4
@@ -677,7 +677,7 @@ FASTSLANT:
             sub.l   D2,D4
             dbra    D6,.L21
             bra.w   DrawLine.L31
-            ds.b    8
+            CNOP    0,16
             lsr.l   #3,D4
             tst.l   D7
             bmi.b   .L23
@@ -688,7 +688,7 @@ FASTSLANT:
             addx.l  D0,D4
             dbra    D6,.L24
             bra.w   DrawLine.L31
-            ds.b    8
+            CNOP    0,16
 .L23:
             move.b  D1,(0,A4,D4.w)
             adda.l  A3,A4
@@ -696,7 +696,7 @@ FASTSLANT:
             subx.l  D0,D4
             dbra    D6,.L23
             bra.w   DrawLine.L31
-            ds.b    14
+            CNOP    0,16
             lsr.l   #4,D4
             tst.l   D7
             bmi.b   .L25
@@ -707,7 +707,7 @@ FASTSLANT:
             addx.l  D0,D4
             dbra    D6,.L26
             bra.w   DrawLine.L31
-            ds.b    8
+            CNOP    0,16
 .L25:
             move.w  D1,(0,A4,D4.w*2)
             adda.l  A3,A4
@@ -715,7 +715,7 @@ FASTSLANT:
             subx.l  D0,D4
             dbra    D6,.L25
             bra.w   DrawLine.L31
-            ds.b    14
+            CNOP    0,16
             lsr.l   #5,D4
             tst.l   D7
             bmi.b   .L27
@@ -732,7 +732,7 @@ FASTSLANT:
             subx.l  D0,D4
             dbra    D6,.L27
             bra.w   DrawLine.L31
-            ds.b    14
+            CNOP    0,16
             tst.l   D7
             bmi.b   .L28
 .L29:
@@ -742,7 +742,7 @@ FASTSLANT:
             addx.l  D0,D4
             dbra    D6,.L29
             bra.w   DrawLine.L31
-            ds.b    10
+            CNOP    0,16
 .L28:
             bfchg   (A4){D4:D2}
             adda.l  A3,A4
@@ -750,7 +750,7 @@ FASTSLANT:
             subx.l  D0,D4
             dbra    D6,.L28
             bra.w   DrawLine.L31
-            ds.b    14
+            CNOP    0,16
             tst.l   D7
             bmi.b   .L30
 .L31:
@@ -763,7 +763,7 @@ FASTSLANT:
             add.l   D2,D4
             dbra    D6,.L31
             bra.w   DrawLine.L31
-            ds.b    4
+            CNOP    0,16
 .L30:
             bfchg   (A4){D4:2}
             adda.l  A3,A4
@@ -774,7 +774,7 @@ FASTSLANT:
             sub.l   D2,D4
             dbra    D6,.L30
             bra.w   DrawLine.L31
-            ds.b    8
+            CNOP    0,16
             tst.l   D7
             bmi.b   .L32
 .L33:
@@ -787,7 +787,7 @@ FASTSLANT:
             add.l   D2,D4
             dbra    D6,.L33
             bra.w   DrawLine.L31
-            ds.b    4
+            CNOP    0,16
 .L32:
             bfchg   (A4){D4:4}
             adda.l  A3,A4
@@ -798,7 +798,7 @@ FASTSLANT:
             sub.l   D2,D4
             dbra    D6,.L32
             bra.w   DrawLine.L31
-            ds.b    8
+            CNOP    0,16
             lsr.l   #3,D4
             tst.l   D7
             bmi.b   .L34
@@ -815,7 +815,7 @@ FASTSLANT:
             subx.l  D0,D4
             dbra    D6,.L34
             bra.w   DrawLine.L31
-            ds.b    14
+            CNOP    0,16
             lsr.l   #4,D4
             tst.l   D7
             bmi.b   .L35
@@ -826,7 +826,7 @@ FASTSLANT:
             addx.l  D0,D4
             dbra    D6,.L36
             bra.w   DrawLine.L31
-            ds.b    8
+            CNOP    0,16
 .L35:
             eor.w   D1,(0,A4,D4.w*2)
             adda.l  A3,A4
@@ -834,7 +834,7 @@ FASTSLANT:
             subx.l  D0,D4
             dbra    D6,.L35
             bra.w   DrawLine.L31
-            ds.b    14
+            CNOP    0,16
             lsr.l   #5,D4
             tst.l   D7
             bmi.b   .L37
@@ -845,7 +845,7 @@ FASTSLANT:
             addx.l  D0,D4
             dbra    D6,.L38
             bra.w   DrawLine.L31
-            ds.b    8
+            CNOP    0,16
 .L37:
             eor.l   D1,(0,A4,D4.w*4)
             adda.l  A3,A4
@@ -853,7 +853,7 @@ FASTSLANT:
             subx.l  D0,D4
             dbra    D6,.L37
             bra.w   DrawLine.L31
-            ds.b    14
+            CNOP    0,16
 .L5:
             bra.w   DrawLine.L22
 .L6:
@@ -940,7 +940,7 @@ FASTSLANT:
             move.w  A5,D0
             bfins   D1,(A4){D4:D0}
             bra.w   DrawLine.L31
-            ds.b    14
+            CNOP    0,16
 .L14:
             sub.l   D0,D4
             bfins   D1,(A4){D4:D0}
@@ -970,7 +970,7 @@ FASTSLANT:
             move.w  A5,D0
             bfins   D1,(A4){D4:D0}
             bra.w   DrawLine.L31
-            ds.b    10
+            CNOP    0,16
 .L16:
             sub.l   D0,D4
             bfins   D1,(A4){D4:D0}
@@ -986,7 +986,7 @@ FASTSLANT:
             sub.l   D0,D4
             bfins   D1,(A4){D4:D0}
             bra.w   DrawLine.L31
-            ds.b    12
+            CNOP    0,16
             tst.l   D7
             bmi.b   .L39
 .L40:
@@ -1003,7 +1003,7 @@ FASTSLANT:
             move.w  A5,D0
             bfins   D1,(A4){D4:D0}
             bra.w   DrawLine.L31
-            ds.b    10
+            CNOP    0,16
 .L39:
             sub.l   D0,D4
             bfins   D1,(A4){D4:D0}
@@ -1019,7 +1019,7 @@ FASTSLANT:
             sub.l   D0,D4
             bfins   D1,(A4){D4:D0}
             bra.w   DrawLine.L31
-            ds.b    12
+            CNOP    0,16
             tst.l   D7
             bmi.b   .L41
 .L42:
@@ -1034,7 +1034,7 @@ FASTSLANT:
             move.w  A5,D0
             bfchg   (A4){D4:D0}
             bra.w   DrawLine.L31
-            ds.b    14
+            CNOP    0,16
 .L41:
             sub.l   D0,D4
             bfchg   (A4){D4:D0}
@@ -1064,7 +1064,7 @@ FASTSLANT:
             move.w  A5,D0
             bfchg   (A4){D4:D0}
             bra.w   DrawLine.L31
-            ds.b    10
+            CNOP    0,16
 .L43:
             sub.l   D0,D4
             bfchg   (A4){D4:D0}
@@ -1080,7 +1080,7 @@ FASTSLANT:
             sub.l   D0,D4
             bfchg   (A4){D4:D0}
             bra.w   DrawLine.L31
-            ds.b    12
+            CNOP    0,16
             tst.l   D7
             bmi.b   .L45
 .L46:
@@ -1097,7 +1097,7 @@ FASTSLANT:
             move.w  A5,D0
             bfchg   (A4){D4:D0}
             bra.w   DrawLine.L31
-            ds.b    10
+            CNOP    0,16
 .L45:
             sub.l   D0,D4
             bfchg   (A4){D4:D0}
@@ -1113,4 +1113,4 @@ FASTSLANT:
             sub.l   D0,D4
             bfchg   (A4){D4:D0}
             bra.w   DrawLine.L31
-            ds.b    12
+            CNOP    0,16

@@ -1,8 +1,10 @@
             include "Include/ROMHeader.s"
 
+            EXPORT  AppendSymbol,CheckForDigits,CheckForm,CheckPartsIntegrity,Cond,ConvertToString,ExpHandling,ExpMatching,INUNQUOTEDS,IsSubstring,MakeExp,MatchingSubstring,TackOnExp,xForm2Str,xFormStr2X,xFormX2Str,xStr2Form
+
             IMPORT  STDUNLINK,A
 
-            SECTION "ScriptMgrUtilNum",CODE
+            SECTION "ScriptMgrUtilNum",CODE,ALIGN[16]
 
 CharComp:
             link.w  A6,#0
@@ -17,7 +19,7 @@ CharComp:
             seq     ($C,A6)
             move.w  #4,D0
             bra.w   STDUNLINK
-            ds.b    8
+            CNOP    0,16
 NextFormatClass:
             ext.w   D0
             addq.w  #1,D0
@@ -36,7 +38,7 @@ GetSANEClass:
             _FP68K
             move.w  (SP)+,D0
             rts
-            ds.b    14
+            CNOP    0,16
 SendByte:
             move.b  D0,D1
             beq.b   .L1
@@ -50,7 +52,7 @@ SendByte:
             moveq   #0,D0
 .L2:
             rts
-            ds.b    10
+            CNOP    0,16
 SendCharRev0:
             ror.w   #8,D0
 SendChar0:
@@ -116,7 +118,7 @@ INUNQUOTEDS:
             movem.l (SP)+,D7/A2-A4
             move.w  #8,D0
             bra.w   STDUNLINK
-            ds.b    14
+            CNOP    0,16
 CheckExp:
             link.w  A6,#-4
             movem.l D6-D7/A2-A4,-(SP)
@@ -210,7 +212,7 @@ CheckPartsIntegrity:
             unlk    A6
             move.l  (SP)+,(SP)
             rts
-            ds.b    4
+            CNOP    0,16
 IsSubstring:
             link.w  A6,#-6
             movem.l D7/A3-A4,-(SP)
@@ -252,7 +254,7 @@ IsSubstring:
             unlk    A6
             move.l  (SP)+,(SP)
             rts
-            ds.b    10
+            CNOP    0,16
 MakeExp:
             link.w  A6,#0
             movem.l A3-A4,-(SP)
@@ -292,7 +294,7 @@ MakeExp:
             movem.l (SP)+,A3-A4
             move.w  #$C,D0
             bra.w   STDUNLINK
-            ds.b    6
+            CNOP    0,16
 ProcessLead:
             movea.l ($C,A6),A0
             move.w  (-6,A6),D1
@@ -312,7 +314,7 @@ ProcessLead:
             addq.w  #1,($E,A0,D0.w)
 .L2:
             rts
-            ds.b    8
+            CNOP    0,16
 getc:
             clr.w   -(SP)
             pea     (-8,A6)
@@ -322,7 +324,7 @@ getc:
             jsr     (A0)
             move.w  (SP)+,(-4,A6)
             rts
-            ds.b    8
+            CNOP    0,16
 xStr2Form:
             link.w  A6,#-$10
             movem.l D3-D7/A3-A4,-(SP)
@@ -660,7 +662,7 @@ xStr2Form:
             movem.l (SP)+,D3-D7/A3-A4
             move.w  #$10,D0
             bra.w   STDUNLINK
-            ds.b    12
+            CNOP    0,16
 TackOnExp:
             link.w  A6,#-4
             movem.l D7/A2-A4,-(SP)
@@ -685,7 +687,7 @@ TackOnExp:
             movem.l (SP)+,D7/A2-A4
             move.w  #8,D0
             bra.w   STDUNLINK
-            ds.b    8
+            CNOP    0,16
 TranslateToText:
             link.w  A6,#-$36
             movem.l D7/A3-A4,-(SP)
@@ -798,7 +800,7 @@ TranslateToText:
             movem.l (SP)+,D7/A3-A4
             move.w  #6,D0
             bra.w   STDUNLINK
-            ds.b    10
+            CNOP    0,16
 CheckForm:
             link.w  A6,#-6
             movem.l D3-D7/A2-A4,-(SP)
@@ -880,7 +882,7 @@ sub_40820A60:
             jsr     SendChar
             move.w  (SP)+,(-2,A4)
             rts
-            ds.b    4
+            CNOP    0,16
 xForm2Str:
             link.w  A6,#-$E
             movem.l D6-D7/A3-A4,-(SP)
@@ -934,7 +936,7 @@ xForm2Str:
             movem.l (SP)+,D6-D7/A3-A4
             move.w  #$14,D0
             bra.w   STDUNLINK
-            ds.b    10
+            CNOP    0,16
 MatchingSubstring:
             link.w  A6,#0
             movem.l D3/A3-A4,-(SP)
@@ -1009,7 +1011,7 @@ matchingBlocks:
             movem.l (SP)+,D7/A2-A4
             move.w  #8,D0
             bra.w   STDUNLINK
-            ds.b    8
+            CNOP    0,16
 CheckForDigits:
             link.w  A6,#-$E
             movem.l D5-D7/A2-A4,-(SP)
@@ -1070,7 +1072,7 @@ CheckForDigits:
             unlk    A6
             move.l  (SP)+,(SP)
             rts
-            ds.b    6
+            CNOP    0,16
 Cond:
             link.w  A6,#0
             movem.l D3-D5/A2-A4,-(SP)
@@ -1637,7 +1639,7 @@ num2dec:
             move.w  #$B,-(SP)
             _FP68K
             rts
-            ds.b    12
+            CNOP    0,16
 Int2String:
             ext.l   D0
             movea.l A0,A1
@@ -1655,7 +1657,7 @@ Int2String:
             neg.w   D1
             move.b  D1,(A1)
             rts
-            ds.b    12
+            CNOP    0,16
 ConvertToString:
             link.w  A6,#-$22
             movem.l D4-D7/A2-A4,-(SP)
@@ -1816,7 +1818,7 @@ ExpHandling:
             movem.l (SP)+,D5-D7/A2-A4
             move.w  #8,D0
             bra.w   STDUNLINK
-            ds.b    6
+            CNOP    0,16
 AppendSymbol:
             link.w  A6,#-6
             movem.l D5-D7/A2-A4,-(SP)
@@ -1948,7 +1950,7 @@ sub_408215B6:
             movem.l (SP)+,D5-D7/A2-A4
             move.w  #$16,D0
             bra.w   STDUNLINK
-            ds.b    10
+            CNOP    0,16
 xFormX2Str:
             link.w  A6,#-$15C
             movem.l D4-D7/A2-A5,-(SP)

@@ -4,7 +4,7 @@
 
             IMPORT  BaseOfROM,RsrcEntryKCHR_0
 
-            SECTION "ROMFonts",CODE
+            SECTION "ROMFonts",CODE,ALIGN[16]
 
 RsrcEntryFONT_521:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'FONT' 521 (2468 bytes) - Combo mask
@@ -14,7 +14,6 @@ RsrcEntryFONT_521:
             dc.w    521                             ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            ds.b    12
             dc.l    $C0A00000,$000009B0,$000000AC   ; Block header
 RsrcFONT_521:
             dc.b    $90,$01,$00,$00,$00,$D9,$00,$06,$00,$00,$FF,$F7,$00,$06,$00,$0B
@@ -173,6 +172,7 @@ RsrcFONT_521:
             dc.b    $02,$03,$02,$03,$02,$03,$02,$03,$03,$05,$03,$05,$02,$09,$03,$05
             dc.b    $02,$07,$02,$08
             ds.b    12
+            CNOP    0,16
 RsrcEntryFONT_512:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'FONT' 512 "Monaco" (4 bytes) - Combo mask
             dc.l    RsrcEntryFONT_521-BaseOfROM     ; Next entry
@@ -181,7 +181,6 @@ RsrcEntryFONT_512:
             dc.w    512                             ; ID
             dc.b    $58                             ; Attributes
             dc.b    6,'Monaco'                      ; Name
-            ds.b    6
             dc.l    $C0A00000,$00000010,$000000A4   ; Block header
 RsrcEntryFONT_396:
 RsrcFONT_512:
@@ -192,7 +191,6 @@ RsrcFONT_512:
             dc.w    396                             ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            ds.b    12
             dc.l    $C0A00000,$00000C80,$0000009C   ; Block header
 RsrcFONT_396:
             dc.b    $90,$01,$00,$00,$00,$D9,$00,$0F,$00,$00,$FF,$F4,$00,$0F,$00,$0F
@@ -394,6 +392,7 @@ RsrcFONT_396:
             dc.b    $07,$05,$0B,$01,$00,$00,$00,$0C,$00,$0C,$00,$0C,$03,$09,$05,$07
             dc.b    $08,$01,$08,$01,$02,$03,$02,$03,$02,$03,$02,$03,$05,$05,$04,$08
             dc.b    $03,$0C,$02,$09,$03,$09,$00,$1E,$00,$00,$00,$00,$00,$00,$00,$00
+            CNOP    0,16
 RsrcEntryFONT_393:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'FONT' 393 (2596 bytes) - Combo mask
             dc.l    RsrcEntryFONT_396-BaseOfROM     ; Next entry
@@ -402,7 +401,6 @@ RsrcEntryFONT_393:
             dc.w    393                             ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            ds.b    12
             dc.l    $C0A00000,$00000A30,$00000094   ; Block header
 RsrcFONT_393:
             dc.b    $90,$01,$00,$00,$00,$D9,$00,$0A,$00,$00,$FF,$F6,$00,$0A,$00,$0C
@@ -568,7 +566,7 @@ RsrcFONT_393:
             dc.b    $01,$09,$00,$0A,$00,$0A,$03,$07,$05,$05,$07,$01,$07,$01,$02,$03
             dc.b    $02,$03,$02,$03,$02,$03,$04,$05,$03,$07,$03,$09,$04,$06,$03,$07
             dc.b    $00,$00,$00,$00
-            ds.b    12
+            CNOP    0,16
 RsrcEntryFONT_384:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'FONT' 384 "Geneva" (4 bytes) - Combo mask
             dc.l    RsrcEntryFONT_393-BaseOfROM     ; Next entry
@@ -577,7 +575,6 @@ RsrcEntryFONT_384:
             dc.w    384                             ; ID
             dc.b    $58                             ; Attributes
             dc.b    6,'Geneva'                      ; Name
-            ds.b    6
             dc.l    $C0A00000,$00000010,$0000008C   ; Block header
 RsrcEntryFONT_12:
 RsrcFONT_384:
@@ -588,7 +585,6 @@ RsrcFONT_384:
             dc.w    12                              ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            ds.b    12
             dc.l    $C0A00000,$00000E30,$00000084   ; Block header
 RsrcFONT_12:
             dc.b    $90,$01,$00,$00,$00,$F0,$00,$0E,$00,$00,$FF,$F4,$00,$0C,$00,$0F
@@ -817,6 +813,7 @@ RsrcFONT_12:
             dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
             dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
             dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$01,$0B,$03,$0A,$6D,$B6,$00,$00
+            CNOP    0,16
 RsrcEntryFONT_0:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'FONT' 0 "Chicago" (4 bytes) - Combo mask
             dc.l    RsrcEntryFONT_12-BaseOfROM      ; Next entry
@@ -825,7 +822,6 @@ RsrcEntryFONT_0:
             dc.w    0                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    7,'Chicago'                     ; Name
-            ds.b    5
             dc.l    $C0A00000,$00000010,$0000007C   ; Block header
 RsrcEntryCURS_4:
 RsrcFONT_0:

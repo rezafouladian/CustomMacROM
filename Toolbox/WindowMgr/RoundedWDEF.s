@@ -4,7 +4,7 @@
 
             IMPORT  BaseOfROM,RsrcEntryWDEF_0
 
-            SECTION "RoundedWDEF",CODE
+            SECTION "RoundedWDEF",CODE,ALIGN[16]
 
 RsrcEntryWDEF_1:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'WDEF' 1 (1284 bytes) - Combo mask
@@ -14,7 +14,6 @@ RsrcEntryWDEF_1:
             dc.w    1                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            ds.b    12
             dc.l    $C0A00000,$00000510,$0000010C   ; Block header
 RsrcWDEF_1:
             bra.b   .L1
@@ -491,6 +490,5 @@ sub_40877600:
             ds.b    10
             dc.w    $7FF0,$4210,$5250,$4A90,$4010,$5DD0,$4010,$4A90
             dc.w    $5250,$4210,$7FF0
-            ds.b    16
 
             EVEN

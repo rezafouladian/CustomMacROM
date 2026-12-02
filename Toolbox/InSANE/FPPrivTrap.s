@@ -2,7 +2,7 @@
 
             EXPORT  INSTALLPRIVTRAP
 
-            SECTION "FPPrivTrap",CODE
+            SECTION "FPPrivTrap",CODE,ALIGN[16]
 
 INSTALLPRIVTRAP:
             btst    #4,HWCfgFlags
@@ -150,6 +150,5 @@ SetExcept040:
             fmove.b #1,FP1
             fadd.s  #"$00800000",FP1
             bra.b   .L5
-            ds.b    10
 
             EVEN

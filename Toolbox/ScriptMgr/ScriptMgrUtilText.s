@@ -1,8 +1,10 @@
             include "Include/ROMHeader.s"
 
+            EXPORT  FormatOrder,IntlTokenize,StyledLineBreak
+
             IMPORT  STDUNLINK,A
 
-            SECTION "ScriptMgrUtilText",CODE
+            SECTION "ScriptMgrUtilText",CODE,ALIGN[16]
 
 StyledLineBreak:
             link.w  A6,#-$12
@@ -170,7 +172,7 @@ FindCarriage:
             st      D0
 .L4:
             rts
-            ds.b    6
+            CNOP    0,16
 FormatOrder:
             link.w  A6,#0
             movem.l D4-D6/A2-A3,-(SP)
@@ -1043,6 +1045,5 @@ sub_40820040:
 .L6:
             move.w  #5,D6
             bra.b   .L2
-            ds.b    4
 
             EVEN

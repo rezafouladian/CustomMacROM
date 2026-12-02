@@ -1,8 +1,10 @@
             include "Include/ROMHeader.s"
 
+            EXPORT  InitDateCache,LongDate2Secs,LongSecs2Date,String2Date,String2Time,ToggleDate,ValidDate
+
             IMPORT  STDUNLINK,A
 
-            SECTION "ScriptMgrUtilDate",CODE
+            SECTION "ScriptMgrUtilDate",CODE,ALIGN[16]
 
 MonthStarts:
             dc.w    0,$001F,$003B,$005A,$0078,$0097,$00B5,$00D4
@@ -694,7 +696,7 @@ ValidLong:
             tst.l   D0
             movem.l (SP)+,D3-D4
             rts
-            ds.b    4
+            CNOP    0,16
 Block2String:
             move.l  D3,-(SP)
             move.l  A1,-(SP)
@@ -746,7 +748,7 @@ Block2String:
             _UpperText
             move.l  (SP)+,D3
             rts
-            ds.b    8
+            CNOP    0,16
 COMPARE:
             cmp.w   D1,D0
             bgt.b   .L2
@@ -760,7 +762,7 @@ COMPARE:
             moveq   #-1,D0
 .L3:
             rts
-            ds.b    12
+            CNOP    0,16
 MatchString:
             link.w  A6,#0
             movem.l D3-D5/A2-A4,-(SP)

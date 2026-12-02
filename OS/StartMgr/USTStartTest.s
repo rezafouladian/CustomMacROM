@@ -7,7 +7,7 @@
             IMPORT  GI_FindSubtest,GI_InitInterface,GI_InstallSubtest,GI_InstallTest,ROMVersion,SendEgretCmd
             IMPORT  SizeMemory,StartInit1,StBoot
 
-            SECTION "USTStartTest",CODE
+            SECTION "USTStartTest",CODE,ALIGN[16]
 
             include "OS/StartMgr/USTSubtests.s"    ; test and subtest tables
             include "OS/StartMgr/USTStartUp.s"     ; startup and hardware setup

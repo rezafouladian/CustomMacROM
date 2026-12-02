@@ -5,7 +5,7 @@
             IMPORT  DispAddTool,IQUADEL2_TABLE,IQUADEL3_TABLE,MACEVERSION,MIN2_TABLE,MIN3_TABLE
             IMPORT  TABLES
 
-            SECTION "MACE",CODE
+            SECTION "MACE",CODE,ALIGN[16]
 
 INITMACEDISPATCH:
             clr.w   -(SP)
@@ -22,7 +22,7 @@ INITMACEDISPATCH:
             jmp     Exp1to3                         ; _SoundDispatch $00080010
             jmp     Comp6to1                        ; _SoundDispatch $000C0010
             jmp     Exp1to6                         ; _SoundDispatch $00100010
-            ds.b    6
+            CNOP    0,16
 Comp3to1:
             link.w  A6,#0
             movem.l D0-D7/A0-A5,-(SP)
@@ -312,7 +312,7 @@ Comp3to1:
             unlk    A6
             adda.w  #$20,SP
             jmp     (A0)
-            ds.b    10
+            CNOP    0,16
 Exp1to3:
             link.w  A6,#0
             movem.l D0-D7/A0-A5,-(SP)
@@ -540,7 +540,7 @@ Exp1to3:
             unlk    A6
             adda.w  #$20,SP
             jmp     (A0)
-            ds.b    8
+            CNOP    0,16
 Comp6to1:
             link.w  A6,#-4
             movem.l D0-D7/A0-A5,-(SP)
@@ -1000,7 +1000,7 @@ Comp6to1:
             unlk    A6
             adda.w  #$20,SP
             jmp     (A0)
-            ds.b    4
+            CNOP    0,16
 Exp1to6:
             link.w  A6,#-4
             movem.l D0-D7/A0-A5,-(SP)

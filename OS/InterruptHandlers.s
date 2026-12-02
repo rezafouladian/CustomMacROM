@@ -9,7 +9,7 @@
             IMPORT  IOPINTERRUPT,OSSSLOTINT,PMGRPOWEROFFPATCH,POWEROFFPATCH,RBVSLOTINT,SlotInt
             IMPORT  VBLInt
 
-            SECTION "InterruptHandlers",CODE
+            SECTION "InterruptHandlers",CODE,ALIGN[16]
 
 IntHnd:
             rte
@@ -20,7 +20,7 @@ sub_40809B10:
             movem.l D0-D3/A0-A3,-(SP)
             lea     ExtABInt.L4,A3
             bra.b   sub_40809B60.L1
-            ds.b    6
+            CNOP    0,16
 sub_40809B20:
             movem.l D0-D3/A0-A3,-(SP)
             lea     SCCIOPBYPASSINT,A3
@@ -32,17 +32,17 @@ sub_40809B30:
             movem.l D0-D3/A0-A3,-(SP)
             lea     ExtABInt.L9,A3
             bra.b   sub_40809B60.L1
-            ds.b    6
+            CNOP    0,16
 sub_40809B40:
             movem.l D0-D3/A0-A3,-(SP)
             lea     sub_40809B60.L7,A3
             bra.b   sub_40809B60.L1
-            ds.b    6
+            CNOP    0,16
 sub_40809B50:
             movem.l D0-D3/A0-A3,-(SP)
             lea     ExtABInt.L7,A3
             bra.b   sub_40809B60.L1
-            ds.b    6
+            CNOP    0,16
 sub_40809B60:
             movem.l D0-D3/A0-A3,-(SP)
             lea     .L6,A3
@@ -90,7 +90,7 @@ sub_40809B60:
             movea.w .L8(PC,D0.w*2),A0
             movea.l (A0),A0
             jmp     (A0)
-            ds.b    10
+            CNOP    0,16
 .L7:
             dc.w    $2278,$0CEC,$707F,$C029,$1A03,$41F8,$0BDE,$C029
             dc.w    $1C13,$D0FB,$0206,$2050,$4ED0
@@ -127,13 +127,13 @@ SCCIOPBYPASSINT:
 .L1:
             movea.l (0,A2,D0.w*2),A2
             jmp     (A2)
-            ds.b    10
+            CNOP    0,16
 ExtBInt:
             move.b  (A0),D0
             lea     SCCBSts,A3
             lea     ExtStsDT,A2
             bra.b   ExtABInt
-            ds.b    4
+            CNOP    0,16
 ExtAInt:
             move.b  (A0),D0
             lea     SCCASts,A3
@@ -151,13 +151,13 @@ ExtABInt:
 .L4:
             moveq   #0,D0
             jmp     (IOPINTERRUPT.w,PC)
-            ds.b    10
+            CNOP    0,16
 .L5:
             move.b  #1,($1A00,A1)
 .L6:
             moveq   #1,D0
             jmp     (IOPINTERRUPT.w,PC)
-            ds.b    4
+            CNOP    0,16
 .L7:
             movea.l VIA2,A1
             move.w  ($202,A1),D0
@@ -174,7 +174,7 @@ ExtABInt:
             and.b   (6,A1),D1
             bne.b   .L6
             bra.b   .L8
-            ds.b    8
+            CNOP    0,16
 .L9:
             movea.l VIA2,A1
             move.w  ($202,A1),D0
@@ -198,7 +198,7 @@ ExtABInt:
             beq.b   .L11
             movea.l ($D80).w,A0
             jmp     (A0)
-            ds.b    10
+            CNOP    0,16
 .L13:
             lea     (-$17F9,A1),A1
             movea.l ($196).w,A0
@@ -352,7 +352,6 @@ Enable60HzInts:
             movea.l VIA,A0
             move.b  #$82,(vIER,A0)
             rts
-            ds.b    12
 EnableSlotInts:
             btst    #2,($DD1).w                     ; TestFor OSSExists
             beq.b   .L2
@@ -475,7 +474,6 @@ DebugUtil:
             rts
 DebugEnter:
             bra.w   DoDebugEnter
-            ds.b    8
 DebugExit:
             bra.w   DoDebugExit
 DebugPoll:
@@ -530,6 +528,5 @@ DoDebugExit:
             BigJsr  DEBUGEXITCONT,A0
             movea.l (SP)+,A0
             rts
-            dc.b    'GaryGaryGaryGary'
 
             EVEN

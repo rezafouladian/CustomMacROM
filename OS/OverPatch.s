@@ -7,7 +7,7 @@
             IMPORT  INITGLOBALS,INITMACEDISPATCH,InitSndDispatch,InstallSoundIntHandler,OPENPATCHRTN,OPENPATCHRTN1
             IMPORT  SoundInitPatchRtn
 
-            SECTION "OverPatch",CODE
+            SECTION "OverPatch",CODE,ALIGN[16]
 
 ; OverPatch.a: space at the end of the linked ROM for overpatching. In this ROM it holds the
 ; patch routines, then the (shrunken) pad, the copyright string, and InitOverPatch.
@@ -145,7 +145,7 @@ VISACONFIGURERAMPATCH:
             cmpi.w  #$A0,D5
             bhi.b   sub_4084C106.L1
             lsr.w   #4,D5
-            move.b  ($4084C0FB.w,PC,D5.w),D3
+            move.b  ((sub_4084C0E6.L1+$B).w,PC,D5.w),D3
             cmpi.b  #$FF,D3
             bne.b   .L3
             move.l  #$FFFFFFFF,(A6)
@@ -198,7 +198,7 @@ ElsieTranslate24To32:
             swap    D0
             move.w  D0,D1
             lsr.w   #4,D1
-            add.w   ($4084C138.w,PC,D1.w*2),D0
+            add.w   ((.L1+$14).w,PC,D1.w*2),D0
             swap    D0
             move.w  (SP)+,D1
             rts
@@ -302,7 +302,6 @@ UnloadSegPatch:
 .L2:
             move.l  (SP)+,(SP)
             rts
-            ds.b    11894
             dc.b    'Copyright '
             dc.w    $A920
             dc.b    '1981-1990 by Apple Computer, Inc.  All rights reserved.'
@@ -586,11 +585,10 @@ CheckForSmallDACs:
 HasSmallDAC:
             moveq   #4,D4
             rts
-            ds.b    14
+            CNOP    0,16
 
 ; RESTOP is not part of OverPatch.a: it marks the top of the linked code (ROM map $4F420).
 ; The rest of the space up to the ROM resources is zero fill.
 RESTOP:
-            ds.b    10528
 
             EVEN

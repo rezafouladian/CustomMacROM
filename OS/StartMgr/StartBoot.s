@@ -4,7 +4,7 @@
 
             IMPORT  InitADBDrvr,AddVidDevice,CLOSENETBOOTPATCH,OpensDrvr,EraseMyIcon,FindStartupDevice
 
-            SECTION "StartBoot",CODE
+            SECTION "StartBoot",CODE,ALIGN[16]
 
 MyBoot:
 BootMe:
@@ -427,7 +427,7 @@ sub_40802142:
             _SetVol
 .L1:
             rts
-            ds.b    12
+            CNOP    0,16
 CenterRect:
             move.l  (SP)+,D2
             movea.l (SP)+,A1
@@ -448,7 +448,7 @@ sub_4080217E:
             add.w   D1,D0
             move.w  D0,(2,A1)
             rts
-            ds.b    6
+            CNOP    0,16
 MouseInit:
             moveq   #$78,D0
             and.b   SPVolCtl,D0
@@ -549,7 +549,7 @@ OpenSlots:
             bclr    #$C,($14,A0)
             movem.l (SP)+,D0-D4/A0-A1
             rts
-            ds.b    8
+            CNOP    0,16
 InitEvents:
             move.w  D0,D2
             moveq   #$16,D0
@@ -570,6 +570,5 @@ InitEvents:
             move.w  #$FFEF,-(A1)
             clr.w   KeyLast
             rts
-            ds.b    6
 
             EVEN

@@ -7,7 +7,7 @@
             IMPORT  PRAMInit,PRAMInitTbl,READPRAMPATCHRTN,VALIDATEPRAMCONT,WRITEPRAMPATCHRTN,WriteTimePatchRtn
             IMPORT  XPRAMCONT,XPRAMEXIT1
 
-            SECTION "EgretPatches",CODE
+            SECTION "EgretPatches",CODE,ALIGN[16]
 
 EgretPatches:
 StartREQEgret:
@@ -305,8 +305,7 @@ sub_40815438:
 POWEROFFPATCH:
             bsr.l   CheckForEgret
             bne.b   EGRETPOWEROFF.L1
-            bra.b   EGRETPOWEROFF
-            ds.b    8
+            bra.w   EGRETPOWEROFF
 EGRETPOWEROFF:
             move.l  A0,-(SP)
             suba.w  #$14,SP
@@ -518,6 +517,5 @@ WritePRamPatch:
             bsr.b   sub_40815690
             lea     SPValid,A2
             BigJmp  WRITEPRAMPATCHRTN,A1
-            ds.b    716
 
             EVEN

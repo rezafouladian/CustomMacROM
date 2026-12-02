@@ -4,7 +4,7 @@
 
             IMPORT  ExceptionHandlerStub,GetCTEGlobals,InstallExceptionVector
 
-            SECTION "ExceptionSupportC",CODE
+            SECTION "ExceptionSupportC",CODE,ALIGN[16]
 
 InstallExceptionHandler:
             link.w  A6,#0
@@ -34,7 +34,7 @@ InstallExceptionHandler:
             movem.l (-$C,A6),D7/A3-A4
             unlk    A6
             rts
-            ds.b    12
+            CNOP    0,16
 RemoveExceptionHandler:
             movem.l D7/A3-A4,-(SP)
             movea.l ($10,SP),A4
@@ -53,7 +53,7 @@ RemoveExceptionHandler:
             addq.l  #8,SP
             movem.l (SP)+,D7/A3-A4
             rts
-            ds.b    10
+            CNOP    0,16
 GetExceptionInfoPtrTable:
             jsr     (GetCTEGlobals.w,PC)
             movea.l D0,A0

@@ -2,7 +2,7 @@
 
             EXPORT  DoOpenLap
 
-            SECTION "ATBoot_NetBootlmgr",CODE
+            SECTION "ATBoot_NetBootlmgr",CODE,ALIGN[2]                ; module of a linked resource: no gap
 
 DoOpenLap:
             bsr.w   InstallDRVRs

@@ -570,4 +570,4 @@ PaintVector:
             movem.l (SP)+,D3-D7/A2-A4
             unlk    A6
             rtd     #$12
-            ds.b    6
+            CNOP    0,16

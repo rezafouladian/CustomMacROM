@@ -1,11 +1,11 @@
             include "Include/ROMHeader.s"
 
-            EXPORT  FlushCRange,FlushCRangeForBM,FLUSHDCACHEPATCH,FLUSHICACHEPATCH,HWPrivPatch,InitMemoryDispatch
+            EXPORT  FlushCRange,FlushCRangeForBM,FLUSHDCACHEPATCH,FLUSHICACHEPATCH,HWPrivPatch,InitMemoryDispatch,WAITFORSCSIDEVS
             EXPORT  NEWLOCKMEMORY,NEWLOCKMEMORYCONTIGUOUS,NEWUNLOCKMEMORY,SWAPDCACHEPATCH,UNWRITEPROTECTPROC,WRITEPROTECTPROC
 
             IMPORT  GetPageDescProc,GETREALPROC,SCSIBoots
 
-            SECTION "HWPrivPatch",CODE
+            SECTION "HWPrivPatch",CODE,ALIGN[16]
 
 HWPrivPatch:
 SWAPICACHEPATCH:
@@ -532,6 +532,5 @@ WAITFORSCSIDEVS:
 .L6:
             movem.l (SP)+,D2-D4
             rts
-            ds.b    804
 
             EVEN

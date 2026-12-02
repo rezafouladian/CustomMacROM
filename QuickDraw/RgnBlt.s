@@ -1124,7 +1124,7 @@ rXMASK8:
             and.w   D7,D6
             dbra    D3,.L3
             bra.b   .L1
-            ds.b    12
+            CNOP    0,16
 .L4:
             move.w  (-$90,A6),D6
             swap    D6
@@ -1177,7 +1177,7 @@ rXMASK9:
             move.l  D5,(A2)+
             dbra    D3,.L3
             bra.b   .L1
-            ds.b    8
+            CNOP    0,16
 .L4:
             move.w  (-$90,A6),D6
             swap    D6
@@ -1253,7 +1253,7 @@ rAddOver:
             add.l   D3,D4
             dbra    D2,.L1
             bra.w   RgnBlt.L38
-            ds.b    4
+            CNOP    0,16
             movea.l A3,A0
             movea.l (-$C,A6),A1
             move.l  #$7F7F7F,D0
@@ -1283,7 +1283,7 @@ rAddOver:
             and.w   (-$8C,A6),D6
             dbra    D2,.L6
             bra.b   .L7
-            ds.b    6
+            CNOP    0,16
             movea.l A3,A0
             movea.l (-$C,A6),A1
             move.w  #$3DEF,D0

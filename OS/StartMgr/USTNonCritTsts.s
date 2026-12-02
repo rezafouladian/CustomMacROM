@@ -2954,4 +2954,4 @@ TestC96Chip:
             movem.l (SP)+,D0-D3
             tst.l   D6
             rts
-            ds.b    14
+            CNOP    0,16

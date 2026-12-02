@@ -132,7 +132,7 @@ StdOpcodeProc:
             movem.l (SP)+,D6-D7
             unlk    A6
             rtd     #$C
-            ds.b    6
+            CNOP    0,16
 PicComment:
             movea.l (A5),A0
             movea.l (A0),A0
@@ -143,7 +143,7 @@ PicComment:
             movea.l ($24,A0),A0
 .L1:
             jmp     (A0)
-            ds.b    10
+            CNOP    0,16
 OpenCPicture:
             link.w  A6,#-2
             move.w  #$2FF,(-2,A6)
@@ -272,7 +272,7 @@ OPShare:
             movem.l (SP)+,D3/A3-A4
             unlk    A6
             rtd     #4
-            ds.b    4
+            CNOP    0,16
 ClosePicture:
             movem.l D6-D7/A3,-(SP)
             movea.l (A5),A3
@@ -310,13 +310,13 @@ ClosePicture:
 .L3:
             movem.l (SP)+,D6-D7/A3
             rts
-            ds.b    8
+            CNOP    0,16
 KillPicture:
             movea.l (SP)+,A1
             movea.l (SP)+,A0
             _DisposHandle
             jmp     (A1)
-            ds.b    8
+            CNOP    0,16
 DrawPicture:
             link.w  A6,#-$AA
             movem.l D3-D7/A2-A4,-(SP)
@@ -454,7 +454,7 @@ DrawPicture:
             movem.l (SP)+,D3-D7/A2-A4
             unlk    A6
             rtd     #8
-            ds.b    4
+            CNOP    0,16
 PicItem1:
             link.w  A6,#-$16E
             movem.l D3-D7/A2-A4,-(SP)
@@ -1420,7 +1420,7 @@ GETHND2:
             movem.l (SP)+,D3-D7/A2-A4
             unlk    A6
             rtd     #4
-            ds.b    14
+            CNOP    0,16
 GetUByte:
             clr.b   -(SP)
             move.l  SP,-(SP)
@@ -1429,7 +1429,7 @@ GetUByte:
             clr.w   D0
             move.b  (SP)+,D0
             rts
-            ds.b    14
+            CNOP    0,16
 GetWord:
             clr.w   -(SP)
             move.l  SP,-(SP)
@@ -1472,7 +1472,7 @@ PutPicData:
             movea.l ($30,A0),A0
 .L1:
             jmp     (A0)
-            ds.b    10
+            CNOP    0,16
 DPutPicByte:
             movea.l (SP)+,A0
             move.b  D0,-(SP)
@@ -1484,7 +1484,7 @@ PutPicByte:
             movea.l (SP)+,A0
             tst.b   (SP)+
             jmp     (A0)
-            ds.b    8
+            CNOP    0,16
 PutPicWord:
             pea     (4,SP)
             move.w  #2,-(SP)
@@ -1492,7 +1492,7 @@ PutPicWord:
             movea.l (SP)+,A0
             tst.w   (SP)+
             jmp     (A0)
-            ds.b    14
+            CNOP    0,16
 PutPicLong:
             pea     (4,SP)
             move.w  #4,-(SP)
@@ -1525,7 +1525,7 @@ PutPicRect:
             jsr     DPutPicOp
             jsr     PutPicData
             rts
-            ds.b    12
+            CNOP    0,16
 DPutPicOp:
             movea.l (SP)+,A0
             move.w  D0,-(SP)
@@ -1550,7 +1550,7 @@ PutPicOp2:
             movea.l (SP)+,A0
             tst.w   (SP)+
             jmp     (A0)
-            ds.b    12
+            CNOP    0,16
 PutPicRgn:
             movea.l (4,SP),A0
             _HLock
@@ -1562,7 +1562,7 @@ PutPicRgn:
             _HUnlock
             move.l  (SP)+,(SP)
             rts
-            ds.b    6
+            CNOP    0,16
 PutPicPad:
             movea.l (A5),A0
             movea.l (A0),A0
@@ -1579,13 +1579,13 @@ PutPicPad:
             jsr     DPutPicByte
 .L1:
             rts
-            ds.b    10
+            CNOP    0,16
 PutPicPat:
             movea.l (SP)+,A0
             move.w  #8,-(SP)
             move.l  A0,-(SP)
             jmp     PutPicData
-            ds.b    4
+            CNOP    0,16
 PutPicVerb:
             link.w  A6,#0
             movem.l D7/A3-A4,-(SP)
@@ -1722,7 +1722,7 @@ UpdatePat:
             movem.l (SP)+,D5-D6
             unlk    A6
             rtd     #$14
-            ds.b    8
+            CNOP    0,16
 EqualPat:
             link.w  A6,#0
             movem.l A3-A4,-(SP)
@@ -1787,7 +1787,7 @@ EqualPat:
             movem.l (SP)+,A3-A4
             unlk    A6
             rtd     #8
-            ds.b    4
+            CNOP    0,16
 GetPicTable:
             jsr     GetLong
             cmpi.l  #$3FF,D0
@@ -1834,7 +1834,7 @@ PutPicTable:
             _HUnlock
             move.l  (SP)+,(SP)
             rts
-            ds.b    10
+            CNOP    0,16
 GetPicPixMap:
             movea.l (4,SP),A0
             _HLock
@@ -1854,7 +1854,7 @@ GetPicPixMap:
             _HUnlock
             move.l  (SP)+,(SP)
             rts
-            ds.b    12
+            CNOP    0,16
 PutPicPixMap:
             movea.l (4,SP),A0
             _HLock
@@ -1981,7 +1981,7 @@ GETPMD:
             movea.l (SP)+,A0
             _HUnlock
             rtd     #4
-            ds.b    8
+            CNOP    0,16
 PutPicPixPat:
             move.l  A2,-(SP)
             movea.l (8,SP),A0
@@ -2028,7 +2028,7 @@ PutPicPixPat:
             movea.l (SP)+,A2
             move.l  (SP)+,(SP)
             rts
-            ds.b    10
+            CNOP    0,16
 GETDIRECTPMDATA:
             link.w  A6,#-$14
             movem.l D3-D7/A2-A4,-(SP)
@@ -2197,7 +2197,7 @@ GETDIRECTPMDATA:
             movem.l (SP)+,D3-D7/A2-A4
             unlk    A6
             rtd     #8
-            ds.b    12
+            CNOP    0,16
 PUTDIRECTPMDATA:
             link.w  A6,#-$14
             movem.l D3-D7/A2-A4,-(SP)
@@ -2346,7 +2346,7 @@ PUTDIRECTPMDATA:
             movem.l (SP)+,D3-D7/A2-A4
             unlk    A6
             rtd     #$A
-            ds.b    12
+            CNOP    0,16
 GETBIGPICDATA:
             movem.l D7/A3-A4,-(SP)
             movea.l ($14,SP),A3
@@ -2369,7 +2369,7 @@ GETBIGPICDATA:
             jsr     GetPicData
             movem.l (SP)+,D7/A3-A4
             rtd     #8
-            ds.b    6
+            CNOP    0,16
 PUTBIGPICDATA:
             movem.l D7/A3-A4,-(SP)
             movea.l ($14,SP),A3
@@ -2392,7 +2392,7 @@ PUTBIGPICDATA:
             jsr     PutPicData
             movem.l (SP)+,D7/A2-A4
             rtd     #8
-            ds.b    6
+            CNOP    0,16
 GetPMData:
             link.w  A6,#-$10
             movem.l D4-D6/A2-A3,-(SP)
@@ -2455,7 +2455,7 @@ GetPMData:
             movem.l (SP)+,D4-D6/A2-A3
             unlk    A6
             rtd     #8
-            ds.b    14
+            CNOP    0,16
 PutPMData:
             link.w  A6,#-$10
             movem.l D4-D7/A2-A3,-(SP)
@@ -2516,7 +2516,7 @@ PutPMData:
             movem.l (SP)+,D4-D7/A2-A3
             unlk    A6
             rtd     #$A
-            ds.b    8
+            CNOP    0,16
 CheckPic:
             movem.l D6-D7,-(SP)
             movea.l (A5),A4
@@ -2742,7 +2742,7 @@ SCALE1:
             move.w  D0,(A0)
 .L3:
             rts
-            ds.b    12
+            CNOP    0,16
 MapPt:
             link.w  A6,#0
             movem.l D0-D5/A0-A2,-(SP)
@@ -2821,7 +2821,7 @@ MAP1_Pictures_2:
             add.l   D4,D0
             move.l  D0,(A0)
             rts
-            ds.b    10
+            CNOP    0,16
 MapRect:
             move.l  ($C,SP),-(SP)
             move.l  ($C,SP),-(SP)
@@ -2829,7 +2829,7 @@ MapRect:
             bsr.w   MapPt
             addq.l  #4,($C,SP)
             bra.w   MapPt
-            ds.b    8
+            CNOP    0,16
 MapRatio:
             link.w  A6,#0
             movem.l D0-D1/A0-A2,-(SP)
@@ -2853,4 +2853,4 @@ MapRatio:
             movem.l (SP)+,D0-D1/A0-A2
             unlk    A6
             rtd     #$C
-            ds.b    8
+            CNOP    0,16

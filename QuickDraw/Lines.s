@@ -81,7 +81,7 @@ sub_4082965A:
             move.l  (8,A6),-(SP)
             jsr     ([$1A40.w])
             rts
-            ds.b    10
+            CNOP    0,16
 LineTo:
             movea.l (A5),A0
             movea.l (A0),A0
@@ -92,7 +92,7 @@ LineTo:
             movea.l (4,A0),A0
 .L1:
             jmp     (A0)
-            ds.b    10
+            CNOP    0,16
 Line:
             movea.l (A5),A0
             movea.l (A0),A0
@@ -101,7 +101,7 @@ Line:
             move.w  ($30,A0),D0
             add.w   D0,(4,SP)
             jmp     LineTo
-            ds.b    8
+            CNOP    0,16
 MoveTo:
             movea.l (SP)+,A0
             movea.l (A5),A1
@@ -113,7 +113,7 @@ CommonMoveEnd:
             move.w  #$8000,($E,A1)
 .L1:
             jmp     (A0)
-            ds.b    8
+            CNOP    0,16
 Move_:
 MOOV:
             movea.l (SP)+,A0
@@ -124,7 +124,7 @@ MOOV:
             add.w   D0,($30,A1)
             add.w   D1,($32,A1)
             bra.b   CommonMoveEnd
-            ds.b    12
+            CNOP    0,16
 DoLine:
             movem.l D6-D7/A3-A4,-(SP)
             movea.l (A5),A4
@@ -175,7 +175,7 @@ DoLine:
             movem.l (SP)+,D6-D7/A3-A4
             move.l  (SP)+,(SP)
             rts
-            ds.b    4
+            CNOP    0,16
 HidePen:
             moveq   #-1,D0
             bra.b   ShowPen.L1
@@ -236,7 +236,7 @@ SetPenState:
             move.l  A0,-(SP)
             jsr     ([$1074.w])
             bra.b   GetPenState.L2
-            ds.b    12
+            CNOP    0,16
 GetPen:
             movea.l (A5),A0
             movea.l (A0),A0
@@ -254,7 +254,7 @@ PenSize:
 PenMode:
             moveq   #$38,D0
             jmp     PortWord
-            ds.b    10
+            CNOP    0,16
 PenPat:
             movea.l (4,SP),A1
             movea.l (A5),A0
@@ -281,4 +281,4 @@ PenNormal:
             move.w  #8,($38,A0)
             move.l  (SP),-(SP)
             bra.b   PenPat.L1
-            ds.b    14
+            CNOP    0,16

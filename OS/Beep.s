@@ -2,7 +2,7 @@
 
             EXPORT  OrigBootBeep6,OrigErrorBeep1,OrigErrorBeep2,OrigErrorBeep3,OrigErrorBeep4,SystemBeep
 
-            SECTION "Beep",CODE
+            SECTION "Beep",CODE,ALIGN[16]
 
 SystemBeep:
             movem.l D0-D7/A1-A6,-(SP)

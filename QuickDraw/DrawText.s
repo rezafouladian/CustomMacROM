@@ -1049,4 +1049,4 @@ sub_40828A0E:
             addq.w  #2,SP
 .L47:
             rtd     #$E
-            ds.b    6
+            CNOP    0,16

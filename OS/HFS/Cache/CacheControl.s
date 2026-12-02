@@ -4,7 +4,7 @@
 
             IMPORT  CmdDone,FSQueueSync
 
-            SECTION "CacheControl",CODE
+            SECTION "CacheControl",CODE,ALIGN[16]
 
 CacheProc:
 CTrapTbl:
@@ -100,6 +100,5 @@ SetCStatus:
 .L2:
             moveq   #0,D0
             bra.w   CTExit
-            ds.b    10
 
             EVEN

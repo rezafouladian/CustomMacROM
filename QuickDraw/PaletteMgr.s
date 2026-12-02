@@ -174,7 +174,7 @@ ACTIVATEPALETTE:
             movem.l (SP)+,D3-D4/A2-A4
             unlk    A6
             rtd     #4
-            ds.b    12
+            CNOP    0,16
 Allocate:
             movem.l D3-D4/A2-A3,-(SP)
             tst.w   (-$4C,A6)
@@ -259,7 +259,7 @@ CHECKALLDEVICECLUTS:
             _HUnlock
             movem.l (SP)+,D3-D4/A0-A3
             rts
-            ds.b    10
+            CNOP    0,16
 CHECKFORJUGGLER:
             move.l  A0,-(SP)
             move.w  #$A88F,D0
@@ -272,7 +272,7 @@ CHECKFORJUGGLER:
             extb.l  D0
             movea.l (SP)+,A0
             rts
-            ds.b    6
+            CNOP    0,16
 PMGREXIT:
             cmpi.l  #$FFFFFFFF,($DC8).w
             beq.b   .L1
@@ -287,7 +287,7 @@ PMGREXIT:
             move.l  MainDevice,TheGDevice
 .L1:
             rts
-            ds.b    4
+            CNOP    0,16
 INSTALLMYEXITTOSHELL:
             jsr     CHECKFORJUGGLER
             movea.l ($DC8).w,A0
@@ -386,7 +386,7 @@ RECORDPALETTE:
             movem.l (SP)+,D3/A2-A4
             unlk    A6
             rtd     #4
-            ds.b    12
+            CNOP    0,16
 NewPalette:
             link.w  A6,#0
             movem.l D3/A2,-(SP)
@@ -449,7 +449,7 @@ NewPalette:
             movem.l (SP)+,D3/A2
             unlk    A6
             rtd     #$A
-            ds.b    12
+            CNOP    0,16
 GetNewPalette:
             link.w  A6,#0
             move.l  A2,-(SP)
@@ -583,7 +583,7 @@ CLEARPALETTE:
             movem.l (SP)+,D2-D4/A2-A4
             unlk    A6
             rtd     #4
-            ds.b    4
+            CNOP    0,16
 CLEARSTRAND:
             moveq   #0,D4
 .L1:
@@ -608,7 +608,7 @@ CLEARSTRAND:
             tst.w   D3
             bmi.b   .L1
             rts
-            ds.b    4
+            CNOP    0,16
 ERASEPALETTE:
             link.w  A6,#0
             movem.l A2-A3,-(SP)
@@ -773,7 +773,7 @@ CORRELATE:
 .L11:
             movem.l (SP)+,D3-D7/A2-A3
             rts
-            ds.b    8
+            CNOP    0,16
 DISPOSEAPPPALETTES:
             movem.l D0-D3/A0-A3,-(SP)
             movea.l ($DC8).w,A2
@@ -809,7 +809,7 @@ DISPOSEAPPPALETTES:
             clr.l   ($DCC).w
             movem.l (SP)+,D0-D3/A0-A3
             rts
-            ds.b    6
+            CNOP    0,16
 DEVSETENTRIES:
             move.l  A2,-(SP)
             move.l  TheGDevice,-(SP)
@@ -828,7 +828,7 @@ DEVSETENTRIES:
             move.l  (SP)+,TheGDevice
             movea.l (SP)+,A2
             rts
-            ds.b    12
+            CNOP    0,16
 DisposePalette:
             link.w  A6,#0
             move.l  A2,-(SP)
@@ -924,7 +924,7 @@ GETCLUT:
             movem.l (SP)+,D0-D3/A0-A1
             unlk    A6
             rtd     #4
-            ds.b    6
+            CNOP    0,16
 InitPalettes:
             link.w  A6,#0
             movem.l D3-D4/A2-A4,-(SP)
@@ -1099,7 +1099,7 @@ InitPalettes:
             movem.l (SP)+,D3-D4/A2-A4
             unlk    A6
             rts
-            ds.b    6
+            CNOP    0,16
 CHECKDEVICECOLORS:
             link.w  A6,#0
             movem.l D0-D2/A0-A3,-(SP)
@@ -1144,7 +1144,7 @@ CHECKDEVICECOLORS:
             movem.l (SP)+,D0-D2/A0-A3
             unlk    A6
             rtd     #4
-            ds.b    8
+            CNOP    0,16
 FINDLINK:
             link.w  A4,#0
             move.l  D3,-(SP)
@@ -1176,7 +1176,7 @@ FINDLINK:
             move.l  (SP)+,D3
             unlk    A4
             rtd     #2
-            ds.b    12
+            CNOP    0,16
 ANALYZEDEV:
             movem.l D3-D5/A2-A3,-(SP)
             lea     (-$74,A6),A2
@@ -1282,7 +1282,7 @@ ClearAvailBits:
             bfset   (-$74,A6){0:1}
             bfset   (-$74,A6){D3:1}
             rts
-            ds.b    14
+            CNOP    0,16
 PILLAGE:
             link.w  A4,#0
             movem.l D3-D4,-(SP)
@@ -1318,7 +1318,7 @@ MARKDEVUBIT:
             bset    D0,D1
             move.l  D1,($14,A0)
             rts
-            ds.b    12
+            CNOP    0,16
 REDRAWDESKTOP:
             subq.w  #4,SP
             jsr     ([$1160.w])
@@ -1331,7 +1331,7 @@ REDRAWDESKTOP:
             move.l  A3,-(SP)
             jsr     ([$1164.w])
             rts
-            ds.b    10
+            CNOP    0,16
 DIRTYSEEDS:
             link.w  A6,#0
             movea.l ($DC8).w,A0
@@ -1474,7 +1474,7 @@ GetPalette:
 .L2:
             unlk    A6
             rtd     #4
-            ds.b    8
+            CNOP    0,16
 FINDINDEX:
             movem.l D3-D4,-(SP)
             move.w  ($C,A3),D0
@@ -1529,7 +1529,7 @@ FINDINDEX:
 .L9:
             movem.l (SP)+,D3-D4
             rts
-            ds.b    14
+            CNOP    0,16
 ENTRY2INDEX:
             link.w  A6,#-4
             movem.l A2-A3,-(SP)
@@ -1607,7 +1607,7 @@ ENTRY2INDEX:
             movem.l (SP)+,A2-A3
             unlk    A6
             rtd     #2
-            ds.b    6
+            CNOP    0,16
 INDEX2ENTRIES:
             link.w  A6,#0
             movem.l D3-D7/A2,-(SP)
@@ -1661,7 +1661,7 @@ INDEX2ENTRIES:
             movem.l (SP)+,D3-D6/A2
             unlk    A6
             rtd     #6
-            ds.b    8
+            CNOP    0,16
 PmForeColor:
             moveq   #1,D0
             bra.b   PmBackColor.L1
@@ -1699,7 +1699,7 @@ PmBackColor:
 .L4:
             unlk    A6
             rtd     #2
-            ds.b    8
+            CNOP    0,16
 AnimateEntry:
             link.w  A6,#-$E
             movem.l D3-D5/A2-A4,-(SP)
@@ -1796,7 +1796,7 @@ AnimateEntry:
             movem.l (SP)+,D3-D5/A2-A4
             unlk    A6
             rtd     #$A
-            ds.b    4
+            CNOP    0,16
 AnimatePalette:
             link.w  A6,#-$8A
             movem.l D3-D6/A2-A4,-(SP)
@@ -1932,7 +1932,7 @@ AnimatePalette:
             movem.l (SP)+,D3-D6/A2-A4
             unlk    A6
             rtd     #$E
-            ds.b    12
+            CNOP    0,16
 GetEntryColor:
             link.w  A6,#0
             movea.l ($E,A6),A0
@@ -1953,7 +1953,7 @@ GetEntryColor:
             moveq   #0,D0
             unlk    A6
             rtd     #$A
-            ds.b    10
+            CNOP    0,16
 SCATTERDEVICES:
             link.w  A6,#0
             movem.l D1-D5/A0/A2-A4,-(SP)
@@ -2108,7 +2108,7 @@ SETDEV:
             movem.l (SP)+,D3-D5/A2-A3
             unlk    A4
             rts
-            ds.b    4
+            CNOP    0,16
 SetEntryColor:
             link.w  A6,#0
             movea.l ($E,A6),A0
@@ -2160,7 +2160,7 @@ GetEntryUsage:
             moveq   #0,D0
             unlk    A6
             rtd     #$E
-            ds.b    6
+            CNOP    0,16
 SetEntryUsage:
             link.w  A6,#0
             movem.l D3-D4/A2-A4,-(SP)
@@ -2212,7 +2212,7 @@ SetEntryUsage:
             movem.l (SP)+,D3-D4/A2-A4
             unlk    A6
             rtd     #$A
-            ds.b    12
+            CNOP    0,16
 CTab2Palette:
             link.w  A6,#0
             movem.l D3/A2-A3,-(SP)
@@ -2438,7 +2438,7 @@ CopyPalette:
             movem.l (SP)+,D3-D4/A2-A4
             unlk    A6
             rtd     #$E
-            ds.b    10
+            CNOP    0,16
 UPDATEDEVICE:
             link.w  A6,#-$E
             movem.l D0-D3/A0-A3,-(SP)
@@ -2558,7 +2558,7 @@ UPDATEDEVICE:
             movem.l (SP)+,D0-D3/A0-A3
             unlk    A6
             rtd     #2
-            ds.b    10
+            CNOP    0,16
 UPDATEDEVICES:
             movem.l D0-D1/A0,-(SP)
             cmpi.l  #$FFFFFFFF,WindowList
@@ -2584,7 +2584,7 @@ UPDATEDEVICES:
 .L3:
             movem.l (SP)+,D0-D1/A0
             rts
-            ds.b    12
+            CNOP    0,16
 WHATPAL:
             tst.w   (6,A2)
             bpl.b   .L1
@@ -2602,7 +2602,7 @@ WHATPAL:
             movea.l D0,A0
             tst.l   D0
             rts
-            ds.b    8
+            CNOP    0,16
 CALCDEVS:
             movem.l D3-D7/A2-A3,-(SP)
             subq.w  #8,SP
@@ -2678,7 +2678,7 @@ CALCDEVS:
             addq.l  #8,SP
             movem.l (SP)+,D3-D7/A2-A3
             rts
-            ds.b    8
+            CNOP    0,16
 UNHOOKDEVICE:
             link.w  A6,#-$74
             movem.l D2-D4/A2,-(SP)
@@ -2726,7 +2726,7 @@ UNHOOKDEVICE:
             movem.l (SP)+,D2-D4/A2
             unlk    A6
             rtd     #4
-            ds.b    4
+            CNOP    0,16
 UNRESERVEDEVICES:
             movem.l D1-D4/A2-A4,-(SP)
             lea     ($138,A0),A2
@@ -2765,7 +2765,7 @@ UNRESERVEDEVICES:
             or.l    D4,($10,A0)
             movem.l (SP)+,D1-D4/A2-A4
             rts
-            ds.b    10
+            CNOP    0,16
 ZAPLINKS:
             link.w  A6,#0
             movem.l D0-D4/A0-A2,-(SP)
@@ -2882,7 +2882,7 @@ ZAPLINKS:
             movem.l (SP)+,D0-D4/A0-A2
             unlk    A6
             rtd     #2
-            ds.b    10
+            CNOP    0,16
 RESIZEPALETTE:
             link.w  A6,#0
             movem.l D3-D4/A2,-(SP)
@@ -2941,7 +2941,7 @@ RESIZEPALETTE:
             movem.l (SP)+,D3-D4/A2
             unlk    A6
             rtd     #6
-            ds.b    4
+            CNOP    0,16
 RESTOREDEVICECLUT:
             tst.l   (4,SP)
             bne.w   UNHOOKDEVICE
@@ -2958,7 +2958,7 @@ RESTOREDEVICECLUT:
             bne.b   .L1
             movea.l (SP)+,A3
             rtd     #4
-            ds.b    10
+            CNOP    0,16
 NEWHILITECOLOR:
             move.l  ($DC8).w,D1
             beq.b   .L3
@@ -2984,7 +2984,7 @@ NEWHILITECOLOR:
             jsr     UPDATEDEVICES
 .L3:
             rts
-            ds.b    6
+            CNOP    0,16
 SAVEFORE:
             moveq   #0,D0
             bra.b   SAVEBACK.L1
@@ -3021,7 +3021,7 @@ SAVEBACK:
 .L5:
             jsr     ([$1664.w])
             bra.b   .L3
-            ds.b    8
+            CNOP    0,16
 RESTOREFORE:
             movea.l (4,SP),A1
             tst.w   (A1)+
@@ -3045,12 +3045,12 @@ RESTOREBACK:
             move.w  (A1),-(SP)
             jsr     ([$1860.w])
             bra.b   RESTOREFORE.L1
-            ds.b    6
+            CNOP    0,16
 REINSTANTIATECOLORS:
             movem.l D3-D4/A2-A4,-(SP)
             movem.l (SP)+,D3-D4/A2-A4
             rts
-            ds.b    6
+            CNOP    0,16
 RELEASELIST:
             tst.l   ($DC8).w
             beq.b   .L5
@@ -3082,7 +3082,7 @@ RELEASELIST:
             movem.l (SP)+,D3-D4/A2
 .L5:
             rtd     #4
-            ds.b    8
+            CNOP    0,16
 .L6:
             dc.b    $EE,$B0,$EF,$90,$FE,$90,$FE
             ds.b    13
@@ -3102,4 +3102,4 @@ PMgrDispatch:
             adda.w  D0,SP
             moveq   #-1,D0
             jmp     (A0)
-            ds.b    12
+            CNOP    0,16

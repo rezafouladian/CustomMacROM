@@ -4,7 +4,7 @@
 
             IMPORT  FileWrite,WriteUpdateReturn
 
-            SECTION "DeviceMgrPatches",CODE
+            SECTION "DeviceMgrPatches",CODE,ALIGN[16]
 
 DEVICEMGRPATCH:
 OPENIGNOREPATCH:
@@ -28,6 +28,5 @@ WRITEUPDATE:
             move.w  ($18,A0),D2
             bpl.l   FileWrite
             bra.l   WriteUpdateReturn
-            ds.b    972
 
             EVEN

@@ -1,8 +1,8 @@
             include "Include/ROMHeader.s"
 
-            EXPORT  DequeueTrap,InitQueue,QStuff
+            EXPORT  DequeueTrap,Enqueue,InitQueue,QStuff
 
-            SECTION "Queue",CODE
+            SECTION "Queue",CODE,ALIGN[16]
 
 QStuff:
 Enqueue:
@@ -65,6 +65,5 @@ InitQueue:
             clr.l   (A1)
             subq.w  #6,A1
             rts
-            ds.b    8
 
             EVEN

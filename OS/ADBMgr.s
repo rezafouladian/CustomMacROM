@@ -6,7 +6,7 @@
 
             IMPORT  EgretPatches,InitADBPatchPwrMgr,RequestDonePatch
 
-            SECTION "ADBMgr",CODE
+            SECTION "ADBMgr",CODE,ALIGN[16]
 
 KBDMngr:
 CountADBs:
@@ -1120,6 +1120,5 @@ KeyTrans:
             lsl.w   #1,D3
             move.w  (0,A2,D3.w),D0
             bra.b   .L10
-            ds.b    8
 
             EVEN

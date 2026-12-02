@@ -63,4 +63,4 @@ PutRgn:
             movem.l (SP)+,D7/A2-A4
             unlk    A6
             rtd     #$10
-            ds.b    4
+            CNOP    0,16

@@ -566,7 +566,7 @@ ONESLAB:
             movem.l (SP)+,D0-D7/A1-A4
             unlk    A6
             rtd     #$14
-            ds.b    6
+            CNOP    0,16
 InitOval:
             move.w  (A0),(A1)
             move.w  (4,A0),(2,A1)
@@ -627,7 +627,7 @@ InitOval:
             addx.l  D0,D0
             move.l  D0,($1A,A1)
             rts
-            ds.b    6
+            CNOP    0,16
 BumpOval:
             cmp.w   (A3)+,D0
             blt.b   .L5
@@ -665,4 +665,4 @@ BumpOval:
             movem.l D1-D7/A0-A2,(A3)
 .L5:
             rts
-            ds.b    14
+            CNOP    0,16

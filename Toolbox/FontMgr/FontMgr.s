@@ -5,7 +5,7 @@
 
             IMPORT  SMGRINITFONTS,A,GetDevPix
 
-            SECTION "FontMgr",CODE
+            SECTION "FontMgr",CODE,ALIGN[16]
 
 FontManager:
 InitFonts:
@@ -2081,6 +2081,5 @@ BuildCharTable:
             bgt.w   .L5
             bra.w   .L3
 FMGREND:
-            ds.b    6
 
             EVEN

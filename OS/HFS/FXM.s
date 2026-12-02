@@ -6,7 +6,7 @@
             IMPORT  FlushMDB,MarkVCB,BLKDEALLOC,BlkAlloc,CMGetCN,BTDelete
             IMPORT  BTFlush,BTGetRecord,BTINSERT,BTSEARCH,BTUpdate
 
-            SECTION "FXM",CODE
+            SECTION "FXM",CODE,ALIGN[16]
 
 DeAllocFile:
 FXM:
@@ -579,6 +579,5 @@ XRUpdate:
             move.l  (A6)+,-(SP)
             tst.w   D0
             rts
-            ds.b    14
 
             EVEN

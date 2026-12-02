@@ -4,7 +4,7 @@
 
             IMPORT  FindKeyedNode
 
-            SECTION "SubtestController",CODE
+            SECTION "SubtestController",CODE,ALIGN[16]
 
 FindSubtest:
             link.w  A6,#0
@@ -61,6 +61,5 @@ DoSubtest:
             movem.l (-$10,A6),D7/A3-A4
             unlk    A6
             rts
-            ds.b    4
 
             EVEN

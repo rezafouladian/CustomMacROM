@@ -2,7 +2,7 @@
 
             EXPORT  abs,Glue_DisposPtr,Glue_NewPtrSysClear,Glue_VInstall,Glue_VRemove
 
-            SECTION "BacklightLibraries",CODE
+            SECTION "BacklightLibraries",CODE,ALIGN[2]                ; module of a linked resource: no gap
 
 abs:
             link.w  A6,#0

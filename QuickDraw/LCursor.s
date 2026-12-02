@@ -12,7 +12,7 @@ InitCursor:
             jsr     ([$F44.w])
             movea.l ($814).w,A0
             jmp     (A0)
-            ds.b    14
+            CNOP    0,16
 SetCursor:
             movea.l (4,SP),A0
             move.l  ($40,A0),-(SP)
@@ -23,7 +23,7 @@ SetCursor:
             jsr     (A0)
             move.l  (SP)+,(SP)
             rts
-            ds.b    4
+            CNOP    0,16
 SetCCursor:
             move.l  (4,SP),-(SP)
             movea.l JSetCCrsr,A0
@@ -34,11 +34,11 @@ SetCCursor:
 HideCursor:
             move.l  GrafBegin,-(SP)
             rts
-            ds.b    10
+            CNOP    0,16
 ShowCursor:
             move.l  ($804).w,-(SP)
             rts
-            ds.b    10
+            CNOP    0,16
 ShieldCursor:
             movem.l D0-D3/A0-A1,-(SP)
             movea.l ($20,SP),A0
@@ -61,4 +61,4 @@ ShieldCursor:
 ObscureCursor:
             movea.l JCrsrObscure,A0
             jmp     (A0)
-            ds.b    10
+            CNOP    0,16

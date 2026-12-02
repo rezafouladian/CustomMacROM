@@ -6,7 +6,7 @@
             EXPORT  Long2Fix,LongMul,LoWord,MethodDispatch,Munger,PtrAndHand
             EXPORT  PtrToHand,PtrToXHand,X2Fix,X2Frac,XMunger
 
-            SECTION "Munger",CODE
+            SECTION "Munger",CODE,ALIGN[16]
 
 Munger:
 BYTES:
@@ -809,6 +809,5 @@ Fix2Frac:
             bvc.b   X2Frac.L7
             move.l  (SP),D1
             bra.b   X2Frac.L11
-            ds.b    14
 
             EVEN

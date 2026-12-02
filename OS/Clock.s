@@ -6,7 +6,7 @@
             IMPORT  CLKNOMEMPATCH,PRAMInit,PRAMInitTbl,ValidatePRAMPatch,WPOFF,WPON
             IMPORT  XPRAMPATCH
 
-            SECTION "Clock",CODE
+            SECTION "Clock",CODE,ALIGN[16]
 
 clock:
 OneSecInt:

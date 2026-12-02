@@ -906,7 +906,7 @@ CopyBits:
             movem.l (SP)+,D2/D6-D7/A2-A4
             unlk    A6
             rtd     #$16
-            ds.b    4
+            CNOP    0,16
 GoDevLoop:
             link.w  A6,#-$F4
             movem.l D3-D7,-(SP)
@@ -975,7 +975,7 @@ CMDEVLOOP:
             jsr     ([$1C78.w])
             unlk    A6
             rtd     #$12
-            ds.b    12
+            CNOP    0,16
 SeedFill:
             movea.l (SP)+,A0
             moveq   #-1,D0
@@ -1127,7 +1127,7 @@ CalcMask:
             movem.l (SP)+,D3-D7/A2-A4
             unlk    A6
             rtd     #$18
-            ds.b    8
+            CNOP    0,16
 ScrollRect:
             link.w  A6,#-8
             movem.l D6-D7/A3-A4,-(SP)
@@ -1221,7 +1221,7 @@ ScrollRect:
             movem.l (SP)+,D6-D7/A3-A4
             unlk    A6
             rtd     #$C
-            ds.b    6
+            CNOP    0,16
 PackBits:
             movem.l D3-D4/A2,-(SP)
             move.w  #$80,D4
@@ -1345,7 +1345,7 @@ UnpackBits:
             movea.l (6,SP),A0
             move.l  A1,(A0)
             bra.b   PackBits.L13
-            ds.b    6
+            CNOP    0,16
 PACKWORDS:
             movem.l D3-D4/A2,-(SP)
             move.w  #$80,D4
@@ -1474,4 +1474,4 @@ UNPACKWORDS:
             movea.l (6,SP),A0
             move.l  A1,(A0)
             bra.b   PACKWORDS.L13
-            ds.b    8
+            CNOP    0,16

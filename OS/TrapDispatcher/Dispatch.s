@@ -5,7 +5,7 @@
 
             IMPORT  CACHEVECTORPATCH,DISPATCHPATCH,SysErr1
 
-            SECTION "Dispatch",CODE
+            SECTION "Dispatch",CODE,ALIGN[16]
 
 EMT1010:
 Dispatcher:
@@ -22,7 +22,7 @@ Dispatcher:
             move.l  (SP)+,D2
             movea.l (SP)+,A2
             rts
-            ds.b    8
+            CNOP    0,16
 .L1:
             move.l  ($E00.w,D2.w*4),(8,SP)
             move.l  (SP)+,D2
@@ -46,7 +46,7 @@ Dispatcher:
             tst.w   D0
             addq.w  #4,SP
             rts
-            ds.b    6
+            CNOP    0,16
 .L3:
             move.b  D1,D2
             jsr     ([D2.w*4])
@@ -137,11 +137,9 @@ InitDispatcher:
             bra.b   .L4
 .L7:
             bra.l   CACHEVECTORPATCH
-            ds.b    4
 BadTrap:
             movem.l D0-D7/A0-A7,seVars
             moveq   #$C,D0
             jmp     (SysErr1.w,PC)
-            ds.b    14
 
             EVEN

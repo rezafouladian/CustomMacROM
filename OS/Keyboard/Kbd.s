@@ -4,7 +4,7 @@
 
             IMPORT  BaseOfROM,RsrcEntrysnd_1
 
-            SECTION "Kbd",CODE
+            SECTION "Kbd",CODE,ALIGN[16]
 
 RsrcEntryKCAP_7:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'KCAP' 7 (580 bytes) - Combo mask
@@ -139,6 +139,7 @@ RsrcKMAP_0:
             dc.b    $5C,$5D,$5E,$5F,$60,$61,$62,$63,$64,$65,$66,$67,$68,$69,$6A,$6B
             dc.b    $6C,$6D,$6E,$6F,$70,$71,$72,$73,$74,$75,$76,$77,$78,$79,$7A,$3C
             dc.b    $3D,$3E,$36,$7F,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+            CNOP    0,16
 RsrcEntryKCHR_0:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'KCHR' 0 (1428 bytes) - Combo mask
             dc.l    RsrcEntryKMAP_0-BaseOfROM       ; Next entry
@@ -147,7 +148,6 @@ RsrcEntryKCHR_0:
             dc.w    0                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            ds.b    12
             dc.l    $C0A00000,$000005A0,$000000B4   ; Block header
 RsrcKCHR_0:
             dc.b    $00,$00,$00,$00,$01,$00,$02,$02,$01,$00,$03,$06,$04,$04,$05,$05

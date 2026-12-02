@@ -379,4 +379,3 @@ CheckForCabooseKeyswitch:
             subi.l  #$40000,D0
             movem.l (SP)+,D0
             rts
-            ds.b    6918

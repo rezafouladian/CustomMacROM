@@ -4,7 +4,7 @@
 
             IMPORT  DequeueTrap,QStuff
 
-            SECTION "DeferredTaskMgr",CODE
+            SECTION "DeferredTaskMgr",CODE,ALIGN[16]
 
 DTCore:
 DTInstall:
@@ -41,6 +41,5 @@ vDisptch:
             bne.b   .L2
             bclr    #6,DTQueue
             rts
-            ds.b    6
 
             EVEN

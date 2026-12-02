@@ -146,7 +146,7 @@ sub_40821B9E:
             _SysError
 .L1:
             rts
-            ds.b    6
+            CNOP    0,16
 SmgrTable:
             dc.w    $0016,$057E,$01C0,$3B8E,$01C4,$39EE,$01C8,$3B2E
             dc.w    $01CC,$33FE,$01D0,$32EE,$01D4,$321E,$01D8,$339E

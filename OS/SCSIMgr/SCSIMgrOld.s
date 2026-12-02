@@ -1,10 +1,10 @@
             include "Include/ROMHeader.s"
 
-            EXPORT  SCSIExitCleanup,SCSIMgr
+            EXPORT  SCSIExitCleanup,SCSIMgr,DOSCSICOMPLETE,DOSCSIMSGIN,DOSCSIMSGOUT,DOSCSISELECT,DoSCSICmd,DoSCSIGet,DoSCSIReset,DoSCSIStat,NewSCSIRBlind,NewSCSIRead,NewSCSIWBlind,NewSCSIWrite,Unimplemented_
 
             IMPORT  DMAPENDINGPATCH,SCSIDOCOMPLETEPATCH,SCSIGETPATCH
 
-            SECTION "SCSIMgrOld",CODE
+            SECTION "SCSIMgrOld",CODE,ALIGN[16]
 
 SCSIOld:
 SCSIMgr:

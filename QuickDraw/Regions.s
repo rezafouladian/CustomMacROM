@@ -48,7 +48,7 @@ StdDraw_Regions:
             jsr     DrawRgn
 .L3:
             rts
-            ds.b    14
+            CNOP    0,16
 FrameRgn:
             moveq   #0,D0
             bra.b   CallRgn
@@ -88,7 +88,7 @@ CallRgn:
             movea.l ($1C,A0),A0
 .L1:
             jmp     (A0)
-            ds.b    10
+            CNOP    0,16
 DrawRgn:
             link.w  A6,#-8
             movea.l ($E,A6),A0
@@ -157,7 +157,7 @@ FrRgn:
             movem.l (SP)+,D7/A3-A4
             unlk    A6
             rtd     #$A
-            ds.b    10
+            CNOP    0,16
 NewRgn:
             moveq   #$A,D0
             _NewHandle
@@ -170,13 +170,13 @@ NewRgn:
             clr.l   (A0)+
 .L1:
             rts
-            ds.b    8
+            CNOP    0,16
 DisposeRgn:
             movea.l (SP)+,A1
             movea.l (SP)+,A0
             _DisposHandle
             jmp     (A1)
-            ds.b    8
+            CNOP    0,16
 OpenRgn:
             movem.l D3/A2-A4,-(SP)
             movea.l (A5),A4
@@ -226,7 +226,7 @@ CloseRgn:
             movem.l (SP)+,D3/A2-A4
             unlk    A6
             rtd     #4
-            ds.b    4
+            CNOP    0,16
 CopyRgn:
             link.w  A6,#0
             movea.l ($C,A6),A0
@@ -259,14 +259,14 @@ CopyRgn:
 .L4:
             unlk    A6
             rtd     #8
-            ds.b    4
+            CNOP    0,16
 SetEmptyRgn:
             movea.l (SP)+,A0
             clr.l   -(SP)
             clr.l   -(SP)
             move.l  A0,-(SP)
             jmp     SetRectRgn
-            ds.b    4
+            CNOP    0,16
 SetRectRgn:
             link.w  A6,#0
             movem.l D3/A2,-(SP)
@@ -297,7 +297,7 @@ SetRectRgn:
             movem.l (SP)+,D3/A2
             unlk    A6
             rtd     #$C
-            ds.b    8
+            CNOP    0,16
 RectRgn:
             movea.l (SP)+,A0
             movea.l (SP)+,A1
@@ -331,7 +331,7 @@ OffsetRgn:
             bne.b   .L1
 .L3:
             jmp     (A1)
-            ds.b    14
+            CNOP    0,16
 InsetRgn:
             link.w  A6,#0
             movem.l D3-D7/A2-A4,-(SP)
@@ -401,7 +401,7 @@ sub_40836272:
             movem.l (SP)+,D3-D7/A2-A4
             unlk    A6
             rtd     #8
-            ds.b    14
+            CNOP    0,16
 EmptyRgn:
             movea.l (SP)+,A0
             movea.l (SP)+,A1
@@ -409,7 +409,7 @@ EmptyRgn:
             pea     (2,A1)
             move.l  A0,-(SP)
             jmp     ([$10B8.w])
-            ds.b    14
+            CNOP    0,16
 EqualRgn:
             movea.l (4,SP),A0
             movea.l (8,SP),A1
@@ -635,7 +635,7 @@ RectInRgn:
             movem.l (SP)+,D0-D7/A1-A5
             unlk    A6
             rtd     #8
-            ds.b    4
+            CNOP    0,16
 TrimRect:
             link.w  A6,#0
             movem.l D0-D7/A1-A5,-(SP)
@@ -830,7 +830,7 @@ MapRgn:
             movem.l (SP)+,D3/D6-D7/A2-A4
             unlk    A6
             rtd     #$C
-            ds.b    10
+            CNOP    0,16
 BITMAPRGN:
             link.w  A6,#-$1E
             movem.l D3-D7/A2-A5,-(SP)
@@ -1161,4 +1161,4 @@ sub_4083692A:
             movea.l (SP)+,A0
             addq.w  #8,SP
             jmp     (A0)
-            ds.b    8
+            CNOP    0,16

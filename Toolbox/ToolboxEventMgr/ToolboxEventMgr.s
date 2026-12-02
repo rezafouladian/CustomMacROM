@@ -5,7 +5,7 @@
 
             IMPORT  A
 
-            SECTION "ToolboxEventMgr",CODE
+            SECTION "ToolboxEventMgr",CODE,ALIGN[16]
 
 GetKeys:
 MISCMGR:
@@ -378,6 +378,5 @@ WaitNextEvent:
             movea.l (SP),A0
             lea     ($12,SP),SP
             jmp     (A0)
-            ds.b    8
 
             EVEN

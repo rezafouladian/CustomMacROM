@@ -2,7 +2,7 @@
 
             EXPORT  InstallFPSP
 
-            SECTION "FPEmulation",CODE
+            SECTION "FPEmulation",CODE,ALIGN[16]
 
 InstallFPSP:
             movec   VBR,A0

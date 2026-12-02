@@ -4,7 +4,7 @@
 
             IMPORT  BaseOfROM,RsrcEntrySERD_60
 
-            SECTION "SCCIOP",CODE
+            SECTION "SCCIOP",CODE,ALIGN[16]
 
 RsrcEntryiopc_0:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'iopc' 0 (3108 bytes) - Combo mask
@@ -14,7 +14,6 @@ RsrcEntryiopc_0:
             dc.w    0                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            ds.b    12
             dc.l    $C0A00000,$00000C30,$0000018C   ; Block header
 Rsrciopc_0:
             dc.b    $FF,$04,$00,$A9,$00,$80,$FC,$48,$5A,$DA,$20,$B5,$04,$FA,$7A,$68

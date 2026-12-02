@@ -4,7 +4,7 @@
 
             IMPORT  BaseOfROM,RsrcEntryMDEF_0
 
-            SECTION "StandardMBDF",CODE
+            SECTION "StandardMBDF",CODE,ALIGN[16]
 
 RsrcEntryMBDF_0:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'MBDF' 0 (3524 bytes) - Combo mask
@@ -14,7 +14,6 @@ RsrcEntryMBDF_0:
             dc.w    0                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            ds.b    12
             dc.l    $C0A00000,$00000DD0,$000000FC   ; Block header
 RsrcMBDF_0:
             bra.b   .L1
@@ -1357,6 +1356,5 @@ sub_40879244:
             movea.l (SP)+,A0
             addq.l  #8,SP
             jmp     (A0)
-            ds.b    14
 
             EVEN

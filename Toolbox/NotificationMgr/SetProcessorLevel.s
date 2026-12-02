@@ -2,7 +2,7 @@
 
             EXPORT  disable,spl_
 
-            SECTION "SetProcessorLevel",CODE
+            SECTION "SetProcessorLevel",CODE,ALIGN[16]
 
 disable:
             moveq   #0,D0
@@ -19,6 +19,5 @@ spl_:
             or.w    D1,D0
             move    D0,SR
             rts
-            ds.b    14
 
             EVEN

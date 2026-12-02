@@ -5,7 +5,7 @@
             IMPORT  generate_hash,get_image,GetsBoxBase,Glue_BlockMove_DRVR_50,Glue_DisposPtr_DRVR_50,Glue_GetPtrSize_DRVR_50
             IMPORT  Glue_NewPtrSysClear_DRVR_50,TestPRam
 
-            SECTION "ATBoot_C",CODE
+            SECTION "ATBoot_C",CODE,ALIGN[2]                ; module of a linked resource: no gap
 
 rwPRAM:
             link.w  A6,#0

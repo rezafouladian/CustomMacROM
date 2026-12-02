@@ -284,4 +284,4 @@ sub_4087A15E:
 .L1:
             addi.b  #$30,D0
             rts
-            ds.b    14
+            CNOP    0,16

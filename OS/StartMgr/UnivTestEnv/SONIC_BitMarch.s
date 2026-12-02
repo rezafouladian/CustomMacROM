@@ -1,6 +1,6 @@
             include "Include/ROMHeader.s"
 
-            SECTION "SONIC_BitMarch",CODE
+            SECTION "SONIC_BitMarch",CODE,ALIGN[16]
 
 BitWalk_a_No_By_Law_register:
             movem.l D7/A3-A4,-(SP)
@@ -185,7 +185,7 @@ BitWalk_data_shifted_register:
             movem.l (-$18,A6),D7/A3-A4
             unlk    A6
             rts
-            ds.b    8
+            CNOP    0,16
 SONIC_BitMarch:
             link.w  A6,#0
             movem.l D5-D7/A3-A4,-(SP)
@@ -648,6 +648,5 @@ SONIC_BitMarch:
             movem.l (-$14,A6),D5-D7/A3-A4
             unlk    A6
             rts
-            ds.b    4
 
             EVEN
