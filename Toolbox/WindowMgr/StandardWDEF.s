@@ -111,7 +111,13 @@ RsrcWDEF_0:
             lea     ($C,SP),SP
             jmp     (A0)
 .L8:
-            dc.w    $0134,$0464,$053A,$0046,$00F2,$05D2,$0684
+            dc.w    sub_40876B12.DrawDoc-.L8
+            dc.w    sub_40876D26.HitDoc-.L8
+            dc.w    sub_40876D26.CalcDoc-.L8
+            dc.w    sub_408769FA.InitDoc-.L8
+            dc.w    sub_40876AD2.DisposeDoc-.L8
+            dc.w    sub_40876D26.GrowDoc-.L8
+            dc.w    sub_40877044.DrawGIcon-.L8
 sub_408769FA:
             move.l  ($D2C).w,-(SP)
             _SetPort
@@ -133,6 +139,7 @@ sub_408769FA:
             _PenPat
             _BackPat
             rts
+.InitDoc:
             btst    #3,D6
             beq.b   sub_40876A6E.L1
             clr.b   ($71,A3)
@@ -207,6 +214,7 @@ sub_40876AD2:
             tst.b   ($71,A3)
 .L1:
             rts
+.DisposeDoc:
             bsr.b   sub_40876AD2
             beq.b   .L2
             movea.l ($82,A3),A0
@@ -239,6 +247,7 @@ sub_40876B12:
             movea.l (A0),A0
 .L1:
             rts
+.DrawDoc:
             tst.b   ($6E,A3)
             beq.w   .L12
             cmpi.w  #4,D3
@@ -510,6 +519,7 @@ sub_40876D26:
             dc.w    $0100,$0920,$0540,0,$1C70,0,$0540,$0920
             dc.b    $01
             ds.b    9
+.HitDoc:
             dc.w    $4267,$2F03,$2F2B,$0076,$A8E8,$4A1F
             dc.b    'g8JEf.'
             dc.w    $0806,$0002,$6E28,$4A2B,$006F,$6722,$206B,$0076
@@ -525,6 +535,7 @@ sub_40876D26:
             dc.w    $0016,$0C40,$FFED,$6D14,$0C40,$FFF7,$6E0E,$6100
             dc.w    $FB7C,$6704,$7006,$6006,$7005,$6002,$7002,$2D40
             dc.w    $0014,$4E75
+.CalcDoc:
             bsr.w   sub_40876AD2
             beq.b   .L10
             bsr.w   sub_40876A8E
@@ -580,6 +591,7 @@ sub_40876D26:
             move.l  #$FFF9FFF9,-(SP)
             _InsetRect
             bra.b   .L11
+.GrowDoc:
             move.l  D3,-(SP)
             move.l  MinusOne,-(SP)
             _InsetRect
@@ -648,6 +660,7 @@ sub_40877044:
             clr.l   -(SP)
             _CopyBits
             rts
+.DrawGIcon:
             movea.l (A5),A0
             move.l  (A0),-(SP)
             move.l  A3,-(SP)

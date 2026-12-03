@@ -28,8 +28,23 @@ TestMgrExit:
             movem.l (SP)+,D1-D5/A0-A6
             rts
 TestMgrCmds:
-            dc.w    $000C,$0020,$001E,$0018,$0384,$002C,$0090,$009C
-            dc.w    $FFEC,$0100,$014A,$02EE,$09C0,$006F,$0700,$0104
+            dc.w    (.End-.Start)/2         ; number of commands
+.Start:
+            dc.w    cmd0-.Start             ; 0: canned test request
+            dc.w    cmd1-.Start             ; 1: return, interrupts on
+            dc.w    cmd2-.Start             ; 2: return, interrupts off
+            dc.w    TMEntry0-.Start         ; 3: set up and enter the Test Manager
+            dc.w    cmd4-.Start             ; 4: registers already set up for the test
+            dc.w    cmd5-.Start             ; 5: like 0, test number is a bit mask
+            dc.w    cmd6-.Start             ; 6: like 4, test number is a bit mask
+            dc.w    TestMgrExit-.Start      ; 7: unused (cmd7 on Power Manager ROMs)
+            dc.w    cmd8-.Start             ; 8: non-critical test by index
+            dc.w    cmd9-.Start             ; 9: complete RAM test, reboot on exit
+            dc.w    TestName-.Start         ; 10: return a test name
+            dc.w    NubMgrDispatch-.Start   ; 11: Nub Manager dispatch
+.End:
+cmd2:
+            ori.w   #$700,($104,SP)         ; interrupts off in the saved SR
 cmd1:
             bra.b   TestMgrExit
 cmd0:
@@ -292,6 +307,7 @@ StoreResults:
             cmpi.w  #$FC,D3
             blt.b   .L7
             jmp     (A0)
+TestName:
             move.w  (A0),D1
             ext.l   D1
             lea     USTSubtests,A1
@@ -364,6 +380,7 @@ TMRestart:
             lea     (-$100,SP),SP
             movea.l SP,A1
             BSR6    SETVECTORTABLE
+TMEntry0:
             moveq   #0,D6
             moveq   #0,D7
 TMEntry1:

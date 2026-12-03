@@ -93,7 +93,7 @@ sub_4088DBD0:
             bset    #4,(-$E8,A6)
             bra.w   .L22
 .L10:
-            jmp     InstallFPSP.L1
+            jmp     fpsp_fmt_error
 .L11:
             move.w  (-$E4,A6),D0
             andi.w  #$FC00,D0
@@ -174,6 +174,6 @@ sub_4088DBD0:
             move.w  #$BC00,(-$CC,A6)
             bra.b   .L22
 .L21:
-            jmp     InstallFPSP.L1
+            jmp     fpsp_fmt_error
 .L22:
             rts

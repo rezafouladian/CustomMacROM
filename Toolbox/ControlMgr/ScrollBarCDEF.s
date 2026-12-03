@@ -19,7 +19,10 @@ RsrcEntryCDEF_1:
             dc.l    $C0A00000,(RsrcCDEF_1_End-RsrcCDEF_1+27)&-16,$000000F4   ; Block header
 RsrcCDEF_1:
             bra.b   .L1
-            dc.w    0,$4344,$4546,$0001,$000A
+            dc.w    0                               ; flags
+            dc.b    'CDEF'                          ; resource type
+            dc.w    1                               ; resource ID
+            dc.w    $A                              ; version
 .L1:
             link.w  A6,#-$32
             movem.l D3-D6/A1-A4,-(SP)
@@ -87,26 +90,153 @@ RsrcCDEF_1:
             lea     ($C,SP),SP
             jmp     (A0)
 .L6:
-            dc.w    $013A,$0326,$03C8,$0464,$0470,$0412,$0490,$03EC
-            dc.w    $03FC
+            dc.w    sub_40879498.DrawSBar-.L6
+            dc.w    GetCtlRect.HitSBar-.L6
+            dc.w    sub_40879742.CalcSBar-.L6
+            dc.w    InitSBar-.L6
+            dc.w    DispSBar-.L6
+            dc.w    MoveSBar-.L6
+            dc.w    ThumbSBar-.L6
+            dc.w    sub_40879742.CalcWholeSBar-.L6
+            dc.w    sub_40879742.CalcThumbSBar-.L6
 .L7:
-            dc.w    $FFFF,$8081,$80C1,$80A1,$8F91,$8809,$8805,$8803
-            dc.w    $8805,$8809,$8F91,$80A1,$80C1,$8081,$8001,$FFFF
-            dc.w    $FFFF,$8081,$80C1,$80E1,$8FF1,$8FF9,$8FFD,$8FFF
-            dc.w    $8FFD,$8FF9,$8FF1,$80E1,$80C1,$8081,$8001,$FFFF
+.RightArrow:
+            dc.w    $FFFF                   ; ################
+            dc.w    $8081                   ; #.......#......#
+            dc.w    $80C1                   ; #.......##.....#
+            dc.w    $80A1                   ; #.......#.#....#
+            dc.w    $8F91                   ; #...#####..#...#
+            dc.w    $8809                   ; #...#.......#..#
+            dc.w    $8805                   ; #...#........#.#
+            dc.w    $8803                   ; #...#.........##
+            dc.w    $8805                   ; #...#........#.#
+            dc.w    $8809                   ; #...#.......#..#
+            dc.w    $8F91                   ; #...#####..#...#
+            dc.w    $80A1                   ; #.......#.#....#
+            dc.w    $80C1                   ; #.......##.....#
+            dc.w    $8081                   ; #.......#......#
+            dc.w    $8001                   ; #..............#
+            dc.w    $FFFF                   ; ################
+.RightArrowHilited:
+            dc.w    $FFFF                   ; ################
+            dc.w    $8081                   ; #.......#......#
+            dc.w    $80C1                   ; #.......##.....#
+            dc.w    $80E1                   ; #.......###....#
+            dc.w    $8FF1                   ; #...########...#
+            dc.w    $8FF9                   ; #...#########..#
+            dc.w    $8FFD                   ; #...##########.#
+            dc.w    $8FFF                   ; #...############
+            dc.w    $8FFD                   ; #...##########.#
+            dc.w    $8FF9                   ; #...#########..#
+            dc.w    $8FF1                   ; #...########...#
+            dc.w    $80E1                   ; #.......###....#
+            dc.w    $80C1                   ; #.......##.....#
+            dc.w    $8081                   ; #.......#......#
+            dc.w    $8001                   ; #..............#
+            dc.w    $FFFF                   ; ################
 .L8:
-            dc.w    $FFFF,$8101,$8301,$8501,$89F1,$9011,$A011,$C011
-            dc.w    $A011,$9011,$89F1,$8501,$8301,$8101,$8001,$FFFF
-            dc.w    $FFFF,$8101,$8301,$8701,$8FF1,$9FF1,$BFF1,$FFF1
-            dc.w    $BFF1,$9FF1,$8FF1,$8701,$8301,$8101,$8001,$FFFF
-            dc.w    $FFFF,$8001,$8001,$8FE1,$8821,$8821,$8821,$F83D
-            dc.w    $A009,$9011,$8821,$8441,$8281,$8101,$8001,$FFFF
-            dc.w    $FFFF,$8001,$8001,$8FE1,$8FE1,$8FE1,$8FE1,$FFFD
-            dc.w    $BFF9,$9FF1,$8FE1,$87C1,$8381,$8101,$8001,$FFFF
-            dc.w    $FFFF,$8001,$8101,$8281,$8441,$8821,$9011,$A009
-            dc.w    $F83D,$8821,$8821,$8821,$8FE1,$8001,$8001,$FFFF
-            dc.w    $FFFF,$8001,$8101,$8381,$87C1,$8FE1,$9FF1,$BFF9
-            dc.w    $FFFD,$8FE1,$8FE1,$8FE1,$8FE1,$8001,$8001,$FFFF
+.LeftArrow:
+            dc.w    $FFFF                   ; ################
+            dc.w    $8101                   ; #......#.......#
+            dc.w    $8301                   ; #.....##.......#
+            dc.w    $8501                   ; #....#.#.......#
+            dc.w    $89F1                   ; #...#..#####...#
+            dc.w    $9011                   ; #..#.......#...#
+            dc.w    $A011                   ; #.#........#...#
+            dc.w    $C011                   ; ##.........#...#
+            dc.w    $A011                   ; #.#........#...#
+            dc.w    $9011                   ; #..#.......#...#
+            dc.w    $89F1                   ; #...#..#####...#
+            dc.w    $8501                   ; #....#.#.......#
+            dc.w    $8301                   ; #.....##.......#
+            dc.w    $8101                   ; #......#.......#
+            dc.w    $8001                   ; #..............#
+            dc.w    $FFFF                   ; ################
+.LeftArrowHilited:
+            dc.w    $FFFF                   ; ################
+            dc.w    $8101                   ; #......#.......#
+            dc.w    $8301                   ; #.....##.......#
+            dc.w    $8701                   ; #....###.......#
+            dc.w    $8FF1                   ; #...########...#
+            dc.w    $9FF1                   ; #..#########...#
+            dc.w    $BFF1                   ; #.##########...#
+            dc.w    $FFF1                   ; ############...#
+            dc.w    $BFF1                   ; #.##########...#
+            dc.w    $9FF1                   ; #..#########...#
+            dc.w    $8FF1                   ; #...########...#
+            dc.w    $8701                   ; #....###.......#
+            dc.w    $8301                   ; #.....##.......#
+            dc.w    $8101                   ; #......#.......#
+            dc.w    $8001                   ; #..............#
+            dc.w    $FFFF                   ; ################
+.DownArrow:
+            dc.w    $FFFF                   ; ################
+            dc.w    $8001                   ; #..............#
+            dc.w    $8001                   ; #..............#
+            dc.w    $8FE1                   ; #...#######....#
+            dc.w    $8821                   ; #...#.....#....#
+            dc.w    $8821                   ; #...#.....#....#
+            dc.w    $8821                   ; #...#.....#....#
+            dc.w    $F83D                   ; #####.....####.#
+            dc.w    $A009                   ; #.#.........#..#
+            dc.w    $9011                   ; #..#.......#...#
+            dc.w    $8821                   ; #...#.....#....#
+            dc.w    $8441                   ; #....#...#.....#
+            dc.w    $8281                   ; #.....#.#......#
+            dc.w    $8101                   ; #......#.......#
+            dc.w    $8001                   ; #..............#
+            dc.w    $FFFF                   ; ################
+.DownArrowHilited:
+            dc.w    $FFFF                   ; ################
+            dc.w    $8001                   ; #..............#
+            dc.w    $8001                   ; #..............#
+            dc.w    $8FE1                   ; #...#######....#
+            dc.w    $8FE1                   ; #...#######....#
+            dc.w    $8FE1                   ; #...#######....#
+            dc.w    $8FE1                   ; #...#######....#
+            dc.w    $FFFD                   ; ##############.#
+            dc.w    $BFF9                   ; #.###########..#
+            dc.w    $9FF1                   ; #..#########...#
+            dc.w    $8FE1                   ; #...#######....#
+            dc.w    $87C1                   ; #....#####.....#
+            dc.w    $8381                   ; #.....###......#
+            dc.w    $8101                   ; #......#.......#
+            dc.w    $8001                   ; #..............#
+            dc.w    $FFFF                   ; ################
+.UpArrow:
+            dc.w    $FFFF                   ; ################
+            dc.w    $8001                   ; #..............#
+            dc.w    $8101                   ; #......#.......#
+            dc.w    $8281                   ; #.....#.#......#
+            dc.w    $8441                   ; #....#...#.....#
+            dc.w    $8821                   ; #...#.....#....#
+            dc.w    $9011                   ; #..#.......#...#
+            dc.w    $A009                   ; #.#.........#..#
+            dc.w    $F83D                   ; #####.....####.#
+            dc.w    $8821                   ; #...#.....#....#
+            dc.w    $8821                   ; #...#.....#....#
+            dc.w    $8821                   ; #...#.....#....#
+            dc.w    $8FE1                   ; #...#######....#
+            dc.w    $8001                   ; #..............#
+            dc.w    $8001                   ; #..............#
+            dc.w    $FFFF                   ; ################
+.UpArrowHilited:
+            dc.w    $FFFF                   ; ################
+            dc.w    $8001                   ; #..............#
+            dc.w    $8101                   ; #......#.......#
+            dc.w    $8381                   ; #.....###......#
+            dc.w    $87C1                   ; #....#####.....#
+            dc.w    $8FE1                   ; #...#######....#
+            dc.w    $9FF1                   ; #..#########...#
+            dc.w    $BFF9                   ; #.###########..#
+            dc.w    $FFFD                   ; ##############.#
+            dc.w    $8FE1                   ; #...#######....#
+            dc.w    $8FE1                   ; #...#######....#
+            dc.w    $8FE1                   ; #...#######....#
+            dc.w    $8FE1                   ; #...#######....#
+            dc.w    $8001                   ; #..............#
+            dc.w    $8001                   ; #..............#
+            dc.w    $FFFF                   ; ################
 sub_40879498:
             move.l  D1,-(SP)
             movea.l (-$26,A6),A0
@@ -125,6 +255,7 @@ sub_40879498:
             movea.l (SP)+,A0
             move.l  D0,-(SP)
             jmp     (A0)
+.DrawSBar:
             tst.b   (-$16,A6)
             beq.b   .L3
             moveq   #0,D0
@@ -296,11 +427,11 @@ CalcIBox:
             mulu.w  D2,D1
             move.w  ($16,A0),D2
             sub.w   ($14,A0),D2
-            beq.b   .L2
+            beq.b   CalcIDone
             divu.w  D2,D1
             bsr.w   RoundOff
             add.w   D3,D1
-.L1:
+UpdateIRect:
             lea     (-$1E,A6),A1
             add.w   (0,A1,D0.w),D1
             move.w  D1,(0,A1,D0.w)
@@ -314,9 +445,9 @@ CalcIBox:
             _RectRgn
             move.w  (SP)+,D3
             rts
-.L2:
+CalcIDone:
             move.w  D3,D1
-            bra.b   .L1
+            bra.b   UpdateIRect
 sub_40879698:
             lea     Scratch8,A1
 GetCtlRect:
@@ -326,6 +457,7 @@ GetCtlRect:
             move.l  (4,A0),(4,A1)
 .L1:
             rts
+.HitSBar:
             move.b  ($11,A0),D4
             cmpi.b  #$FE,D4
             beq.b   .L2
@@ -398,6 +530,7 @@ sub_40879742:
             swap    D3
 .L1:
             rts
+.CalcSBar:
             tst.l   D3
             bpl.b   .L3
             andi.l  #$FFFFFF,D3
@@ -411,12 +544,14 @@ sub_40879742:
             move.l  (A0)+,DragPattern
             move.l  (A0),($A38).w
             rts
+.CalcWholeSBar:
             move.b  #1,($17,A6)
 .L3:
             move.l  D3,-(SP)
             pea     (8,A0)
             _RectRgn
             rts
+.CalcThumbSBar:
             move.b  #1,($17,A6)
             bra.b   .L2
 GetOldStyleLtGray:
@@ -426,6 +561,7 @@ GetOldStyleLtGray:
             movea.l (SP)+,A0
             movea.l (A0),A0
             rts
+MoveSBar:
             movea.l ($1C,A0),A0
             movea.l (A0),A0
             lea     (2,A0),A4
@@ -457,11 +593,13 @@ GetOldStyleLtGray:
             move.w  D1,-(SP)
             _SetCtlValue
             rts
+InitSBar:
             subq.w  #4,SP
             _NewRgn
             movea.l (A3),A0
             move.l  (SP)+,($1C,A0)
             rts
+DispSBar:
             movea.l ($1C,A0),A0
             _DisposHandle
             rts
@@ -471,15 +609,16 @@ RoundOff:
             lsr.w   #1,D0
             swap    D1
             cmp.w   D0,D1
-            ble.b   .L2
+            ble.b   TruncateIt
             swap    D1
             addq.w  #1,D1
-.L1:
+RoundDone:
             move.w  (SP)+,D0
             rts
-.L2:
+TruncateIt:
             swap    D1
-            bra.b   .L1
+            bra.b   RoundDone
+ThumbSBar:
             movea.l D3,A4
             move.l  (A4),D3
             lea     (A4),A2

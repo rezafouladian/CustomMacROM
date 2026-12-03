@@ -22,7 +22,7 @@ fline:
             bra.b   .L2
 .L1:
             cmpi.b  #$41,(SP)
-            bne.w   InstallFPSP.L1
+            bne.w   fpsp_fmt_error
             suba.w  #$30,SP
             move.b  #$41,(SP)
             move.b  #$30,(1,SP)

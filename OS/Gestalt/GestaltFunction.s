@@ -65,29 +65,35 @@ sub_40816548:
             move.l  #$FFFFEA51,D0
 .L2:
             rts
+.getSysVersion:
             movea.l (4,SP),A0
             moveq   #0,D0
             move.w  SysVersion,D0
             bra.w   sub_408165F6.L6
+.getRomVersion:
             movea.l (4,SP),A0
             movea.l ROMBase,A1
             moveq   #0,D0
             move.w  (8,A1),D0
             bra.w   sub_408165F6.L6
+.getAuxVersion:
             btst    #1,HWCfgFlags
             beq.w   sub_408165F6.L5
             moveq   #0,D0
             move.w  #$110,D0
             bra.w   sub_408165F6.L6
+.getMachineType:
             movea.l ExpandMem,A1
             movea.l ($5C,A1),A1
             moveq   #0,D0
             move.w  ($10,A1),D0
             bra.w   sub_408165F6.L6
+.getProcessor:
             moveq   #0,D0
             move.b  CPUFlag,D0
             addq.w  #1,D0
             bra.w   sub_408165F6.L6
+.getKeyboard:
             move.b  KbdType,D0
             lea     sub_408165F6,A0
             movea.l A0,A1
@@ -105,6 +111,7 @@ sub_408165F6:
             btst    D0,D6
             btst    D3,D4
             btst    D2,D0
+.getFPUType:
             bra.l   getFPUTypePatch
             beq.b   .L3
             movea.l SP,A0
@@ -131,6 +138,7 @@ sub_408165F6:
             clr.b   D0
 .L4:
             bra.w   .L6
+.getMMUType:
             moveq   #0,D0
             move.b  MMUType,D0
             cmpi.b  #1,D0
@@ -143,6 +151,7 @@ sub_408165F6:
             moveq   #0,D0
 .L8:
             bra.w   .L6
+.getPageSize:
             bra.l   getPageSizePatch
             blt.w   .L10
             cmpi.b  #3,MMUType
@@ -161,8 +170,10 @@ sub_408165F6:
             bra.w   .L6
 .L10:
             bra.w   .L5
+.getLowMemSize:
             move.l  SysZone,D0
             bra.w   .L6
+.getRAMSize:
             movea.l ExpandMem,A1
             movea.l ($5C,A1),A1
             cmpi.l  #'lram',(8,SP)
@@ -173,11 +184,14 @@ sub_408165F6:
             move.l  (8,A1),D0
 .L14:
             bra.w   .L6
+.getROMSize:
             movea.l ROMBase,A0
             move.l  ($40,A0),D0
             bra.w   .L6
+.qdVersion:
             moveq   #2,D0
             bra.w   .L6
+.getATalkVersion:
             moveq   #0,D0
             tst.b   PortBUse
             bmi.b   .L15
@@ -189,10 +203,13 @@ sub_408165F6:
             move.b  (7,A0),D0
 .L15:
             bra.w   .L6
+.PowerMgr:
             moveq   #0,D0
             bra.w   .L6
+.getAddrMode:
             bra.l   getAddrModePatch
             ds.b    10
+.getSoundAttr:
             moveq   #0,D1
             movea.l ExpandMem,A0
             movea.l ($5C,A0),A0
@@ -227,6 +244,7 @@ sub_408165F6:
 .L17:
             move.l  D1,D0
             bra.w   .L6
+.getTimeMgrType:
             suba.w  #$E,SP
             movea.l SP,A0
             clr.l   ($A,A0)
@@ -244,10 +262,13 @@ sub_408165F6:
             lea     ($E,SP),SP
             move.l  D1,D0
             bra.w   .L6
+.getSCCRead:
             move.l  SCCRd,D0
             bra.w   .L6
+.getSCCWrite:
             move.l  SCCWr,D0
             bra.w   .L6
+.getRBVAddr:
             move.l  #'hdwr',D0
             _Gestalt
             tst.w   D0
@@ -257,8 +278,10 @@ sub_408165F6:
             beq.w   .L5
             move.l  VIA2,D0
             bra.w   .L6
+.getVIA1Addr:
             move.l  VIA,D0
             bra.w   .L6
+.getVIA2Addr:
             move.l  #'hdwr',D0
             _Gestalt
             tst.w   D0
@@ -268,8 +291,10 @@ sub_408165F6:
             beq.w   .L5
             move.l  #$50F02000,D0
             bra.w   .L6
+.VMInfo:
             moveq   #0,D0
             bra.w   .L6
+.getSlotInfo:
             movea.l UnivInfoPtr,A0
             adda.l  ($C,A0),A0
             moveq   #0,D0
@@ -299,6 +324,7 @@ sub_408165F6:
             beq.w   .L6
             bset    #1,D0
             bra.w   .L6
+.getParityStatus:
             move.l  #'hdwr',D0
             _Gestalt
             tst.w   D0
@@ -314,6 +340,7 @@ sub_408165F6:
             bset    #1,D0
             bra.w   .L6
             dc.w    $0000,$000A
+.getHardwareAttr:
             moveq   #0,D0
             lea     .L29(PC),A0
             move.l  AddrMapFlags,D1
@@ -335,6 +362,7 @@ sub_408165F6:
             dc.w    $0002
             dc.w    $0403,$0B05,$0C06,$0D07,$0708,$010B,$030C,$020D
             dc.w    $0E0E,$060F,$0810,$0911,$0512,$0A13,$FFFF
+.Internal:
             move.l  (8,SP),D0
             cmpi.l  #'vers',D0
             beq.b   .L25
@@ -389,7 +417,7 @@ InitGestalt:
             move.l  MemTop,(8,A2)
             jsr     sub_40816ACC
             move.w  D0,($10,A2)
-            lea     .L2,A3
+            lea     .L2,A3                  ; SelectorTable: selector, routine offset
             movea.l A3,A2
 .L1:
             tst.l   (A3)
@@ -404,24 +432,41 @@ InitGestalt:
             addq.l  #8,A3
             bra.b   .L1
 .L2:
-            dc.w    $6D61,$6368,$FFFF,$FC12,$7379,$7376,$FFFF,$FBDE
-            dc.w    $7072,$6F63,$FFFF,$FC24,$6B62,$6420,$FFFF,$FC30
-            dc.w    $6174,$6C6B,$FFFF,$FD24,$6670,$7520,$FFFF,$FC56
-            dc.w    $6D6D,$7520,$FFFF,$FC94,$7261,$6D20,$FFFF,$FCF2
-            dc.w    $6C72,$616D,$FFFF,$FCF2,$7164,$2020,$FFFF,$FD1E
-            dc.w    $726F,$6D20,$FFFF,$FD12,$766D,$2020,$FFFF,$FE48
-            dc.w    $706F,$7772,$FFFF,$FD46,$7363,$6372,$FFFF,$FDEE
-            dc.w    $7363,$6377,$FFFF,$FDF6,$726F,$6D76,$FFFF,$FBEC
-            dc.w    $7669,$6131,$FFFF,$FE1E,$7669,$6132,$FFFF,$FE26
-            dc.w    $7262,$7620,$FFFF,$FDFE,$7665,$7273,$FFFF,$FF36
-            dc.w    $7461,$626C,$FFFF,$FF36,$736E,$6420,$FFFF,$FD5C
-            dc.w    $6864,$7772,$FFFF,$FEE8,$736C,$6F74,$FFFF,$FE4E
-            dc.w    $736C,$7431,$FFFF,$FE4E,$6E75,$6273,$FFFF,$FE4E
-            dc.w    $746D,$6772,$FFFF,$FDC0,$6164,$6472,$FFFF,$FD4C
-            dc.w    $612F,$7578,$FFFF,$FBFE,$7067,$737A,$FFFF,$FCB0
-            dc.w    $6C6D,$656D,$FFFF,$FCEA,$7072,$7479,$FFFF,$FEB2
-            dc.w    0,$000D,$FFFF,$FF36,0,$0007,$FFFF,$FF36
-            ds.b    4
+            dc.l    'mach' ,sub_40816548.getMachineType-.L2
+            dc.l    'sysv' ,sub_40816548.getSysVersion-.L2
+            dc.l    'proc' ,sub_40816548.getProcessor-.L2
+            dc.l    'kbd ' ,sub_40816548.getKeyboard-.L2
+            dc.l    'atlk' ,sub_408165F6.getATalkVersion-.L2
+            dc.l    'fpu ' ,sub_408165F6.getFPUType-.L2
+            dc.l    'mmu ' ,sub_408165F6.getMMUType-.L2
+            dc.l    'ram ' ,sub_408165F6.getRAMSize-.L2
+            dc.l    'lram' ,sub_408165F6.getRAMSize-.L2
+            dc.l    'qd  ' ,sub_408165F6.qdVersion-.L2
+            dc.l    'rom ' ,sub_408165F6.getROMSize-.L2
+            dc.l    'vm  ' ,sub_408165F6.VMInfo-.L2
+            dc.l    'powr' ,sub_408165F6.PowerMgr-.L2
+            dc.l    'sccr' ,sub_408165F6.getSCCRead-.L2
+            dc.l    'sccw' ,sub_408165F6.getSCCWrite-.L2
+            dc.l    'romv' ,sub_40816548.getRomVersion-.L2
+            dc.l    'via1' ,sub_408165F6.getVIA1Addr-.L2
+            dc.l    'via2' ,sub_408165F6.getVIA2Addr-.L2
+            dc.l    'rbv ' ,sub_408165F6.getRBVAddr-.L2
+            dc.l    'vers' ,sub_408165F6.Internal-.L2
+            dc.l    'tabl' ,sub_408165F6.Internal-.L2
+            dc.l    'snd ' ,sub_408165F6.getSoundAttr-.L2
+            dc.l    'hdwr' ,sub_408165F6.getHardwareAttr-.L2
+            dc.l    'slot' ,sub_408165F6.getSlotInfo-.L2
+            dc.l    'slt1' ,sub_408165F6.getSlotInfo-.L2
+            dc.l    'nubs' ,sub_408165F6.getSlotInfo-.L2
+            dc.l    'tmgr' ,sub_408165F6.getTimeMgrType-.L2
+            dc.l    'addr' ,sub_408165F6.getAddrMode-.L2
+            dc.l    'a/ux' ,sub_40816548.getAuxVersion-.L2
+            dc.l    'pgsz' ,sub_408165F6.getPageSize-.L2
+            dc.l    'lmem' ,sub_408165F6.getLowMemSize-.L2
+            dc.l    'prty' ,sub_408165F6.getParityStatus-.L2
+            dc.l    13     ,sub_408165F6.Internal-.L2
+            dc.l    7      ,sub_408165F6.Internal-.L2
+            dc.l    0                       ; end
             dc.w    $FFFF,$FB56
 .L3:
             clr.w   D0

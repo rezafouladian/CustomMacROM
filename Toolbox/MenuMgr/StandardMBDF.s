@@ -74,13 +74,26 @@ RsrcMBDF_0:
             adda.w  #$A,SP
             jmp     (A0)
 .L7:
-            dc.w    $009A,$03BE,$0446,$0026,$0046,$048A,$0048,$05F2
-            dc.w    $0A40,$0AFE,$0B3E,$0B68,$0B92,$0BB6
+            dc.w    sub_408785E6.DrawBar-.L7
+            dc.w    sub_40878910.HitBar-.L7
+            dc.w    sub_40878910.CalcBar-.L7
+            dc.w    sub_40878586.InitBar-.L7
+            dc.w    sub_40878586.DisposeBar-.L7
+            dc.w    sub_40878910.HiliteBar-.L7
+            dc.w    sub_40878586.HeightBar-.L7
+            dc.w    sub_40878AFE.SaveBitsBar-.L7
+            dc.w    GetA1SaveData.RestoreBitsBar-.L7
+            dc.w    sub_40878FCA.GetRectBar-.L7
+            dc.w    sub_40878FCA.SaveAltBar-.L7
+            dc.w    sub_40878FCA.ResetScrollBar-.L7
+            dc.w    sub_40878FCA.ReturnMenuRgn-.L7
+            dc.w    sub_40878FCA.MoveSICNToAM-.L7
 sub_40878586:
             movea.l (A5),A0
             move.l  (-$82,A0),-(SP)
             _SetClip
             rts
+.InitBar:
             cmpi.l  #$FFFFFFFF,($B5C).w
             bne.b   .L1
             move.l  #$A8,D0
@@ -91,7 +104,9 @@ sub_40878586:
             movea.l (A0),A0
             clr.w   (A0)
             rts
+.DisposeBar:
             rts
+.HeightBar:
             bsr.b   sub_408785C2
             moveq   #3,D1
             add.w   D0,D1
@@ -127,6 +142,7 @@ sub_408785E6:
             add.w   D0,(SP)
             _SetRecRgn
             rts
+.DrawBar:
             bsr.b   sub_408785E6
             move.l  (8,A6),D3
             bgt.w   .L9
@@ -437,6 +453,7 @@ sub_40878910:
             movea.l (A1),A1
             move.w  ($20,A1),(-$1E,A6)
             rts
+.HitBar:
             move.l  (8,A6),D1
             swap    D1
             move.w  ($10,A2),D0
@@ -493,6 +510,7 @@ sub_40878910:
 .L8:
             move.l  MinusOne,($12,A6)
             bra.b   .L3
+.CalcBar:
             tst.w   (A3)
             beq.b   .L12
             move.l  (8,A6),D0
@@ -523,6 +541,7 @@ sub_40878910:
             move.w  D3,(2,A3)
 .L12:
             rts
+.HiliteBar:
             bsr.w   sub_408785E6
             move.w  ($A,A6),D0
             cmpi.w  #0,D0
@@ -659,6 +678,7 @@ sub_40878AFE:
             add.w   D1,(A0)+
             move.w  ($16,A2),(A0)
             bra.b   .L3
+.SaveBitsBar:
             bsr.w   sub_40878586
             movea.l (8,A6),A0
             lea     (-8,A6),A1
@@ -1073,6 +1093,7 @@ GetA1SaveData:
             movea.l (A1),A1
             adda.w  (A1),A1
             rts
+.RestoreBitsBar:
             bsr.w   sub_40878586
             bsr.b   sub_40878F96
             movea.l (8,A0),A0
@@ -1155,6 +1176,7 @@ sub_40878FCA:
             movea.l (A0),A0
             subi.w  #$1C,(A0)
             rts
+.GetRectBar:
             move.l  (8,A6),D0
             movea.l ($B5C).w,A0
             movea.l (A0),A0
@@ -1179,6 +1201,7 @@ sub_40878FCA:
             move.l  (4,A1),(4,A0)
             move.l  A0,($12,A6)
             bra.b   .L8
+.SaveAltBar:
             move.l  (8,A6),D0
             movea.l ($B5C).w,A0
             movea.l (A0),A0
@@ -1195,6 +1218,7 @@ sub_40878FCA:
             move.w  ($A0C).w,($16,A0,D1.w)
 .L12:
             rts
+.ResetScrollBar:
             move.l  (8,A6),D0
             movea.l ($B5C).w,A0
             movea.l (A0),A0
@@ -1211,6 +1235,7 @@ sub_40878FCA:
             move.w  ($16,A0,D1.w),($A0C).w
 .L15:
             rts
+.ReturnMenuRgn:
             move.l  (8,A6),-(SP)
             move.w  ($12,A2),-(SP)
             move.w  ($10,A2),-(SP)
@@ -1221,6 +1246,7 @@ sub_40878FCA:
             _SetRecRgn
             move.l  (8,A6),($12,A6)
             rts
+.MoveSICNToAM:
             clr.l   ($12,A6)
             moveq   #6,D3
             cmp.w   (A3),D3

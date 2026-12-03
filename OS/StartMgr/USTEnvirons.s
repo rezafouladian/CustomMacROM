@@ -28,15 +28,37 @@ USTMAINTEST:
             move.l  D6,D0
             rts
 STM_Util:
-            dc.w    0,$010C,0,$0176,0,$01A0,0,$0146
-            dc.w    0,$01EE,0,$0204,0,$0254
+            dc.l    UTEReset-STM_Util
+            dc.l    UTEInstallROMSubtests-STM_Util
+            dc.l    UTEINSTROMTESTS-STM_Util
+            dc.l    UTEInstallROMSubtest-STM_Util
+            dc.l    UTEDumpRAM-STM_Util
+            dc.l    UTEReadPRAM-STM_Util
+            dc.l    UTEWritePRAM-STM_Util
 GI_Table:
-            dc.w    $0007,$C57E,$0007,$C63E,0,$0296,0,$02EC
-            dc.w    $0007,$C71E,$0007,$C73E,$0007,$C75E,$0007,$C77E
-            dc.w    $0007,$C79E,$0007,$C7BE,$0007,$C7DE,$0007,$C80E
-            dc.w    $0007,$C82E,$0007,$C84E,$0007,$C86E,$0007,$C87E
-            dc.w    $0007,$C88E,$0007,$C89E,$0007,$C8AE,$0007,$C8BE
-            dc.w    $0007,$C8CE,$0007,$C64E,$0007,$C6AE
+            dc.l    GI_InitInterface-GI_Table               ; $10000
+            dc.l    GI_GetVersion-GI_Table
+            dc.l    UTEDownloadTest-GI_Table
+            dc.l    UTEDownloadSubtest-GI_Table
+            dc.l    GI_FindTest-GI_Table
+            dc.l    GI_FindFirstTest-GI_Table
+            dc.l    GI_FindNextTest-GI_Table
+            dc.l    GI_FindSubtest-GI_Table
+            dc.l    GI_FindFirstSubtest-GI_Table
+            dc.l    GI_FindNextSubtest-GI_Table
+            dc.l    GI_ExecuteTest-GI_Table
+            dc.l    GI_AllocPermMem-GI_Table
+            dc.l    GI_AllocTempMem-GI_Table
+            dc.l    GI_FreeTempMem-GI_Table
+            dc.l    GI_GetLastTestID-GI_Table
+            dc.l    GI_GetLastSubtestID-GI_Table
+            dc.l    GI_GetLastTestModifier-GI_Table
+            dc.l    GI_GetLastSubtestParams-GI_Table
+            dc.l    GI_GetLastSubtestParamsSize-GI_Table
+            dc.l    GI_GetLastSubtestResults-GI_Table
+            dc.l    GI_GetLastSubtestResultsSize-GI_Table
+            dc.l    GI_InstallTest-GI_Table
+            dc.l    GI_InstallSubtest-GI_Table
 UTECmd:
             lea     (-6,SP),SP
             move.l  SP,-(SP)
@@ -104,6 +126,7 @@ UTEReset:
             BigJsr  GI_InitInterface,A0
             addq.l  #8,SP
             rts
+UTEInstallROMSubtest:
             move.l  (8,SP),D0
             movea.l ($12,A5),A0
 .L5:
@@ -123,6 +146,7 @@ UTEReset:
 .L7:
             moveq   #-1,D0
             rts
+UTEInstallROMSubtests:
             movea.l ($12,A5),A0
 .L8:
             moveq   #0,D0
@@ -167,6 +191,7 @@ UTEINSTROMTESTS:
             cmpi.l  #$FFFFFFFF,(A0)
             bne.b   .L1
             rts
+UTEDumpRAM:
             movea.l SP,A0
             move.l  (8,A0),-(SP)
             move.l  ($C,A0),-(SP)
@@ -174,6 +199,7 @@ UTEINSTROMTESTS:
             lea     (8,SP),SP
             moveq   #0,D0
             rts
+UTEReadPRAM:
             link.w  A6,#0
             movea.l ($22,A5),A0
             movea.l ($26,A5),A1
@@ -198,6 +224,7 @@ UTEINSTROMTESTS:
             unlk    A6
             moveq   #0,D0
             rts
+UTEWritePRAM:
             link.w  A6,#0
             move.w  ($E,A6),D0
             ext.l   D0
@@ -225,6 +252,7 @@ UTEINSTROMTESTS:
             unlk    A6
             moveq   #0,D0
             rts
+UTEDownloadTest:
             movea.l (4,SP),A0
             move.l  ($10,SP),D0
             move.l  D0,-(SP)
@@ -254,6 +282,7 @@ UTEINSTROMTESTS:
             adda.w  #$14,SP
 .L4:
             rts
+UTEDownloadSubtest:
             movea.l (4,SP),A0
             move.l  ($10,SP),D0
             move.l  D0,-(SP)
@@ -412,7 +441,7 @@ diagROMentry:
             rts
 .L1:
             move.l  D7,D0
-            lea     .L3,A0
+            lea     DiagTable,A0
             cmpi.l  #$10000,D0
             blt.b   .L2
             lea     GI_Table,A0
@@ -428,9 +457,13 @@ diagROMentry:
             movea.l (A5),A0
             lea     diagROMentry,A3
             jmp     (A0)
-.L3:
-            ds.b    4
-            dc.w    $FFFF,$FC6C,$FFFF,$FC96,0,$0014,0,$0046
+DiagTable:
+            dc.l    0
+            dc.l    UTEInstallROMSubtests-DiagTable
+            dc.l    UTEINSTROMTESTS-DiagTable
+            dc.l    DiagReadPRAM-DiagTable
+            dc.l    DiagWritePRAM-DiagTable
+DiagReadPRAM:
             link.w  A6,#0
             movea.l ($22,A5),A0
             movea.l ($26,A5),A1
@@ -445,6 +478,7 @@ diagROMentry:
             movem.l (SP)+,A6
             unlk    A6
             rts
+DiagWritePRAM:
             link.w  A6,#0
             movea.l ($22,A5),A0
             movea.l ($26,A5),A1

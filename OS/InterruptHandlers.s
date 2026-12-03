@@ -94,23 +94,23 @@ sub_40809B60:
 .L7:
             dc.w    $2278,$0CEC,$707F,$C029,$1A03,$41F8,$0BDE,$C029
             dc.w    $1C13,$D0FB,$0206,$2050,$4ED0
-.L8:
-            dc.w    $01AE,$0192,$0196,$0192,$019A,$0192,$0196,$0192
-            dc.w    $019E,$0192,$0196,$0192,$019A,$0192,$0196,$0192
-            dc.w    $01A2,$0192,$0196,$0192,$019A,$0192,$0196,$0192
-            dc.w    $019E,$0192,$0196,$0192,$019A,$0192,$0196,$0192
-            dc.w    $01A6,$0192,$0196,$0192,$019A,$0192,$0196,$0192
-            dc.w    $019E,$0192,$0196,$0192,$019A,$0192,$0196,$0192
-            dc.w    $01A2,$0192,$0196,$0192,$019A,$0192,$0196,$0192
-            dc.w    $019E,$0192,$0196,$0192,$019A,$0192,$0196,$0192
-            dc.w    $01AA,$0192,$0196,$0192,$019A,$0192,$0196,$0192
-            dc.w    $019E,$0192,$0196,$0192,$019A,$0192,$0196,$0192
-            dc.w    $01A2,$0192,$0196,$0192,$019A,$0192,$0196,$0192
-            dc.w    $019E,$0192,$0196,$0192,$019A,$0192,$0196,$0192
-            dc.w    $01A6,$0192,$0196,$0192,$019A,$0192,$0196,$0192
-            dc.w    $019E,$0192,$0196,$0192,$019A,$0192,$0196,$0192
-            dc.w    $01A2,$0192,$0196,$0192,$019A,$0192,$0196,$0192
-            dc.w    $019E,$0192,$0196,$0192,$019A,$0192,$0196,$0192
+.L8:                                    ; Lvl1DT entry of the highest set VIA flag
+            dc.w    Lvl1DT+28,Lvl1DT,Lvl1DT+4,Lvl1DT,Lvl1DT+8,Lvl1DT,Lvl1DT+4,Lvl1DT
+            dc.w    Lvl1DT+12,Lvl1DT,Lvl1DT+4,Lvl1DT,Lvl1DT+8,Lvl1DT,Lvl1DT+4,Lvl1DT
+            dc.w    Lvl1DT+16,Lvl1DT,Lvl1DT+4,Lvl1DT,Lvl1DT+8,Lvl1DT,Lvl1DT+4,Lvl1DT
+            dc.w    Lvl1DT+12,Lvl1DT,Lvl1DT+4,Lvl1DT,Lvl1DT+8,Lvl1DT,Lvl1DT+4,Lvl1DT
+            dc.w    Lvl1DT+20,Lvl1DT,Lvl1DT+4,Lvl1DT,Lvl1DT+8,Lvl1DT,Lvl1DT+4,Lvl1DT
+            dc.w    Lvl1DT+12,Lvl1DT,Lvl1DT+4,Lvl1DT,Lvl1DT+8,Lvl1DT,Lvl1DT+4,Lvl1DT
+            dc.w    Lvl1DT+16,Lvl1DT,Lvl1DT+4,Lvl1DT,Lvl1DT+8,Lvl1DT,Lvl1DT+4,Lvl1DT
+            dc.w    Lvl1DT+12,Lvl1DT,Lvl1DT+4,Lvl1DT,Lvl1DT+8,Lvl1DT,Lvl1DT+4,Lvl1DT
+            dc.w    Lvl1DT+24,Lvl1DT,Lvl1DT+4,Lvl1DT,Lvl1DT+8,Lvl1DT,Lvl1DT+4,Lvl1DT
+            dc.w    Lvl1DT+12,Lvl1DT,Lvl1DT+4,Lvl1DT,Lvl1DT+8,Lvl1DT,Lvl1DT+4,Lvl1DT
+            dc.w    Lvl1DT+16,Lvl1DT,Lvl1DT+4,Lvl1DT,Lvl1DT+8,Lvl1DT,Lvl1DT+4,Lvl1DT
+            dc.w    Lvl1DT+12,Lvl1DT,Lvl1DT+4,Lvl1DT,Lvl1DT+8,Lvl1DT,Lvl1DT+4,Lvl1DT
+            dc.w    Lvl1DT+20,Lvl1DT,Lvl1DT+4,Lvl1DT,Lvl1DT+8,Lvl1DT,Lvl1DT+4,Lvl1DT
+            dc.w    Lvl1DT+12,Lvl1DT,Lvl1DT+4,Lvl1DT,Lvl1DT+8,Lvl1DT,Lvl1DT+4,Lvl1DT
+            dc.w    Lvl1DT+16,Lvl1DT,Lvl1DT+4,Lvl1DT,Lvl1DT+8,Lvl1DT,Lvl1DT+4,Lvl1DT
+            dc.w    Lvl1DT+12,Lvl1DT,Lvl1DT+4,Lvl1DT,Lvl1DT+8,Lvl1DT,Lvl1DT+4,Lvl1DT
             ds.b    6
 SCCIOPBYPASSINT:
             movea.l SCCRd,A0

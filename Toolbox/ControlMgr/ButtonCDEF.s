@@ -117,7 +117,11 @@ RsrcCDEF_0:
             lea     ($C,SP),SP
             jmp     (A0)
 .L9:
-            dc.w    $0034,$028C,$02C4,$02BE,$02BE
+            dc.w    sub_408799E4.DrawPBut-.L9
+            dc.w    sub_40879C4A.HitPBut-.L9
+            dc.w    sub_40879C4A.CalcPBut-.L9
+            dc.w    sub_40879C4A.CalcWholePBut-.L9
+            dc.w    sub_40879C4A.CalcThumbPBut-.L9
 .L10:
             rts
 sub_408799E4:
@@ -138,6 +142,7 @@ sub_408799E4:
             movea.l (SP)+,A0
             move.l  D0,-(SP)
             jmp     (A0)
+.DrawPBut:
             tst.b   ($10,A0)
             beq.b   RsrcCDEF_0.L10
             bsr.w   sub_40879C4A
@@ -394,6 +399,7 @@ sub_40879C4A:
 .L1:
             moveq   #0,D4
             rts
+.HitPBut:
             move.b  ($11,A0),D4
             addq.b  #1,D4
             beq.b   .L2
@@ -414,7 +420,10 @@ sub_40879C4A:
 .L3:
             move.w  #$FE,($16,A6)
             rts
+.CalcWholePBut:
+.CalcThumbPBut:
             move.b  #1,($17,A6)
+.CalcPBut:
             tst.b   D6
             bne.b   .L5
             bsr.b   sub_40879C4A

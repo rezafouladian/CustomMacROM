@@ -1,5 +1,7 @@
             include "Include/ROMHeader.s"
 
+            EXPORT  JMFBPRIMARYINIT
+
             SECTION "JMFBPrimaryInit",CODE,ALIGN[16]
 
 JMFBPRIMARYINIT:

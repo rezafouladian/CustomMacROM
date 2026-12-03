@@ -8,7 +8,7 @@
             move.b  (SP),D0
             andi.b  #$F0,D0
             cmpi.b  #$40,D0
-            bne.w   InstallFPSP.L1
+            bne.w   fpsp_fmt_error
             move.l  (-$7C,A6),D0
             andi.l  #$FF,D0
             move.l  D0,(-$7C,A6)

@@ -910,8 +910,15 @@ res_func:
             cmpi.w  #$C00,D0
             beq.w   set_xop.L4
             bra.b   .L109
-.L108:
-            dc.l    $007A02B0,$02960020,$010C02DE,$018A0020
+.L108:                                  ; mv_tbl
+            dc.w    sub_4088F5EC.li-.L108
+            dc.w    sub_4088F5EC.sgp-.L108
+            dc.w    sub_4088F5EC.xp-.L108
+            dc.w    mvout_end-.L108
+            dc.w    sub_4088F5EC.wi-.L108
+            dc.w    sub_4088F5EC.dp-.L108
+            dc.w    sub_4088F5EC.bi-.L108
+            dc.w    mvout_end-.L108
 .L109:
             bfextu  (-$E4,A6){3:3},D1
             lea     .L108,A0
@@ -941,6 +948,7 @@ sub_4088F5EC:
             bset    #7,(-$CC,A6)
 .L1:
             rts
+.li:
             moveq   #4,D0
             btst    #7,(-$E8,A6)
             bne.w   .L8
@@ -968,6 +976,7 @@ sub_4088F5EC:
             fcmp.d  #"$C1E0000000100000",FP0
             fblt.w  .L11
             bra.w   .L10
+.wi:
             moveq   #2,D0
             btst    #7,(-$E8,A6)
             bne.w   .L8
@@ -995,6 +1004,7 @@ sub_4088F5EC:
             fcmp.s  #"$C7000080",FP0
             fblt.w  .L11
             bra.w   .L10
+.bi:
             moveq   #1,D0
             btst    #7,(-$E8,A6)
             bne.b   .L8
@@ -1070,6 +1080,7 @@ sub_4088F5EC:
             move.l  D0,D1
             bsr.w   sub_40890882
             bra.w   sub_4088F5EC
+.xp:
             lea     (-$CC,A6),A0
             bclr    #7,(A0)
             sne     (2,A0)
@@ -1077,6 +1088,7 @@ sub_4088F5EC:
             bne.w   .L19
             moveq   #0,D0
             bra.b   .L16
+.sgp:
             lea     (-$CC,A6),A0
             bclr    #7,(A0)
             sne     (2,A0)
@@ -1090,6 +1102,7 @@ sub_4088F5EC:
             bgt.w   .L24
             moveq   #1,D0
             bra.b   .L16
+.dp:
             lea     (-$CC,A6),A0
             bclr    #7,(A0)
             sne     (2,A0)
@@ -1227,10 +1240,21 @@ set_xop:
 .L1:
             bfclr   (-$E8,A6){5:4}
             rts
-.L2:
-            dc.w    $0042,$0078,$008A,$009C,$0042
-.L3:
-            dc.l    $009C00A2,$00A800AC,$00B000B4,$00B800BC
+.L2:                                    ; p_movet
+            dc.w    sub_4088FA80.p_move-.L2
+            dc.w    sub_4088FA80.p_movez-.L2
+            dc.w    sub_4088FA80.p_movei-.L2
+            dc.w    sub_4088FA80.p_moven-.L2
+            dc.w    sub_4088FA80.p_move-.L2
+.L3:                                    ; p_regd
+            dc.w    sub_4088FA80.p_dyd0-.L3
+            dc.w    sub_4088FA80.p_dyd1-.L3
+            dc.w    sub_4088FA80.p_dyd2-.L3
+            dc.w    sub_4088FA80.p_dyd3-.L3
+            dc.w    sub_4088FA80.p_dyd4-.L3
+            dc.w    sub_4088FA80.p_dyd5-.L3
+            dc.w    sub_4088FA80.p_dyd6-.L3
+            dc.w    sub_4088FA80.p_dyd7-.L3
 .L4:
             lea     .L2,A0
             move.w  (-$E8,A6),D0
@@ -1245,6 +1269,7 @@ sub_4088FA80:
             clr.b   (-$11C,A6)
             bfclr   (-$E0,A6){0:3}
             rts
+.p_move:
             move.w  (-$E4,A6),D0
             btst    #$C,D0
             bne.b   .L1
@@ -1263,31 +1288,42 @@ sub_4088FA80:
             bsr.w   sub_4088FF40
             lea     (-$74,A6),A0
             bra.b   sub_4088FA80
+.p_movez:
             lea     (-$CC,A6),A0
             clr.w   (2,A0)
             clr.l   (4,A0)
             clr.l   (8,A0)
             bra.b   sub_4088FA80
+.p_movei:
             fmove.l #0,FPSR
             lea     (-$CC,A6),A0
             clr.w   (2,A0)
             bra.b   sub_4088FA80
+.p_moven:
             lea     (-$CC,A6),A0
             clr.w   (2,A0)
             bra.b   sub_4088FA80
+.p_dyd0:
             move.l  (-$C0,A6),D0
             bra.b   .L2
+.p_dyd1:
             move.l  (-$BC,A6),D0
             bra.b   .L2
+.p_dyd2:
             move.l  D2,D0
             bra.b   .L2
+.p_dyd3:
             move.l  D3,D0
             bra.b   .L2
+.p_dyd4:
             move.l  D4,D0
             bra.b   .L2
+.p_dyd5:
             move.l  D5,D0
             bra.b   .L2
+.p_dyd6:
             move.l  D6,D0
             bra.b   .L2
+.p_dyd7:
             move.l  D7,D0
             bra.b   .L2

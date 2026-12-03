@@ -1,28 +1,35 @@
-.L23:
-            dc.w    $0102,$0106,$0106,$017E,$017E,$0106,$010E,$010E
-            dc.w    $0146
+exc_tbl:
+            dc.w    bsun_exc-exc_tbl
+            dc.w    commonE1-exc_tbl
+            dc.w    commonE1-exc_tbl
+            dc.w    ovfl_unfl-exc_tbl
+            dc.w    ovfl_unfl-exc_tbl
+            dc.w    commonE1-exc_tbl
+            dc.w    commonE3-exc_tbl
+            dc.w    commonE3-exc_tbl
+            dc.w    no_match-exc_tbl
 gen_except:
             cmpi.b  #0,(1,SP)
-            beq.w   sub_4088DECC.L5
+            beq.w   do_check
             cmpi.b  #$28,(1,SP)
-            beq.b   sub_4088DECC.L2
+            beq.b   unimp_x
             cmpi.b  #$30,(1,SP)
-            beq.b   sub_4088DECC.L2
+            beq.b   unimp_x
             cmpi.b  #$60,(1,SP)
-            bne.w   InstallFPSP.L1
+            bne.w   fpsp_fmt_error
             lea     ($124,SP),A1
             move.l  (-$CC,A6),(-$CC,A1)
             move.l  (-$C8,A6),(-$C8,A1)
             move.l  (-$C4,A6),(-$C4,A1)
             move.l  (-$E4,A6),(-$E4,A1)
-            bsr.b   sub_4088DECC
+            bsr.b   getcmdreg3b
             move.l  D0,(-$F0,A1)
             fmove.l FPSR,D0
             or.l    D0,(-$7C,A6)
             move.l  (-$7C,A6),(-$100,A1)
             ori.l   #$1800000,(-$DC,A1)
-            bra.w   sub_4088DECC.L7
-sub_4088DECC:
+            bra.w   ovfl_unfl.L7
+getcmdreg3b:
             move.l  (-$E4,A6),D0
             andi.l  #$3FF0000,D0
             bfextu  D0{10:4},D1
@@ -32,21 +39,21 @@ sub_4088DECC:
 .L1:
             bfins   D1,D0{10:4}
             rts
-.L2:
+unimp_x:
             cmpi.b  #$28,(1,SP)
             bne.b   .L3
             lea     ($EC,SP),A1
             bra.b   .L4
 .L3:
             cmpi.b  #$30,(1,SP)
-            bne.w   InstallFPSP.L1
+            bne.w   fpsp_fmt_error
             lea     ($F4,SP),A1
 .L4:
             move.l  (-$E4,A6),(-$E4,A1)
             fmove.l FPSR,D0
             or.l    D0,(-$7C,A6)
-            bra.w   .L7
-.L5:
+            bra.w   ovfl_unfl.L7
+do_check:
             addq.l  #4,SP
             fmove.l FPSR,D0
             or.l    D0,(-$7C,A6)
@@ -61,13 +68,16 @@ sub_4088DECC:
             move.b  (-$7E,A6),D0
             and.b   (-$7A,A6),D0
             bfffo   D0{24:8},D1
-            lea     sub_4088DBD0.L23,A0
+            lea     exc_tbl,A0
             subi.b  #$18,D1
             adda.w  (0,A0,D1.w*2),A0
             jmp     (A0)
-            bra.w   .L7
+bsun_exc:
+            bra.w   ovfl_unfl.L7
+commonE1:
             bset    #2,(-$DC,A6)
-            bra.b   .L15
+            bra.b   commonE3.L15
+commonE3:
             tst.b   (-$47,A6)
             bne.b   .L16
             bset    #1,(-$DC,A6)
@@ -79,11 +89,12 @@ sub_4088DECC:
             bset    #1,(-$DC,A6)
 .L17:
             bclr    #2,(-$DC,A6)
-            bsr.w   sub_4088DECC
+            bsr.w   getcmdreg3b
             move.l  D0,(-$F0,A6)
 .L15:
             bclr    #5,(-$DB,A6)
-            bra.w   .L7
+            bra.w   ovfl_unfl.L7
+no_match:
             btst    #1,(-$7E,A6)
             beq.b   .L18
             btst    #4,(-$7A,A6)
@@ -93,18 +104,19 @@ sub_4088DECC:
             tst.b   (-$47,A6)
             beq.b   .L20
             tst.b   (-$49,A6)
-            bne.w   .L7
+            bne.w   ovfl_unfl.L7
 .L20:
             movem.l (-$C0,A6),D0-D1/A0-A1
             fmovem.x (-$B0,A6),FP0-FP3
             fmovem.l (-$80,A6),FPCR/FPSR/FPIAR
             unlk    A6
-            bra.w   .L21
+            bra.w   ovfl_unfl.L21
 .L19:
+ovfl_unfl:
             tst.b   (-$47,A6)
             beq.b   .L22
             tst.b   (-$46,A6)
-            beq.b   .L16
+            beq.b   commonE3.L16
             clr.b   (-$11C,A6)
             bset    #2,(-$DC,A6)
             move.w  (-$CC,A6),(-$D8,A6)
@@ -123,7 +135,7 @@ sub_4088DECC:
             bra.b   .L25
 .L24:
             cmpi.b  #$41,(SP)
-            bne.w   InstallFPSP.L1
+            bne.w   fpsp_fmt_error
             moveq   #$B,D0
             clr.w   (-$EC,A6)
 .L25:
@@ -142,7 +154,7 @@ sub_4088DECC:
             bclr    #5,(-$DB,A6)
             move.l  (-$7C,A6),(-$100,A6)
             ori.l   #$1800000,(-$DC,A6)
-            bsr.w   sub_4088DECC
+            bsr.w   getcmdreg3b
             move.l  D0,(-$F0,A6)
 .L7:
             cmpi.b  #$28,(1,SP)
@@ -168,7 +180,7 @@ sub_4088DECC:
             move.l  (-$6C,A6),(-$104,A1)
             btst    #2,(-$DC,A1)
             bne.b   .L11
-            bsr.w   sub_4088DECC
+            bsr.w   getcmdreg3b
             move.l  D0,(-$F0,A1)
             bra.b   .L12
 .L11:

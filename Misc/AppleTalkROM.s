@@ -19,11 +19,18 @@ RsrcEntryatlk_10:
             dc.l    $C0A00000,(Rsrcatlk_10_End-Rsrcatlk_10+27)&-16,$00000254   ; Block header
 Rsrcatlk_10:
             bra.b   .L1
-            dc.w    $6004,0,$0078,$0C40,$0001,$6700,$00B2,$487A
-            dc.w    $000E
+.atlkCall:
+            bra.b   .a8518
+            dc.w    $0000
+            dc.w    $0078
+.a8518:
+            cmpi.w  #1,D0
+            beq.w   sub_408D91CA.AInstall
+            pea     .a8530(PC)
             movem.l D0/A0,-(SP)
             move.w  #8,D0
             bra.w   sub_408D9DB2.L7
+.a8530:
             cmpi.w  #2,D0
             beq.w   sub_408D91CA.L2
             cmpi.w  #3,D0
@@ -53,21 +60,79 @@ sub_408D91CA:
             dc.b    $02,$22,$80,$00,$00,$00,$07
             dc.b    '2.2.2  9EtherTalk atlk v2.2.2  ; '
             dc.w    $A920
-            dc.b    'Apple Computer, Inc. 1987-1991 <'
-            dc.w    0,$03EA,$A71E,$6600,$01FC,$2678,$02B6,$47EB
-            dc.b    $01,$0C,$26,$88,$26,$48,$37,$7C,$00,$06,$01
-            dc.b    'HYO/<aarp '
-            dc.b    $01,$48,$40,$E0,$48,$3F,$00,$A9,$A0,$20,$1F,$67,$08
-            dc.b    ' @ P7P'
-            dc.w    $0148,$6100,$079A,$4841,$3741,$0032,$303C,$A06E
-            dc.w    $A346,$2F08,$303C,$A89F,$A746,$B1DF,$57C3,$41EB
-            dc.w    $0010,$4A03,$670C,$43FA,$01AC,$2149,$0012,$A000
-            dc.w    $600A,$43FA,$019A,$2149,$0012,$A200,$6748,$4A03
-            dc.w    $6600,$0174,$701B,$4267,$51C8,$FFFC,$204F,$317C
-            dc.w    $0004,$0028,$317C,$0001,$002A,$117C,$0003,$0030
-            dc.w    $7015,$A06E,$3228,$0031,$4FEF,$0038,$4A40,$6708
-            dc.w    $50C3,$323C,$FFFF,$60A6,$3741,$0032,$41EB,$0010
-            dc.w    $A200,$6600,$0132,$4841
+            dc.b    'Apple Computer, Inc. 1987-1991'
+.AInstall:
+            move.l  #$3EA,D0
+            _NewPtrSysClear
+            bne.w   .a87D6
+            movea.l ($2B6).w,A3
+            lea     ($10C,A3),A3
+            move.l  A0,(A3)
+            movea.l A0,A3
+            move.w  #6,($148,A3)
+            subq.w  #4,SP
+            move.l  #'aarp',-(SP)
+            move.l  D1,D0
+            swap    D0
+            lsr.w   #8,D0
+            move.w  D0,-(SP)
+            _GetResource
+            move.l  (SP)+,D0
+            beq.b   .a860C
+            movea.l D0,A0
+            movea.l (A0),A0
+            move.w  (A0),($148,A3)
+.a860C:
+            bsr.w   sub_408D99F2.a8DA8
+            swap    D1
+            move.w  D1,($32,A3)
+            move.w  #$A06E,D0
+            _GetOSTrapAddress
+            move.l  A0,-(SP)
+            move.w  #$A89F,D0
+            _GetToolBoxTrapAddress
+            cmpa.l  (SP)+,A0
+            seq     D3
+.a8628:
+            lea     ($10,A3),A0
+            tst.b   D3
+            beq.b   .a863C
+            lea     .ENET0Name(PC),A1
+            move.l  A1,($12,A0)
+            _Open
+            bra.b   .a8646
+.a863C:
+            lea     .ENETName(PC),A1
+            move.l  A1,($12,A0)
+            _HOpen
+.a8646:
+            beq.b   .a8690
+            tst.b   D3
+            bne.w   .L1
+            moveq   #$1B,D0
+.a8650:
+            clr.w   -(SP)
+            dbra    D0,.a8650
+            movea.l SP,A0
+            move.w  #4,($28,A0)
+            move.w  #1,($2A,A0)
+            move.b  #3,($30,A0)
+            moveq   #$15,D0
+            _SlotManager
+            move.w  ($31,A0),D1
+            lea     ($38,SP),SP
+            tst.w   D0
+            beq.b   .a8682
+            st      D3
+            move.w  #$FFFF,D1
+            bra.b   .a8628
+.a8682:
+            move.w  D1,($32,A3)
+            lea     ($10,A3),A0
+            _HOpen
+            bne.w   .L1
+.a8690:
+            swap    D1
             movem.l D1/A0,-(SP)
             move.w  ($18,A0),D2
             lea     sub_408D993C,A0
@@ -157,8 +222,11 @@ sub_408D91CA:
             lea     ($10C,A3),A3
             clr.l   (A3)
             move.l  (SP)+,D0
+.a87D6:
             rts
+.ENETName:
             dc.b    5,'.ENET'
+.ENET0Name:
             dc.b    6,'.ENET0'
             dc.b    $00
 .L2:
@@ -638,6 +706,7 @@ sub_408D99F2:
             jmp     (2,A4)
 .L2:
             rts
+.a8DA8:
             movem.l D1-D2/A1-A2,-(SP)
             moveq   #$3C,D0
             move.w  #$FD,D1
@@ -1251,7 +1320,8 @@ RsrcEntryatlk_3:
             dc.l    $C0A00000,(Rsrcatlk_3_End-Rsrcatlk_3+27)&-16,$00000244   ; Block header
 Rsrcatlk_3:
             bra.b   .L1
-            dc.b    $60,$54,$00,$00,$00,$08,$38,$01,$80,$00,$00,$00,$08
+            bra.b   .atlkCall
+            dc.b    $00,$00,$00,$08,$38,$01,$80,$00,$00,$00,$08
             dc.b    '56.0.1  '
             dc.b    $00,$3A
             dc.b    'LocalTalk atlk v56.0.1  ; '
@@ -1261,6 +1331,7 @@ Rsrcatlk_3:
 .L1:
             moveq   #-$5F,D0
             jmp     (A0)
+.atlkCall:
             movem.l D0-D7/A1-A6,-(SP)
             cmpi.w  #8,D0
             bhi.w   .L7
@@ -1381,15 +1452,33 @@ RsrcEntryltlk_2:
             dc.l    $C0A00000,(Rsrcltlk_2_End-Rsrcltlk_2+27)&-16,$0000023C   ; Block header
 Rsrcltlk_2:
             bra.b   .L1
-            dc.b    $60,$54,$05,$EC,$00,$08,$38,$01,$80,$00,$00,$00,$08
+            bra.b   .ltlkCall
+            dc.b    $05,$EC,$00,$08,$38,$01,$80,$00,$00,$00,$08
             dc.b    '56.0.1  '
             dc.b    $00,$3E
             dc.b    'SCC LocalTalk ltlk v56.0.1  ; '
             dc.b    $A9,$20
             dc.b    'Apple Computer, Inc. 1984-1991'
-            dc.b    $00,$0C,$40,$00,$08,$62,$1C,$E3,$48,$30,$3B,$00,$06,$4E,$FB,$00
-            dc.b    $02,$00,$12,$00,$94,$00,$C8,$00,$12,$00,$12,$00,$12,$00,$12,$00
-            dc.b    $AA,$00,$B6,$70,$FF,$4E,$75
+            dc.b    $00
+.ltlkCall:
+            cmpi.w  #8,D0
+            bhi.b   .a9EAA
+            lsl.w   #1,D0
+            move.w  .ltlkCallTbl(PC,D0.w),D0
+            jmp     .ltlkCallTbl(PC,D0.w)
+.ltlkCallTbl:
+            dc.w    .a9EAA-.ltlkCallTbl
+            dc.w    .a9F2C-.ltlkCallTbl
+            dc.w    .a9F60-.ltlkCallTbl
+            dc.w    .a9EAA-.ltlkCallTbl
+            dc.w    .a9EAA-.ltlkCallTbl
+            dc.w    .a9EAA-.ltlkCallTbl
+            dc.w    .a9EAA-.ltlkCallTbl
+            dc.w    .a9F42-.ltlkCallTbl
+            dc.w    .a9F4E-.ltlkCallTbl
+.a9EAA:
+            moveq   #-1,D0
+            rts
 .L1:
             movea.l ExpandMem,A3
             movea.l ($100,A3),A3
@@ -1434,6 +1523,7 @@ Rsrcltlk_2:
 .L5:
             movem.l ($2C4,A2),D2/A0-A2
             jmp     (A0)
+.a9F2C:
             movem.l D1/D4,-(SP)
             lea     Rsrcltlk_2,A0
             _RecoverHandle
@@ -1442,10 +1532,12 @@ Rsrcltlk_2:
             movem.l (SP)+,D1/D4
             clr.w   D0
             rts
+.a9F42:
             movea.l ExpandMem,A2
             movea.l ($100,A2),A2
             bsr.b   sub_408DABE0
             rts
+.a9F4E:
             movea.l ExpandMem,A2
             movea.l ($100,A2),A2
             move.l  A2,-(SP)
@@ -1453,6 +1545,7 @@ Rsrcltlk_2:
             movea.l (SP)+,A2
             bsr.b   sub_408DABFA
             rts
+.a9F60:
             movea.l ExpandMem,A2
             movea.l ($100,A2),A2
             move.l  A2,-(SP)
@@ -2437,7 +2530,8 @@ RsrcEntryltlk_3:
             dc.l    $C0A00000,(Rsrcltlk_3_End-Rsrcltlk_3+27)&-16,$00000234   ; Block header
 Rsrcltlk_3:
             bra.b   .L1
-            dc.b    $60,$00,$01,$1A,$00,$08,$38,$01,$80,$00,$00,$00,$08
+            bra.w   sub_408DB6B2.ltlkCall
+            dc.b    $00,$08,$38,$01,$80,$00,$00,$00,$08
             dc.b    '56.0.1  '
             dc.b    $00,$3E
             dc.b    'IOP LocalTalk ltlk v56.0.1  ; '
@@ -2506,6 +2600,7 @@ sub_408DB6B2:
             jsr     (2,A1)
             movem.l ($2EE,A3),D2/A0-A2
             jmp     (A0)
+.ltlkCall:
             cmpi.w  #8,D0
             bhi.b   .L6
             lsl.w   #1,D0
@@ -3194,7 +3289,8 @@ RsrcEntryatlk_1:
             dc.l    $C0A00000,(Rsrcatlk_1_End-Rsrcatlk_1+27)&-16,$00000224   ; Block header
 Rsrcatlk_1:
             bra.b   .L1
-            dc.b    $60,$54,$00,$00,$00,$08,$38,$01,$80,$00,$00,$00,$08
+            bra.b   .atlkCall
+            dc.b    $00,$00,$00,$08,$38,$01,$80,$00,$00,$00,$08
             dc.b    '56.0.1  '
             dc.b    $00,$3A
             dc.b    'LocalTalk atlk v56.0.1  ; '
@@ -3204,6 +3300,7 @@ Rsrcatlk_1:
 .L1:
             moveq   #-$5F,D0
             jmp     (A0)
+.atlkCall:
             movem.l D0-D7/A1-A6,-(SP)
             cmpi.w  #8,D0
             bhi.w   .L7
@@ -3324,15 +3421,33 @@ RsrcEntryltlk_0:
             dc.l    $C0A00000,(Rsrcltlk_0_End-Rsrcltlk_0+27)&-16,$0000021C   ; Block header
 Rsrcltlk_0:
             bra.b   .L1
-            dc.b    $60,$54,$05,$EC,$00,$08,$38,$01,$80,$00,$00,$00,$08
+            bra.b   .ltlkCall
+            dc.b    $05,$EC,$00,$08,$38,$01,$80,$00,$00,$00,$08
             dc.b    '56.0.1  '
             dc.b    $00,$3E
             dc.b    'SCC LocalTalk ltlk v56.0.1  ; '
             dc.b    $A9,$20
             dc.b    'Apple Computer, Inc. 1984-1991'
-            dc.b    $00,$0C,$40,$00,$08,$62,$1C,$E3,$48,$30,$3B,$00,$06,$4E,$FB,$00
-            dc.b    $02,$00,$12,$00,$92,$00,$C6,$00,$12,$00,$12,$00,$12,$00,$12,$00
-            dc.b    $A8,$00,$B4,$70,$FF,$4E,$75
+            dc.b    $00
+.ltlkCall:
+            cmpi.w  #8,D0
+            bhi.b   .aBD3A
+            lsl.w   #1,D0
+            move.w  .ltlkCallTbl(PC,D0.w),D0
+            jmp     .ltlkCallTbl(PC,D0.w)
+.ltlkCallTbl:
+            dc.w    .aBD3A-.ltlkCallTbl
+            dc.w    .aBDBA-.ltlkCallTbl
+            dc.w    .aBDEE-.ltlkCallTbl
+            dc.w    .aBD3A-.ltlkCallTbl
+            dc.w    .aBD3A-.ltlkCallTbl
+            dc.w    .aBD3A-.ltlkCallTbl
+            dc.w    .aBD3A-.ltlkCallTbl
+            dc.w    .aBDD0-.ltlkCallTbl
+            dc.w    .aBDDC-.ltlkCallTbl
+.aBD3A:
+            moveq   #-1,D0
+            rts
 .L1:
             movea.l ExpandMem,A3
             movea.l ($70,A3),A3
@@ -3376,6 +3491,7 @@ Rsrcltlk_0:
 .L5:
             movem.l ($2C4,A2),D2/A0-A2
             jmp     (A0)
+.aBDBA:
             movem.l D1/D4,-(SP)
             lea     Rsrcltlk_0,A0
             _RecoverHandle
@@ -3384,10 +3500,12 @@ Rsrcltlk_0:
             movem.l (SP)+,D1/D4
             clr.w   D0
             rts
+.aBDD0:
             movea.l ExpandMem,A2
             movea.l ($70,A2),A2
             bsr.b   sub_408DCA6E
             rts
+.aBDDC:
             movea.l ExpandMem,A2
             movea.l ($70,A2),A2
             move.l  A2,-(SP)
@@ -3395,6 +3513,7 @@ Rsrcltlk_0:
             movea.l (SP)+,A2
             bsr.b   sub_408DCA98
             rts
+.aBDEE:
             movea.l ExpandMem,A2
             movea.l ($70,A2),A2
             move.l  A2,-(SP)
@@ -4415,7 +4534,8 @@ RsrcEntryltlk_1:
             dc.l    $C0A00000,(Rsrcltlk_1_End-Rsrcltlk_1+27)&-16,$00000214   ; Block header
 Rsrcltlk_1:
             bra.b   .L1
-            dc.b    $60,$00,$01,$1A,$00,$08,$38,$01,$80,$00,$00,$00,$08
+            bra.w   sub_408DD5B2.ltlkCall
+            dc.b    $00,$08,$38,$01,$80,$00,$00,$00,$08
             dc.b    '56.0.1  '
             dc.b    $00,$3E
             dc.b    'IOP LocalTalk ltlk v56.0.1  ; '
@@ -4484,6 +4604,7 @@ sub_408DD5B2:
             jsr     (2,A1)
             movem.l ($2EE,A3),D2/A0-A2
             jmp     (A0)
+.ltlkCall:
             cmpi.w  #8,D0
             bhi.b   .L6
             lsl.w   #1,D0
@@ -6141,9 +6262,9 @@ XPPCtl:
 .L1:
             moveq   #-$11,D0
             subi.w  #$F5,D2
-            blt.w   sub_408DEB6A.L8
+            blt.w   XPPgetParms.L8
             cmpi.w  #9,D2
-            bgt.w   sub_408DEB6A.L8
+            bgt.w   XPPgetParms.L8
             add.w   D2,D2
             lea     .L2,A3
             adda.w  D2,A3
@@ -6152,8 +6273,17 @@ XPPCtl:
             adda.l  A2,A3
             jmp     (A3)
 .L2:
-            dc.w    $0C60,$01A0,$023C,$02CC,$0896,$0802,$061C,$061C
-            dc.w    $04D0,$032E
+            ; csCodes 246 (xCall) .. 255 (openSess); userCommand shares userWrite
+            dc.w    XPPxCall-RsrcDRVR_40
+            dc.w    XPPcloseAll-RsrcDRVR_40
+            dc.w    XPPabortOS-RsrcDRVR_40
+            dc.w    XPPgetParms-RsrcDRVR_40
+            dc.w    XPPafpCall-RsrcDRVR_40
+            dc.w    XPPgetStatus-RsrcDRVR_40
+            dc.w    XPPuserWrite-RsrcDRVR_40
+            dc.w    XPPuserWrite-RsrcDRVR_40
+            dc.w    XPPcloseSess-RsrcDRVR_40
+            dc.w    XPPopenSess-RsrcDRVR_40
 XPPClose:
             bsr.w   sub_408DF51A
             bne.b   .L1
@@ -6192,8 +6322,9 @@ XPPClose:
             moveq   #0,D0
             rts
 sub_408DEA70:
+XPPcloseAll:
             bsr.w   sub_408DF51A
-            bne.w   sub_408DEB6A.L7
+            bne.w   XPPgetParms.L7
             move.b  #5,(2,A2)
             bra.w   sub_408DEDBA
 sub_408DEA82:
@@ -6248,6 +6379,7 @@ sub_408DEAF4:
 .L1:
             movea.l (SP)+,A3
             rts
+XPPabortOS:
             movea.l ($1C,A0),A2
             move    SR,-(SP)
             move    #$2600,SR
@@ -6267,7 +6399,7 @@ sub_408DEAF4:
             move.b  #3,(2,A2)
             move    (SP)+,SR
             lea     ($10,A2),A0
-            lea     sub_408DEB6A.L7,A3
+            lea     XPPgetParms.L7,A3
 sub_408DEB4E:
             move.w  ($16,A1),($2E,A0)
             move.l  ($1E,A1),($1E,A0)
@@ -6297,7 +6429,8 @@ sub_408DEB6A:
 .L4:
             move    (SP)+,SR
             move.w  #$FBB2,D0
-            bra.b   .L8
+            bra.b   XPPgetParms.L8
+XPPgetParms:
             move.w  #$242,($1C,A0)
             move.w  #$1210,($1E,A0)
             movea.l ROMBase,A1
@@ -6331,9 +6464,10 @@ sub_408DEB6A:
             jmp     (A0)
 sub_408DEBF0:
             tst.b   ($1A,A0)
-            bpl.b   sub_408DEB6A.L8
+            bpl.b   XPPgetParms.L8
             move.w  #$FA,($1A,A0)
-            bra.b   sub_408DEB6A.L8
+            bra.b   XPPgetParms.L8
+XPPopenSess:
             movea.l ($24,A0),A2
             move.l  ($20,A0),D3
             move.l  ($28,A0),D2
@@ -6459,7 +6593,7 @@ sub_408DED64:
             movea.l (SP)+,A1
 .L3:
             tst.w   ($1A,A0)
-            bmi.w   sub_408DF124.L10
+            bmi.w   XPPafpCall.L10
 sub_408DED86:
             movem.l D1-D3/A0-A3,-(SP)
             move.w  D0,($10,A0)
@@ -6472,6 +6606,7 @@ sub_408DED86:
             movem.l (SP)+,D1-D3/A0-A3
             rts
 sub_408DEDA0:
+XPPcloseSess:
             move.w  ($1C,A0),D1
             bsr.w   sub_408DF458
             bne.w   sub_408DEBF0
@@ -6581,6 +6716,7 @@ sub_408DEECA:
             movea.l (SP)+,A0
             bra.w   sub_408DEDD0.L1
 .L1:
+XPPuserWrite:
             clr.b   ($1F,A0)
             lea     ($1C,A0),A3
             move.w  (A3),D1
@@ -6690,7 +6826,7 @@ sub_408DF014:
             _Control async
 .L1:
             movem.l (SP)+,D0/A0
-            bra.w   sub_408DEECA.L4
+            bra.w   XPPuserWrite.L4
 sub_408DF03C:
             cmpi.w  #$1210,D3
             bls.b   .L1
@@ -6753,6 +6889,7 @@ sub_408DF078:
 .L4:
             move    (SP)+,SR
             rts
+XPPgetStatus:
             lea     ($26,A0),A3
             bsr.b   sub_408DF078
             lea     ($4E,A0),A1
@@ -6806,11 +6943,12 @@ sub_408DF124:
             move.w  #$FBD3,D0
 .L3:
             rts
+XPPafpCall:
             tst.w   ($20,A0)
             bne.b   .L5
 .L4:
             move.w  #$EC65,D0
-            bra.w   sub_408DEB6A.L8
+            bra.w   XPPgetParms.L8
 .L5:
             st      ($1A,A0)
             clr.l   (8,A0)
@@ -6871,7 +7009,7 @@ sub_408DF124:
             movea.l ($30,A0),A2
             move.l  ($2C,A0),D3
             move.l  ($34,A0),D2
-            bra.w   sub_408DEBF0.L1
+            bra.w   XPPopenSess.L1
 .L14:
             tst.w   D0
             bne.b   .L11
@@ -7166,6 +7304,7 @@ sub_408DF51A:
             movea.l ($12,A1,D0.w),A2
             moveq   #0,D0
             rts
+XPPxCall:
             movea.l ROMBase,A2
             cmpi.w  #$75,(8,A2)
             bne.b   .L3
@@ -7183,7 +7322,7 @@ sub_408DF51A:
             ble.b   .L6
 .L5:
             moveq   #-$11,D0
-            bra.w   sub_408DEB6A.L8
+            bra.w   XPPgetParms.L8
 .L6:
             tst.l   (A2)
             bne.b   .L7
@@ -7372,8 +7511,19 @@ ATPCtl:
             andi.b  #$3F,($1D,A0)
             jmp     (A3)
 .L7:
-            dc.w    $056A,$09F4,$0252,$0450,$037A,$0294,$01FA,$04EA
-            dc.w    $099C,$02E8,$0958,$0338
+            ; csCodes 248 (nSendRequest) .. 259 (killAllGetReq)
+            dc.w    sub_408DFB80.ATPnSendRequest-RsrcDRVR_10
+            dc.w    sub_408DFF5E.ATPrelRspCB-RsrcDRVR_10
+            dc.w    sub_408DF804.ATPcloseATPSkt-RsrcDRVR_10
+            dc.w    sub_408DFA5A.ATPaddResponse-RsrcDRVR_10
+            dc.w    sub_408DF8BC.ATPsendResponse-RsrcDRVR_10
+            dc.w    ATPPrime.ATPgetRequest-RsrcDRVR_10
+            dc.w    sub_408DF804.ATPopenATPSkt-RsrcDRVR_10
+            dc.w    sub_408DFA5A.ATPsendRequest-RsrcDRVR_10
+            dc.w    sub_408DFF5E.ATPrelTCB-RsrcDRVR_10
+            dc.w    sub_408DF8BC.ATPkillGetReq-RsrcDRVR_10
+            dc.w    sub_408DFF5E.ATPkillSendReq-RsrcDRVR_10
+            dc.w    sub_408DF8BC.ATPkillAllGetReq-RsrcDRVR_10
 ATPClose:
             movea.l ($2D8).w,A1
             move.l  A1,D0
@@ -7419,6 +7569,7 @@ sub_408DF804:
             move.w  #$F7,D0
             bsr.w   sub_408DFD70
             bra.b   .L1
+.ATPopenATPSkt:
             move.w  #$FBB6,D0
             moveq   #$7D,D2
 .L2:
@@ -7449,6 +7600,7 @@ sub_408DF804:
             suba.w  D2,A2
             move.b  D1,($1C,A0)
             bra.b   .L5
+.ATPcloseATPSkt:
             bsr.w   sub_408E0514
             bne.b   .L6
             move.w  #$F7,D0
@@ -7476,6 +7628,7 @@ sub_408DF804:
 ATPPrime:
             bclr    #7,(5,A1)
             rts
+.ATPgetRequest:
             lsl.w   #2,D2
             lea     ($CA,A2),A1
             adda.w  D2,A1
@@ -7511,6 +7664,7 @@ sub_408DF8BC:
 .L5:
             move    (SP)+,SR
             rts
+.ATPkillGetReq:
             movea.l ($2C,A0),A1
             move.b  ($1C,A1),D1
             beq.b   .L10
@@ -7545,6 +7699,7 @@ sub_408DF8BC:
 .L10:
             move.w  #$FBB2,D0
             bra.w   sub_408DF804.L6
+.ATPkillAllGetReq:
             move.b  ($1C,A0),D1
             beq.b   .L14
             moveq   #$7D,D2
@@ -7572,6 +7727,7 @@ sub_408DF8BC:
 .L14:
             move.w  #$FBB2,D0
             bra.w   sub_408DF804.L6
+.ATPsendResponse:
             movea.l ($28,A0),A1
             swap    D1
             move.w  #$FBB4,D0
@@ -7658,6 +7814,7 @@ sub_408DFA5A:
             addq.w  #2,SP
 .L1:
             rts
+.ATPaddResponse:
             move.w  #$FBB4,D0
             move.b  ($2C,A0),D2
             cmpi.b  #8,D2
@@ -7710,6 +7867,7 @@ sub_408DFA5A:
             move    (SP)+,SR
 .L5:
             bra.w   sub_408DF804.L6
+.ATPsendRequest:
             bsr.w   sub_408DFC68
             move.w  #$FBB7,D0
             moveq   #$B,D2
@@ -7752,6 +7910,7 @@ sub_408DFB80:
             move    SR,-(SP)
             move    #$2600,SR
             bra.w   sub_408DF8BC.L3
+.ATPnSendRequest:
             bsr.w   sub_408DFC68
             bsr.b   sub_408DFBFE
             bne.w   sub_408DF804.L6
@@ -8127,6 +8286,7 @@ sub_408DFF5E:
 .L1:
             movem.l (SP)+,D1-D3/A0-A3
             rts
+.ATPkillSendReq:
             movea.l ($2C,A0),A0
             cmpi.w  #$F8,($1A,A0)
             bne.b   .L5
@@ -8156,6 +8316,7 @@ sub_408DFF5E:
 .L7:
             dbra    D2,.L6
             bra.b   .L4
+.ATPrelTCB:
             move.w  ($2E,A0),D1
             moveq   #$B,D2
 .L8:
@@ -8187,6 +8348,7 @@ sub_408DFF5E:
             bsr.w   sub_408DFF5E
 .L13:
             bra.w   sub_408DF804.L5
+.ATPrelRspCB:
             move.w  ($2E,A0),D0
             bsr.w   sub_408DFA38
             bne.b   .L10
@@ -8902,10 +9064,17 @@ RsrcDRVR_9:
             dc.w    $A920
             dc.b    'Apple Computer, Inc. 1984-1991'
 .L2:
-            dc.w    $317C,$7FFF,$000A,$A065,$4A80,$6B08,$0C80,0
-            dc.w    $0200,$6408,$317C,$0001,$000A
+            move.w  #$7FFF,($A,A0)
+            _StackSpace
+            tst.l   D0
+            bmi.b   .a0122
+            cmpi.l  #$200,D0
+            bcc.b   .a012A
+.a0122:
+            move.w  #1,($A,A0)
 .L3:
             rts
+.a012A:
             lea     (-$292,A0),A2
             move.b  ($2CE,A2),D0
             clr.b   ($2CE,A2)
@@ -8972,7 +9141,16 @@ MPPCtl:
             moveq   #0,D0
             rts
 .L6:
-            dc.w    $07FC,$15B8,$15A4,$1566,$0204,$01A2,$0148,$0808
+            ; csCodes 242 (lookupReply) .. 249 (loadNBP)
+            dc.w    sub_408E14B4.MPPlookupReply-RsrcDRVR_9
+            dc.w    sub_408E22A8.MPPwriteLAP-RsrcDRVR_9
+            dc.w    sub_408E22A8.MPPdetachPH-RsrcDRVR_9
+            dc.w    sub_408E21DA.MPPattachPH-RsrcDRVR_9
+            dc.w    sub_408E0EE4.MPPwriteDDP-RsrcDRVR_9
+            dc.w    MPPCtl.MPPcloseSkt-RsrcDRVR_9
+            dc.w    MPPCtl.MPPopenSkt-RsrcDRVR_9
+            dc.w    sub_408E14B4.MPPloadNBP-RsrcDRVR_9
+.MPPopenSkt:
             bsr.b   .L14
             move.b  D1,($1C,A0)
             bra.b   .L12
@@ -9016,6 +9194,7 @@ MPPCtl:
             addi.b  #$80,D2
             move.b  D2,D1
             bra.b   .L7
+.MPPcloseSkt:
             moveq   #-$5B,D0
             tst.b   D1
             beq.b   .L12
@@ -9056,12 +9235,14 @@ sub_408E0EE4:
             moveq   #-1,D2
 .L2:
             rts
+.a02A2:
             move.b  ($1D,A0),D3
             swap    D3
             st      D3
             movea.l (2,A1),A3
             move.b  ($E,A3),D1
             bra.b   .L3
+.MPPwriteDDP:
             sub.l   D3,D3
             move.b  ($1D,A0),D3
             swap    D3
@@ -9712,10 +9893,12 @@ sub_408E14B4:
             jsr     (2,A3)
 .L8:
             bra.b   .L9
+.MPPlookupReply:
             move.l  ($2B4,A2),D2
             beq.b   .L9
             movea.l ($2A4,A2),A3
             jmp     (A3)
+.MPPloadNBP:
             moveq   #0,D0
 .L9:
             bra.w   MPPStatus.L3
@@ -9736,9 +9919,25 @@ sub_408E151E:
             movea.l ($2A8,A2),A3
             rts
 .L2:
-            dc.w    $0062,$00B0,$01EE,$0162,$00B4,$0094,$011C,$00A2
-            dc.w    $0BD4,$1684,$164C,$1672,$F9DA,$1576,$003C,$15E0
-            dc.w    $303C,$FFEF,$6000,$00DC
+            dc.w    .a092A-.L1
+            dc.w    .a0978-.L1
+            dc.w    sub_408E16D0.a0AB6-.L1
+            dc.w    sub_408E1650.a0A2A-.L1
+            dc.w    .a097C-.L1
+            dc.w    .a095C-.L1
+            dc.w    .L12-.L1
+            dc.w    .a096A-.L1
+            dc.w    sub_408E1F52.a149C-.L1
+            dc.w    sub_408E2B44.a1F4C-.L1
+            dc.w    sub_408E2B44.a1F14-.L1
+            dc.w    sub_408E2B44.a1F3A-.L1
+            dc.w    sub_408E0EE4.a02A2-.L1
+            dc.w    sub_408E2994.a1E3E-.L1
+            dc.w    .a0904-.L1
+            dc.w    sub_408E2994.a1EA8-.L1
+.a0904:
+            move.w  #$FFEF,D0
+            bra.w   .L13
 .L3:
             movea.l ($2A8,A2),A3
             moveq   #9,D2
@@ -9753,6 +9952,7 @@ sub_408E151E:
             subq.w  #1,D2
             bpl.b   .L4
             rts
+.a092A:
             move.l  #$151,D0
             _NewPtrSysClear
             bne.b   .L6
@@ -9772,14 +9972,18 @@ sub_408E151E:
             _DisposPtr
             move.w  D1,D0
             rts
+.a095C:
             movea.l ($1C,A0),A0
             move.w  #$FBAF,D0
             bsr.w   sub_408E19C2
             bra.b   .L13
+.a096A:
             move.b  ($2B8,A2),($1D,A0)
             move.b  ($1C,A0),($2B8,A2)
             bra.b   .L12
+.a0978:
             bra.w   sub_408E16D0.L4
+.a097C:
             move.l  A0,D3
             tst.l   ($2B4,A2)
             bne.b   .L14
@@ -9850,6 +10054,7 @@ sub_408E1650:
             move.l  A1,(A3)
             move    (SP)+,SR
             rts
+.a0A2A:
             move.w  #$FBFC,D0
             bsr.b   sub_408E16AC
             beq.b   sub_408E151E.L13
@@ -9910,6 +10115,7 @@ sub_408E16D0:
             subq.w  #1,D2
             bmi.b   .L2
             bra.b   .L1
+.a0AB6:
             clr.w   ($2A,A0)
 .L4:
             move.w  #$FBB7,D0
@@ -10887,6 +11093,7 @@ sub_408E1F52:
             bra.w   sub_408E19C2
 .L19:
             rts
+.a149C:
             moveq   #-1,D0
             move.b  (A1),D1
             cmpi.b  #$21,D1
@@ -11026,6 +11233,7 @@ sub_408E21DA:
             _Control async
 .L6:
             rts
+.MPPattachPH:
             moveq   #-$5E,D0
             tst.w   ($458,A2)
             beq.b   .L7
@@ -11056,6 +11264,7 @@ sub_408E22A8:
             cmp.b   ($24,A2,D2.w),D1
             dbeq    D2,.L1
             rts
+.MPPdetachPH:
             moveq   #-$5E,D0
             moveq   #7,D2
 .L2:
@@ -11064,6 +11273,7 @@ sub_408E22A8:
             bne.b   sub_408E21DA.L11
             st      ($24,A2,D2.w)
             bra.b   sub_408E21DA.L10
+.MPPwriteLAP:
             move.l  ($22,A0),D3
             movea.l (2,A1),A0
             moveq   #-$5E,D0
@@ -11885,6 +12095,7 @@ sub_408E2994:
 .L21:
             bsr.w   sub_408E2958
             bra.b   .L14
+.a1E3E:
             move.l  A0,-(SP)
             link.w  A4,#-$34
             clr.w   (-2,A4)
@@ -11919,6 +12130,7 @@ sub_408E2994:
             move.l  (SP)+,($26,A0)
             moveq   #0,D0
             bra.w   MPPStatus.L3
+.a1EA8:
             lea     ($33A,A2),A1
             move.l  A1,($1C,A0)
             lea     ($33E,A2),A1
@@ -11952,6 +12164,7 @@ sub_408E2B44:
 .L1:
             movea.l (SP)+,A0
             rts
+.a1F14:
             move.l  A0,-(SP)
             movea.l ExpandMem,A1
             movea.l ($74,A1),A1
@@ -11965,11 +12178,13 @@ sub_408E2B44:
 .L2:
             moveq   #-$18,D0
             bra.w   MPPStatus.L3
+.a1F3A:
             movea.l ExpandMem,A1
             movea.l ($74,A1),A1
             bsr.w   sub_408E55AA
             moveq   #0,D0
             bra.w   MPPStatus.L3
+.a1F4C:
             moveq   #-$32,D0
             cmpi.w  #1,($1C,A0)
             bhi.w   MPPStatus.L3
@@ -13153,17 +13368,32 @@ sub_408E38A6:
 .L7:
             dc.w    $0066,$3A00,$0064,$00FF,$00C8,$00FF,$01F4,$00FF
             dc.w    $0190,$72FF,$0046,$2C00,$001E,0,$0064,$5A00
-            dc.w    $003C,$FF00,$000A,$4000,$6052
+            dc.b    $00,$3C,$FF,$00,$00,$0A,$40,$00
+.LAPManager:
+            bra.b   sub_408E3966.LAPMgrEntry
 sub_408E3966:
             bra.w   sub_408E3A62.L3
-            dc.b    $00,$0C,$60,$00,$04,$32,$38,$02,$80,$00,$00,$00,$08
+            dc.w    $000C
+            bra.w   sub_408E3DA0
+            dc.b    $38,$02,$80,$00,$00,$00,$08
             dc.b    '56.0.2  '
             dc.b    $00,$37
             dc.b    'LAP Manager v56.0.2  ; '
             dc.w    $A920
-            dc.b    'Apple Computer, Inc. 1984-1991&x'
-            dc.w    $02B6,$266B,$0074,$B653,$6502,$7600,$E94B,$0643
-            dc.w    $030A,$4AB3,$3000,$6602,$4E75
+            dc.b    'Apple Computer, Inc. 1984-1991'
+.LAPMgrEntry:
+            movea.l ($2B6).w,A3
+            movea.l ($74,A3),A3
+            cmp.w   (A3),D3
+            bcs.b   .a2D66
+            moveq   #0,D3
+.a2D66:
+            lsl.w   #4,D3
+            addi.w  #$30A,D3
+            tst.l   (0,A3,D3.w)
+            bne.b   .a2D74
+            rts
+.a2D74:
             lea     (0,A3,D3.w),A0
             move.b  ($2C8,A2),D0
             bmi.w   sub_408E3A62.L1
@@ -13247,13 +13477,35 @@ sub_408E3A62:
             movea.l ExpandMem,A3
             movea.l ($74,A3),A3
             rts
-.L4:
-            dc.w    $0034,$0050,$005A,$0070,$008A,$0372,$03FA,$009A
-            dc.w    $00C4,$0362,$007C,$0090,$00A0,$00EC,$0110,$0174
-            dc.w    $01BC,$01EC,$0200,$04A2,$060C,$02B4,$02E2,$02F6
+.L4:                                    ; LAP Manager calls 2 (LWrtInsert) .. 25 (LGetAEQ)
+            dc.w    sub_408E3A62.doLWrtInsert-.L4
+            dc.w    sub_408E3A62.doLWrtRemove-.L4
+            dc.w    sub_408E3A62.doLWrtGet-.L4
+            dc.w    sub_408E3B12.doLSetInUse-.L4
+            dc.w    sub_408E3B12.doLGetSelfSend-.L4
+            dc.w    sub_408E3DA0.doLAARPAttach-.L4
+            dc.w    sub_408E3DA0.doLAARPDetach-.L4
+            dc.w    sub_408E3B12.doLGetATalkInfo-.L4
+            dc.w    sub_408E3B12.doLGetPortInfo-.L4
+            dc.w    sub_408E3DA0.doLOpenADEV-.L4
+            dc.w    sub_408E3B12.doLNSetInUse-.L4
+            dc.w    sub_408E3B12.doLGetBridgeInfo-.L4
+            dc.w    sub_408E3B12.doLSetATalkInfo-.L4
+            dc.w    sub_408E3B12.doLShutdownBridge-.L4
+            dc.w    sub_408E3B12.doLInit-.L4
+            dc.w    sub_408E3BF4.doLUsePortB-.L4
+            dc.w    sub_408E3BF4.doLFreePortB-.L4
+            dc.w    sub_408E3BF4.doLStatPortB-.L4
+            dc.w    sub_408E3BF4.doLNetAlert-.L4
+            dc.w    sub_408E3F40.doL802Attach-.L4
+            dc.w    sub_408E4076.doL802Detach-.L4
+            dc.w    sub_408E3D44.doLAddAEQ-.L4
+            dc.w    sub_408E3D44.doLRmvAEQ-.L4
+            dc.w    sub_408E3D44.doLGetAEQ-.L4
 .L5:
             moveq   #-1,D0
             bra.b   .L7
+.doLWrtInsert:
             bsr.w   sub_408E456C
             tst.l   (0,A3,D0.w)
             bne.b   .L5
@@ -13265,9 +13517,11 @@ sub_408E3A62:
 .L7:
             movea.l (SP)+,A3
             rts
+.doLWrtRemove:
             bsr.w   sub_408E456C
             clr.l   (0,A3,D0.w)
             bra.b   .L6
+.doLWrtGet:
             bsr.w   sub_408E456C
             movea.l (0,A3,D0.w),A0
             lea     PortBUse,A1
@@ -13276,21 +13530,27 @@ sub_408E3A62:
             lea     (7,A3,D0.w),A1
             bra.b   .L6
 sub_408E3B12:
+.doLSetInUse:
             eori.b  #$80,($1FA).w
 .L1:
             st      ($2C7,A2)
             bra.b   sub_408E3A62.L6
+.doLNSetInUse:
             bsr.w   sub_408E456C
             btst    #5,(6,A3,D0.w)
             bne.b   .L1
             bra.b   sub_408E3B12
+.doLGetSelfSend:
             move.b  ($2B8,A2),D1
             bra.b   sub_408E3A62.L6
+.doLGetBridgeInfo:
             move.w  (2,A3),D1
             lea     (6,A3),A1
             bra.b   sub_408E3A62.L6
+.doLGetATalkInfo:
             bsr.w   sub_408E4540
             bra.b   sub_408E3A62.L6
+.doLSetATalkInfo:
             cmpi.b  #$7F,D1
             bne.b   .L3
             tst.w   (2,A3)
@@ -13305,6 +13565,7 @@ sub_408E3B12:
 .L3:
             bsr.w   sub_408E4558
             bra.b   sub_408E3A62.L6
+.doLGetPortInfo:
             cmp.b   (1,A3),D4
             bcc.w   sub_408E3A62.L5
             tst.w   (2,A3)
@@ -13317,6 +13578,7 @@ sub_408E3B12:
             bsr.w   sub_408E456C
             move.l  (8,A3,D0.w),D1
             bra.w   sub_408E3A62.L6
+.doLShutdownBridge:
             suba.w  #$32,SP
             movea.l SP,A0
             move.w  (4,A3),($18,A0)
@@ -13327,6 +13589,7 @@ sub_408E3B12:
             lea     ($32,SP),SP
             clr.w   (2,A3)
             bra.w   sub_408E3A62.L6
+.doLInit:
             st      ($1F6,A0)
             move.l  A0,-(SP)
             lea     .L5,A0
@@ -13363,6 +13626,7 @@ sub_408E3BF4:
 .L1:
             movem.l (SP)+,D1-D2/A0
             rts
+.doLUsePortB:
             cmp.b   ($1F6,A3),D1
             beq.w   sub_408E3A62.L6
             cmpi.b  #1,D1
@@ -13392,6 +13656,7 @@ sub_408E3BF4:
             moveq   #-$61,D0
 .L6:
             bra.w   sub_408E3A62.L7
+.doLFreePortB:
             tst.b   ($1F6,A3)
             bmi.w   sub_408E3A62.L6
             cmp.b   ($1F6,A3),D1
@@ -13406,6 +13671,7 @@ sub_408E3BF4:
             beq.w   sub_408E3A62.L6
             st      PortBUse
             bra.w   sub_408E3A62.L6
+.doLStatPortB:
             bsr.w   sub_408E3BF4
             bne.b   .L8
             moveq   #1,D1
@@ -13413,6 +13679,7 @@ sub_408E3BF4:
 .L8:
             move.b  ($1F6,A3),D1
             bra.w   sub_408E3A62.L6
+.doLNetAlert:
             movem.l A1,-(SP)
             movea.l ($1F2,A3),A0
             movea.l (A0),A0
@@ -13483,6 +13750,7 @@ sub_408E3D44:
             move.l  (SP)+,(SP)
             clr.l   ($20,A0)
             rts
+.doLAddAEQ:
             movem.l A1-A2,-(SP)
             move    SR,-(SP)
             move    #$2600,SR
@@ -13499,6 +13767,7 @@ sub_408E3D44:
             move    (SP)+,SR
             movem.l (SP)+,A1-A2
             bra.w   sub_408E3A62.L6
+.doLRmvAEQ:
             move.l  A1,-(SP)
             lea     ($27C,A3),A1
             exg     D0,A0
@@ -13507,6 +13776,7 @@ sub_408E3D44:
             _Dequeue
             movea.l (SP)+,A1
             bra.w   sub_408E3A62.L6
+.doLGetAEQ:
             lea     ($27C,A3),A1
             bra.w   sub_408E3A62.L6
 sub_408E3DA0:
@@ -13554,10 +13824,12 @@ sub_408E3DA0:
             movea.l (SP)+,A2
             unlk    A6
             rts
+.doLOpenADEV:
             movem.l A0-A2,-(SP)
             bsr.w   sub_408E4580
             movem.l (SP)+,A0-A2
             bra.w   sub_408E3A62.L7
+.doLAARPAttach:
             lea     ($26,A3),A3
             moveq   #6,D0
 .L8:
@@ -13613,6 +13885,7 @@ sub_408E3DA0:
             move.l  D1,(4,A3,D2.w)
             addq.b  #1,(A3)
             bra.w   sub_408E3A62.L6
+.doLAARPDetach:
             lea     ($26,A3),A3
             moveq   #6,D0
 .L17:
@@ -13688,6 +13961,7 @@ sub_408E3DA0:
 sub_408E3F40:
             addq.w  #4,SP
             rts
+.doL802Attach:
             move.l  A2,-(SP)
             movea.l A3,A2
             cmpi.b  #1,(A1)
@@ -13841,6 +14115,7 @@ sub_408E4076:
             tst.w   D0
             movea.l (SP)+,A2
             rts
+.doL802Detach:
             move.l  A2,-(SP)
             movea.l A3,A2
             lea     ($6E,A2),A3
@@ -14647,14 +14922,55 @@ sub_408E47A6:
             dc.w    $A9FF,$A9FF,$A9FF,$A9FF,$A9FF,$A9FF,$A9FF,$A9FF
             dc.w    $A9FF
 .L2:
-            dc.w    $5323,$6706,$4243,$4EEC,$0002,$47EA,$0002,$7604
-            dc.w    $4E94,$6670,$3601,$660A,$4EAC,$0002,$6666,$7601
-            dc.w    $6024,$363C,$0006,$B243,$6316,$4E94,$6656,$202A
-            dc.w    $0410,$670A,$2A40,$7002,$4E95,$670A,$6046,$7600
-            dc.w    $4EAC,$0002,$663E,$47EA,$0002,$142B,$0003,$6734
-            dc.w    $0C2B,$0008,$0002,$662C,$4842,$3413,$6726,$4A6A
-            dc.w    $0340,$6B22,$3542,$001A,$3542,$0344,$3542,$0346
-            dc.w    $4842,$1542,$0019
+            subq.b  #1,-(A3)
+            beq.b   .a42D6
+            clr.w   D3
+            jmp     (2,A4)
+.a42D6:
+            lea     (2,A2),A3
+            moveq   #4,D3
+            jsr     (A4)
+            bne.b   .L4
+            move.w  D1,D3
+            bne.b   .a42EE
+            jsr     (2,A4)
+            bne.b   .L4
+            moveq   #1,D3
+            bra.b   .a4312
+.a42EE:
+            move.w  #6,D3
+            cmp.w   D3,D1
+            bls.b   .a430C
+            jsr     (A4)
+            bne.b   .L4
+            move.l  ($410,A2),D0
+            beq.b   .a430A
+            movea.l D0,A5
+            moveq   #2,D0
+            jsr     (A5)
+            beq.b   .a4312
+            bra.b   .L4
+.a430A:
+            moveq   #0,D3
+.a430C:
+            jsr     (2,A4)
+            bne.b   .L4
+.a4312:
+            lea     (2,A2),A3
+            move.b  (3,A3),D2
+            beq.b   .L4
+            cmpi.b  #8,(2,A3)
+            bne.b   .L4
+            swap    D2
+            move.w  (A3),D2
+            beq.b   .L4
+            tst.w   ($340,A2)
+            bmi.b   .a4352
+            move.w  D2,($1A,A2)
+            move.w  D2,($344,A2)
+            move.w  D2,($346,A2)
+            swap    D2
+            move.b  D2,($19,A2)
 .L3:
             asl.w   #8,D2
             ror.l   #8,D2
@@ -14662,6 +14978,7 @@ sub_408E47A6:
             move.b  #$96,($2D0,A2)
 .L4:
             rts
+.a4352:
             tst.w   D3
             bgt.b   .L4
             cmpi.w  #$FF00,($1A,A2)

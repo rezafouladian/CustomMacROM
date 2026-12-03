@@ -1,6 +1,8 @@
             include "Include/ROMHeader.s"
 
             EXPORT  GI_AllocPermMem,GI_ExecuteTest,GI_FindSubtest,GI_InitInterface,GI_InstallSubtest,GI_InstallTest
+            EXPORT  GI_AllocTempMem,GI_FindFirstSubtest,GI_FindFirstTest,GI_FindNextSubtest,GI_FindNextTest,GI_FindTest,GI_FreeTempMem,GI_GetLastSubtestID
+            EXPORT  GI_GetLastSubtestParams,GI_GetLastSubtestParamsSize,GI_GetLastSubtestResults,GI_GetLastSubtestResultsSize,GI_GetLastTestID,GI_GetLastTestModifier,GI_GetVersion
 
             IMPORT  FakeExceptionCall,GetInterruptLevel,InstallExceptionVector,SetInterruptLevel,BitWalk16,BitWalk32
             IMPORT  BitWalk8,InstallExceptionHandler,RemoveExceptionHandler,AllocPermMem,AllocTempMem,FreeTempMem

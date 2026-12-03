@@ -1,5 +1,7 @@
             include "Include/ROMHeader.s"
 
+            EXPORT  TFBPRIMARYINIT
+
             SECTION "TFBPrimaryInit",CODE,ALIGN[16]
 
 TFBPRIMARYINIT:

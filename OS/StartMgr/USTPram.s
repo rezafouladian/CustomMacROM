@@ -155,7 +155,7 @@ RBIMGR:
 .L9:
             move.l  D1,($158,A5)
             move.l  #1,($15C,A5)
-            lea     sub_4084A23A.L2,A0
+            lea     ROMTestTbl,A0
             move.w  #$1F,D5
             sub.w   D1,D5
             move.l  (0,A0,D5.w*4),D5
@@ -200,7 +200,7 @@ RBIMGR:
 .L16:
             clr.w   D7
             bsr.w   InvalidUpper
-            pea     sub_4084A23A.L10
+            pea     RAMTests2.L10
             move.w  #$EC,-(SP)
             move.w  #4,-(SP)
             bsr.w   COPYRAMTOPRAM
@@ -472,13 +472,33 @@ sub_4084A23A:
             lea     (8,SP),SP
             bsr.w   UpperToLower
             rts
-.L2:
-            dc.w    0,$0010,0,$0050,0,$00E0
-            ds.b    4
-            dc.w    $7C00,$2B7C,0,$0001,$015C,$2F0D,$4DFA,$0006
-            dc.w    $4EFA,$D1A2,$2A5F,$4A86,$6620,$2B7C,0,$0002
-            dc.w    $015C,$2F0D,$4DFA,$0006,$4EFA,$D1EC,$2A5F,$4A86
-            dc.w    $6606,$42AD,$0160,$6002,$2C01,$2B46,$0160,$4E75
+ROMTestTbl:
+            dc.l    ROMTests-ROMTestTbl     ; bit 31
+            dc.l    RAMTests-ROMTestTbl     ; bit 30
+            dc.l    RAMTests2-ROMTestTbl    ; bit 29
+            dc.l    0
+ROMTests:
+            moveq   #0,D6
+            move.l  #1,($15C,A5)
+            move.l  A5,-(SP)
+            BSR6    RomTest
+            movea.l (SP)+,A5
+            tst.l   D6
+            bne.b   .done
+            move.l  #2,($15C,A5)
+            move.l  A5,-(SP)
+            BSR6    StartUpROMTest
+            movea.l (SP)+,A5
+            tst.l   D6
+            bne.b   .failed
+            clr.l   ($160,A5)
+            bra.b   .done
+.failed:
+            move.l  D1,D6
+.done:
+            move.l  D6,($160,A5)
+            rts
+RAMTests:
             moveq   #0,D6
             movea.l ($2E,A5),A3
 .L3:
@@ -522,6 +542,7 @@ sub_4084A23A:
             or.l    D0,($15C,A5)
             move.l  D6,($160,A5)
             rts
+RAMTests2:
             move.l  A5,-(SP)
             moveq   #0,D6
             move.l  #1,($15C,A5)
@@ -544,7 +565,7 @@ sub_4084A23A:
             tst.l   D6
             beq.b   .L7
             movea.l (SP)+,A5
-            bra.b   .L6
+            bra.b   RAMTests.L6
 .L9:
             movea.l (SP)+,A5
             move.l  D6,($160,A5)

@@ -3,7 +3,7 @@
             EXPORT  ENDGETSLOTDRVR,ORIGGETSLOTDRVR,SlotManager,StartSDeclMgr
 
             IMPORT  ALLOCSLOTOVERPATCH1,ALLOCSLOTOVERPATCH2,INITJMPTBLPATCH,Overpatch,SLOTBUSEXCPTNPTCH,SLOTGETDRIVERPATCH
-            IMPORT  SLOTMGRPATCH,SLOTPRIMARYINITPATCH,STATLOADPATCH
+            IMPORT  SLOTMGRPATCH,SLOTPRIMARYINITPATCH,StatLoadPatch
 
             SECTION "SlotMgr",CODE,ALIGN[16]
 
@@ -470,7 +470,7 @@ sub_40805D4A:
             movea.l A1,A0
             _sReadStruct
             bne.b   .L2
-            bsr.l   STATLOADPATCH
+            bsr.l   StatLoadPatch
             bra.b   .L4
 .L2:
             movea.l A3,A0

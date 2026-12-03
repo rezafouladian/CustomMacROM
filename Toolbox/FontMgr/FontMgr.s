@@ -1388,7 +1388,13 @@ sub_40827092:
             move.w  (2,A1),(2,A3)
             bra.w   PurgeOnTheFly.L4
 .L16:
-            dc.w    $000A,$0030,$0040,$0058,$0058,$3238,$0984
+            dc.w    .tryApFontID-.L16
+            dc.w    sub_40827092.tryNeighborhoodBase-.L16
+            dc.w    sub_40827092.trySysFontFam-.L16
+            dc.w    tryChicago-.L16
+            dc.w    tryChicago-.L16
+.tryApFontID:
+            move.w  ApFontID,D1
 .L17:
             moveq   #9,D2
             lsr.w   D2,D1
@@ -1406,6 +1412,7 @@ sub_40827092:
             bne.b   .L13
             move.w  ApFontID,D3
             rts
+.tryNeighborhoodBase:
             cmpi.w  #$4000,D3
             bcs.b   .L20
             andi.w  #$FE00,D3
@@ -1413,15 +1420,16 @@ sub_40827092:
 .L20:
             moveq   #3,D3
             rts
+.trySysFontFam:
             move.w  SysFontFam,D1
             bra.b   .L17
 .L21:
             link.w  A6,#-$8A
             movem.l D3-D7/A2-A4,-(SP)
             movea.l (8,A6),A3
-            bsr.b   sub_408271DC
+            bsr.b   tryChicago
             bra.w   PurgeOnTheFly.L3
-sub_408271DC:
+tryChicago:
             move.w  CurMap,(-$48,A6)
             move.w  SysMap,CurMap
             moveq   #0,D3

@@ -4,8 +4,8 @@
 
             IMPORT  BootListen,BootStorage,DDPCloseSocket,DDPOpenSocket,Glue_BlockMove_DRVR_50,Glue_DisposPtr_DRVR_50
             IMPORT  Glue_NewPtrSys_DRVR_50,memset,MPPOpen_piMAIN,myGetA5,myGetIcn,myGetMask
-            IMPORT  mySetA5,NBPExtract,sub_40856368,sub_40856390,sub_408564EC,sub_408564FC
-            IMPORT  sub_408565D0,sub_40856614
+            IMPORT  mySetA5,NBPExtract,I_MUL4,I_DIV4,PWriteDDP,PLookupName
+            IMPORT  BuildDDPwds,NBPSetEntity
 
             SECTION "ATBoot_GetServer",CODE,ALIGN[2]                ; module of a linked resource: no gap
 
@@ -152,12 +152,12 @@ send_wksURequestPacket:
             move.w  D0,-(SP)
             moveq   #$2A,D1
             move.w  D1,-(SP)
-            jsr     (sub_408565D0.w,PC)
+            jsr     (BuildDDPwds.w,PC)
             subq.l  #2,SP
             move.l  A3,-(SP)
             moveq   #0,D0
             move.b  D0,-(SP)
-            jsr     (sub_408564EC.w,PC)
+            jsr     (PWriteDDP.w,PC)
             move.w  (SP)+,D0
             movem.l (-$1A,A6),A3-A4
             unlk    A6
@@ -171,7 +171,7 @@ do_lookup:
             move.l  ($C,A6),-(SP)
             move.l  (8,A6),-(SP)
             pea     .L1
-            jsr     (sub_40856614.w,PC)
+            jsr     (NBPSetEntity.w,PC)
             move.l  A4,($1E,A3)
             move.b  ($23,A6),($1C,A3)
             move.b  ($27,A6),($1D,A3)
@@ -183,7 +183,7 @@ do_lookup:
             subq.l  #2,SP
             pea     ($38,A4)
             move.b  ($1F,A6),-(SP)
-            jsr     (sub_408564FC.w,PC)
+            jsr     (PLookupName.w,PC)
             move.w  (SP)+,D0
             movem.l (-8,A6),A3-A4
             unlk    A6
@@ -520,7 +520,7 @@ sendImageRequest:
             move.w  (8,A4),D1
             move.l  D1,D0
             moveq   #8,D1
-            jsr     (sub_40856390.w,PC)
+            jsr     (I_DIV4.w,PC)
             addq.l  #8,D0
             moveq   #0,D1
             move.w  (8,A4),D1
@@ -533,12 +533,12 @@ sendImageRequest:
 .L2:
             add.l   D0,D1
             move.w  D1,-(SP)
-            jsr     (sub_408565D0.w,PC)
+            jsr     (BuildDDPwds.w,PC)
             subq.l  #2,SP
             move.l  A3,-(SP)
             moveq   #0,D0
             move.b  D0,-(SP)
-            jsr     (sub_408564EC.w,PC)
+            jsr     (PWriteDDP.w,PC)
             move.w  (SP)+,D0
             movem.l (-$1A,A6),A3-A4
             unlk    A6
@@ -655,7 +655,7 @@ get_image:
             moveq   #0,D0
             move.w  (-$804,A6),D0
             moveq   #8,D1
-            jsr     (sub_40856390.w,PC)
+            jsr     (I_DIV4.w,PC)
             cmpi.l  #$1FF,D0
             bge.b   .L5
             move.w  (-$7FC,A6),D0
@@ -663,7 +663,7 @@ get_image:
             move.l  D0,-(SP)
             move.l  BufPtr,D0
             moveq   #4,D1
-            jsr     (sub_40856390.w,PC)
+            jsr     (I_DIV4.w,PC)
             move.l  D0,D1
             move.l  (SP)+,D0
             cmp.l   D0,D1
@@ -677,7 +677,7 @@ get_image:
             move.w  (-$7D6,A6),D0
             move.l  D0,D1
             move.l  (-$7D0,A6),D0
-            jsr     (sub_40856368.w,PC)
+            jsr     (I_MUL4.w,PC)
             move.l  D0,-(SP)
             jsr     (Glue_NewPtrSys_DRVR_50.w,PC)
             move.l  (SP)+,(-$800,A6)
@@ -699,7 +699,7 @@ get_image:
             moveq   #0,D0
             move.w  (-$804,A6),D0
             moveq   #8,D1
-            jsr     (sub_40856390.w,PC)
+            jsr     (I_DIV4.w,PC)
             addq.l  #1,D0
             cmp.l   D6,D0
             bgt.b   .L8
@@ -715,7 +715,7 @@ get_image:
             add.l   D1,D0
             moveq   #0,D1
             move.w  (-$804,A6),D1
-            jsr     (sub_40856390.w,PC)
+            jsr     (I_DIV4.w,PC)
             move.w  (-2,A6),D1
             ext.l   D1
             cmp.l   D0,D1

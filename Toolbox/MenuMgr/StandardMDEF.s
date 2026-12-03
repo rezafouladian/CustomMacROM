@@ -49,40 +49,197 @@ RsrcMDEF_0:
             lea     ($12,SP),SP
             jmp     (A0)
 .L3:
-            dc.w    $04D6,$0008,$09DA,$0AD2,$6100,$029E,$286E,$0008
-            dc.w    $3614,$4254,$246E,$0010,$2D52,$FFCC,$2D6A,$0004
-            dc.w    $FFD0,$42AE,$FFC8,$302E,$FFFE,$E240,$3D40,$FFC6
-            dc.w    $426E,$FFE0,$3003,$2053,$6100,$0960,$0C29,$001B
-            dc.w    $0001,$6606,$3D7C,$0001,$FFE0,$3838,$0A0A,$2A2E
-            dc.w    $000C,$6700,$0192,$3038,$0A0C,$B06A,$0004,$6F08
-            dc.w    $302E,$FFFE,$916A,$0004,$3038,$0A0A,$B052,$6C06
-            dc.w    $302E,$FFFE,$D152,$4267,$2F05,$2F0A,$A8AD,$4A1F
-            dc.w    $6600,$010A,$BA6A,$0002,$6D00,$015C,$BA6A,$0006
-            dc.w    $6E00,$0154,$3E2E,$FFFE,$4845,$BA52,$6C00,$00AA
-            dc.w    $D847,$B852,$6E00,$0140,$3012,$9045,$B06E,$FFC6
-            dc.w    $6E08,$2D7C,0,$000A,$FFC8,$3038,$0A0C,$B06A
-            dc.w    $0004,$6E18,$D06E,$FFFE,$B06A,$0004,$6F0E,$204A
-            dc.w    $6100,$048E,$302E,$FFFE,$916A,$0004,$3003,$6100
-            dc.w    $0298,$2078,$0B5C,$2050,$4A68,$0010,$6608,$317C
-            dc.w    $0001,$0010,$604A,$31C4,$0A0A,$42A7,$A8D8,$2C17
-            dc.w    $42A7,$A8D8,$6100,$0B0E,$3D7C,$000A,$FFE6,$6100
-            dc.w    $0B5A,$6100,$0104,$2F0A,$4267,$3F07,$2F06,$A8EF
-            dc.w    $6100,$013A,$6100,$0B22,$2F17,$A87A,$2F06,$A879
-            dc.w    $6100,$034E,$DF78,$0A0C,$2F17,$A879,$A8D9,$A8D9
-            dc.w    $4278,$0B56,$6000,$00C6,$302A,$0004,$BA40,$6D00
-            dc.w    $0096,$B078,$0A0C,$6C00,$008E,$4447,$D847,$3005
-            dc.w    $906A,$0004,$B06E,$FFC6,$6E08,$2D7C,0,$000A
-            dc.w    $FFC8,$3038,$0A0A,$B052,$6600,$FF62,$204A,$6100
-            dc.w    $040A,$302E,$FFFE,$D152,$6000,$FF52,$B852,$6F06
-            dc.w    $B86E,$000C,$6E50,$3404,$7801,$2053,$3004,$6100
-            dc.w    $07FA,$6742,$6100,$019E,$D440,$B46E,$000C,$6E04
-            dc.w    $5244,$60E6,$41F8,$09FA,$226E,$0010,$2099,$2151
-            dc.w    $0004,$3142,$0004,$9440,$3082,$2078,$0B5C,$2050
-            dc.w    $2178,$09FA,$0006,$2178,$09FE,$000A,$6100,$0178
-            dc.w    $6706,$3884,$6002,$4244,$B654,$6714,$3003,$6100
-            dc.w    $0188,$3014,$466E,$FFE4,$6100,$017E,$426E,$FFE4
-            dc.w    $2053,$4844,$3810,$4844,$21C4,$0B54,$24AE,$FFCC
-            dc.w    $256E,$FFD0,$0004,$4E75
+            dc.w    sub_40877B5E.DoDrawMsg-.L3
+            dc.w    .DoChooseMsg-.L3
+            dc.w    sub_4087808A.DoCalcMsg-.L3
+            dc.w    sub_4087808A.DoPopUpItemMsg-.L3
+.DoChooseMsg:
+            bsr.w   sub_40877998            ; GetSizes
+            movea.l (8,A6),A4
+            move.w  (A4),D3
+            clr.w   (A4)
+            movea.l ($10,A6),A2
+            move.l  (A2),(-$34,A6)
+            move.l  (4,A2),(-$30,A6)
+            clr.l   (-$38,A6)
+            move.w  (-2,A6),D0
+            asr.w   #1,D0
+            move.w  D0,(-$3A,A6)
+            clr.w   (-$20,A6)
+            move.w  D3,D0
+            movea.l (A3),A0
+            bsr.w   sub_4087808A            ; GETITEMRECORD
+            cmpi.b  #$1B,(1,A1)
+            bne.b   .NoSubMenu
+            move.w  #1,(-$20,A6)
+.NoSubMenu:
+            move.w  ($A0A).w,D4
+            move.l  ($C,A6),D5
+            beq.w   .NOITEMSEL
+            move.w  ($A0C).w,D0
+            cmp.w   (4,A2),D0
+            ble.b   .NoScroll
+            move.w  (-2,A6),D0
+            sub.w   D0,(4,A2)
+.NoScroll:
+            move.w  ($A0A).w,D0
+            cmp.w   (A2),D0
+            bge.b   .NoScroll2
+            move.w  (-2,A6),D0
+            add.w   D0,(A2)
+.NoScroll2:
+            clr.w   -(SP)
+            move.l  D5,-(SP)
+            move.l  A2,-(SP)
+            _PtInRect
+            tst.b   (SP)+
+            bne.w   .InMenu
+            cmp.w   (2,A2),D5
+            blt.w   .NOITEMSEL
+            cmp.w   (6,A2),D5
+            bgt.w   .NOITEMSEL
+            move.w  (-2,A6),D7
+            swap    D5
+            cmp.w   (A2),D5
+            bge.w   .Scroll2
+            add.w   D7,D4
+            cmp.w   (A2),D4
+            bgt.w   .NOITEMSEL
+            move.w  (A2),D0
+            sub.w   D5,D0
+            cmp.w   (-$3A,A6),D0
+            bgt.b   .ContDown
+            move.l  #$A,(-$38,A6)
+.ContDown:
+            move.w  ($A0C).w,D0
+            cmp.w   (4,A2),D0
+            bgt.b   .Scroll1
+            add.w   (-2,A6),D0
+            cmp.w   (4,A2),D0
+            ble.b   .Scroll1
+            movea.l A2,A0
+            bsr.w   sub_40877C50            ; BlitDownScrollIndic
+            move.w  (-2,A6),D0
+            sub.w   D0,(4,A2)
+.Scroll1:
+            move.w  D3,D0
+            bsr.w   sub_40877A68            ; InvertItem
+            movea.l ($B5C).w,A0
+            movea.l (A0),A0
+            tst.w   ($10,A0)
+            bne.b   .OkToScroll
+            move.w  #1,($10,A0)
+            bra.b   .DoneScroll
+.OkToScroll:
+            move.w  D4,($A0A).w
+            clr.l   -(SP)
+            _NewRgn
+            move.l  (SP),D6
+            clr.l   -(SP)
+            _NewRgn
+            bsr.w   sub_40878304            ; SaveCurrentColors
+            move.w  #$A,(-$1A,A6)
+            bsr.w   sub_4087835A            ; SetColors
+            bsr.w   RsrcMDEF_0.DoScrollWait ; DoScrollWait
+            move.l  A2,-(SP)
+            clr.w   -(SP)
+            move.w  D7,-(SP)
+            move.l  D6,-(SP)
+            _ScrollRect
+            bsr.w   RsrcMDEF_0.ChkScrollArrows; ChkScrollArrows
+            bsr.w   sub_40878338            ; ResetPreviousColors
+            move.l  (SP),-(SP)
+            _GetClip
+            move.l  D6,-(SP)
+            _SetClip
+            bsr.w   sub_40877B5E.DrawScrolledItem; DrawScrolledItem
+            add.w   D7,($A0C).w
+            move.l  (SP),-(SP)
+            _SetClip
+            _DisposRgn
+            _DisposRgn
+.DoneScroll:
+            clr.w   ($B56).w
+            bra.w   .DoChooseDone
+.Scroll2:
+            move.w  (4,A2),D0
+            cmp.w   D0,D5
+            blt.w   .NOITEMSEL
+            cmp.w   ($A0C).w,D0
+            bge.w   .NOITEMSEL
+            neg.w   D7
+            add.w   D7,D4
+            move.w  D5,D0
+            sub.w   (4,A2),D0
+            cmp.w   (-$3A,A6),D0
+            bgt.b   .ContUp
+            move.l  #$A,(-$38,A6)
+.ContUp:
+            move.w  ($A0A).w,D0
+            cmp.w   (A2),D0
+            bne.w   .Scroll1
+            movea.l A2,A0
+            bsr.w   sub_40877C7A            ; BlitUpScrollIndic
+            move.w  (-2,A6),D0
+            add.w   D0,(A2)
+            bra.w   .Scroll1
+.InMenu:
+            cmp.w   (A2),D4
+            ble.b   .DoChoose
+            cmp.w   ($C,A6),D4
+            bgt.b   .NOITEMSEL
+.DoChoose:
+            move.w  D4,D2
+            moveq   #1,D4
+.MSELOOP:
+            movea.l (A3),A0
+            move.w  D4,D0
+            bsr.w   sub_4087808A            ; GETITEMRECORD
+            beq.b   .NOITEMSEL
+            bsr.w   sub_40877A34            ; GetItemHeight
+            add.w   D0,D2
+            cmp.w   ($C,A6),D2
+            bgt.b   .GOTSEL
+            addq.w  #1,D4
+            bra.b   .MSELOOP
+.GOTSEL:
+            lea     ($9FA).w,A0
+            movea.l ($10,A6),A1
+            move.l  (A1)+,(A0)
+            move.l  (A1),(4,A0)
+            move.w  D2,(4,A0)
+            sub.w   D0,D2
+            move.w  D2,(A0)
+            movea.l ($B5C).w,A0
+            movea.l (A0),A0
+            move.l  ($9FA).w,(6,A0)
+            move.l  ($9FE).w,($A,A0)
+            bsr.w   sub_40877A46            ; GetDisabledItem
+            beq.b   .DoInverting
+            move.w  D4,(A4)
+            bra.b   .DoInverting
+.NOITEMSEL:
+            clr.w   D4
+.DoInverting:
+            cmp.w   (A4),D3
+            beq.b   .NoInvert
+            move.w  D3,D0
+            bsr.w   sub_40877A68            ; InvertItem
+            move.w  (A4),D0
+            not.w   (-$1C,A6)
+            bsr.w   sub_40877A68            ; InvertItem
+            clr.w   (-$1C,A6)
+.NoInvert:
+            movea.l (A3),A0
+            swap    D4
+            move.w  (A0),D4
+            swap    D4
+            move.l  D4,($B54).w
+.DoChooseDone:
+            move.l  (-$34,A6),(A2)
+            move.l  (-$30,A6),(4,A2)
+            rts
+.DoScrollWait:
             tst.l   (-$38,A6)
             beq.b   .L8
             move.l  D3,-(SP)
@@ -117,6 +274,7 @@ RsrcMDEF_0:
             move.l  (SP)+,D3
 .L8:
             rts
+.ChkScrollArrows:
             tst.w   D7
             bge.b   .L10
             move.w  D7,D0
@@ -340,6 +498,7 @@ sub_40877B5E:
             move.w  D6,D2
 .L1:
             rts
+.DrawScrolledItem:
             move.w  D4,D2
             moveq   #1,D4
             tst.w   D7
@@ -380,6 +539,7 @@ sub_40877B5E:
 .L7:
             clr.w   (-$1E,A6)
             rts
+.DoDrawMsg:
             bsr.w   sub_40877998
             movea.l ($10,A6),A0
             clr.w   ($A0C).w
@@ -857,6 +1017,7 @@ sub_4087808A:
             move.l  A0,(-$40,A6)
             move.l  A1,(-$44,A6)
             rts
+.DoCalcMsg:
             clr.w   -(SP)
             _TextFont
             bsr.w   sub_40877998
@@ -961,6 +1122,7 @@ sub_4087808A:
             clr.w   -(SP)
             _TextFace
             rts
+.DoPopUpItemMsg:
             bsr.w   sub_40877998
             movea.l (8,A6),A4
             move.w  (A4),D3

@@ -8,7 +8,7 @@ unsupp:
             move.b  (SP),D0
             andi.b  #$F0,D0
             cmpi.b  #$40,D0
-            bne.w   InstallFPSP.L1
+            bne.w   fpsp_fmt_error
             fmove.l #0,FPSR
             fmove.l #0,FPCR
             move.l  (-$7C,A6),D1

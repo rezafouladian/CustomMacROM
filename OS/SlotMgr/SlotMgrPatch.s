@@ -1,17 +1,15 @@
             include "Include/ROMHeader.s"
 
             EXPORT  ALLOCSLOTOVERPATCH1,ALLOCSLOTOVERPATCH2,INITJMPTBLPATCH,INITSLOTINTSPATCH,SLOTGETDRIVERPATCH,SLOTMGRPATCH
-            EXPORT  SLOTPRIMARYINITPATCH,STATLOADPATCH
+            EXPORT  SLOTPRIMARYINITPATCH,StatLoadPatch
 
+            IMPORT  JMFBPRIMARYINIT,TFBPRIMARYINIT
             IMPORT  CacheFlush,ENDGETSLOTDRVR,GOTSLOTHANDLER,INTHANDLERNOVIA2,ORIGGETSLOTDRVR,SlotIntCommon
 
             SECTION "SlotMgrPatch",CODE,ALIGN[16]
 
-; SlotMgrPatch.a: Slot Manager ROM overpatches (1K-aligned overpatch slot at $8BC00).
-; Later rolled into SlotMgr.a, SlotMgrInit.a and SlotInterrupts.a.
-
 SLOTMGRPATCH:
-SLOTEXECPATCH:
+SlotExecPatch:
             movem.l D0-D7/A0-A6,-(SP)
             bsr.l   CacheFlush
             movea.l ($14,A0),A0
@@ -19,7 +17,7 @@ SLOTEXECPATCH:
             movem.l (SP)+,D0-D7/A0-A6
             moveq   #0,D0
             rts
-STATLOADPATCH:
+StatLoadPatch:
             move.l  A3,(A0)
             bsr.l   CacheFlush
             rts
@@ -80,8 +78,10 @@ LoadTbl:
             dc.b    $9C,$8C,$00,$00,$B6,$AC,$04
             dc.b    $00
             dc.w    0
+; PrimaryInit code for the cards GetDevIndex finds (offsets from JsrTbl).
 JsrTbl:
-            dc.w    0,$C7F4,0,$B6A4
+            dc.l    TFBPRIMARYINIT-JsrTbl
+            dc.l    JMFBPRIMARYINIT-JsrTbl
 GetDevIndex:
             movem.l D3-D4/A3-A4,-(SP)
             link.w  A6,#-$38

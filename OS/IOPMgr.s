@@ -262,11 +262,36 @@ IOPMOVEDATA:
 .L1:
             movem.l (SP)+,A2-A3
             rts
-.L2:
-            dc.w    $0034,$0088,$00DC,$0008,$40C2,$007C,$0700,$323C
-            dc.w    $021F,$3481,$7001,$1680,$3481,$B013,$67FA,$1019
-            dc.w    $670A,$3499,$1699,$5300,$66FA,$60F2,$3481,$4213
-            dc.w    $46C2,$4E75
+.L2:                                    ; copy kinds
+            dc.w    CopyFromIop-.L2         ; 0: IOP to host
+            dc.w    CopyToIop-.L2           ; 1: host to IOP
+            dc.w    CompareWithIop-.L2      ; 2: compare
+            dc.w    .Patch-.L2              ; 3: patch the IOP
+.Patch:
+            move.w  SR,D2
+            ori.w   #$700,SR                ; interrupts off
+            move.w  #$21F,D1                ; patch request byte
+            move.w  D1,(A2)
+            moveq   #1,D0                   ; NewMsgSent
+            move.b  D0,(A3)                 ; request the patch
+.PatchSync:
+            move.w  D1,(A2)
+            cmp.b   (A3),D0
+            beq.b   .PatchSync              ; until the IOP accepts it
+.PatchSegLoop:
+            move.b  (A1)+,D0                ; segment size, 0 ends the list
+            beq.b   .PatchDone
+            move.w  (A1)+,(A2)              ; segment load address
+.PatchLoadLoop:
+            move.b  (A1)+,(A3)
+            subq.b  #1,D0
+            bne.b   .PatchLoadLoop
+            bra.b   .PatchSegLoop
+.PatchDone:
+            move.w  D1,(A2)
+            clr.b   (A3)                    ; MsgIdle: patching done
+            move.w  D2,SR
+            rts
 CopyFromIop:
             cmpi.w  #3,D0
             bls.b   .L6
@@ -359,6 +384,7 @@ CopyToIop:
 .L8:
             move.w  (A1),(A3)
             rts
+CompareWithIop:
             cmpi.w  #3,D0
             bls.b   .L10
             move.l  A1,D1

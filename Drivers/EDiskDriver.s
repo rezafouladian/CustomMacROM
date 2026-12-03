@@ -646,7 +646,12 @@ RAMDiskHandler:
             move.b  .decode(PC,D0.w),D0
             jmp     .decode(PC,D0.w)
 .decode:
-            dc.w    $060A,$0C20,$3600
+            dc.b    .checkInserted-.decode
+            dc.b    .checkReadOnly-.decode
+            dc.b    .enableWrites-.decode
+            dc.b    .disableWrites-.decode
+            dc.b    .eject-.decode
+            EVEN
 .checkInserted:
             moveq   #-1,D0
             rts
@@ -676,8 +681,17 @@ ROMDiskHandler:
             move.b  .decode(PC,D0.w),D0
             jmp     .decode(PC,D0.w)
 .decode:
-            dc.w    $0606,$0808,$0A00
+            dc.b    .checkInserted-.decode
+            dc.b    .checkReadOnly-.decode
+            dc.b    .enableWrites-.decode
+            dc.b    .disableWrites-.decode
+            dc.b    .eject-.decode
+            EVEN
+.checkInserted:                             ; always inserted,
+.checkReadOnly:                             ; always read-only
             moveq   #-1,D0
+.enableWrites:
+.disableWrites:
             rts
 .eject:
             clr.b   (-3,A3)

@@ -12,17 +12,50 @@
             SECTION "TextEdit",CODE,ALIGN[16]
 
 TextEdit:
-            dc.w    $2912,$360E,$3A1E,$386A,$3A88,$3A9A,$3B32,$3C40
-            dc.w    $3AB0,$3CC0,$3D46,$3B80,$3CFA,$3D14,$33CC
+            dc.w    iTEStylPaste-TextEdit
+            dc.w    iTESetStyle-TextEdit
+            dc.w    iTEReplaceStyle-TextEdit
+            dc.w    iTEGetStyle-TextEdit
+            dc.w    iGetStylHandle-TextEdit
+            dc.w    iSetStylHandle-TextEdit
+            dc.w    iGetStylScrap-TextEdit
+            dc.w    iTEStylInsert-TextEdit
+            dc.w    iTEGetPoint-TextEdit
+            dc.w    iTEGetHeight-TextEdit
+            dc.w    iTEContinuousStyle-TextEdit
+            dc.w    iSetStylScrap-TextEdit
+            dc.w    iTECustomHook-TextEdit
+            dc.w    iTENumStyles-TextEdit
+            dc.w    iTEFeatureFlag-TextEdit
 .L1:
-            dc.w    $0090,$0AB8,$0094,$0BF8,$0098,$0D26,$009C,$0D76
-            dc.w    $00A0,$0E8E,$00A4,$0F62,$00A8,$1026,$00AC,$105C
-            dc.w    $00B0,$10D6,$00B4,$10EE,$00B8,$1938,$00BC,$1F6A
-            dc.w    $00C0,$12C4,$00C4,$1446,$00C8,$1510,$00CC,$15A4
-            dc.w    $00D0,$165E,$00D4,$16CA,$00D8,$2D48,$00DC,$2D9C
-            dc.w    $00E0,$2E20,$00E4,$3020,$00E8,$308A,$00EC,$3138
-            dc.w    $00F0,$31BE,$00F4,$368A,$00F8,$3958
-            ds.b    4
+            dc.w    $90,xDoErase-.L1
+            dc.w    $94,xCaretDisplay-.L1
+            dc.w    $98,xGetLRPosition-.L1
+            dc.w    $9C,xGetRLPosition-.L1
+            dc.w    $A0,xOnLineEnd-.L1
+            dc.w    $A4,xCaretInsideRun-.L1
+            dc.w    $A8,xSetDirection-.L1
+            dc.w    $AC,xGetDirection-.L1
+            dc.w    $B0,xGetStylesInOrder-.L1
+            dc.w    $B4,xteGetFormatOrder-.L1
+            dc.w    $B8,XGETWIDTH-.L1
+            dc.w    $BC,xGetCurScript-.L1
+            dc.w    $C0,xOnSameLine-.L1
+            dc.w    $C4,xMeasureWidth-.L1
+            dc.w    $C8,xMeasureWholeRun-.L1
+            dc.w    $CC,xHiliteLineEnds-.L1
+            dc.w    $D0,xInvrtRectangle-.L1
+            dc.w    $D4,xPixelWidths-.L1
+            dc.w    $D8,xTEBufferText-.L1
+            dc.w    $DC,xDumpBuffer-.L1
+            dc.w    $E0,xCursorMovement-.L1
+            dc.w    $E4,xTestRunDirection-.L1
+            dc.w    $E8,xBufferChar-.L1
+            dc.w    $EC,xSetFont2Keyboard-.L1
+            dc.w    $F0,xSetKeyboard2Font-.L1
+            dc.w    $F4,xStyleGuts-.L1
+            dc.w    $F8,xConcatRuns-.L1
+            dc.w    0,0
 TEGlobalInit:
             movem.l A2-A3,-(SP)
             lea     TextEdit.L1,A0
@@ -1276,6 +1309,7 @@ sub_40822C1A:
             movea.l ExpandMem,A1
             movea.l ($98,A1),A1
             jmp     (A1)
+xGetLRPosition:
             move.l  A0,-(SP)
             movea.l ($3E,A3),A1
             movea.l (A1),A1
@@ -1420,6 +1454,7 @@ OnLineEnd:
             movea.l ExpandMem,A1
             movea.l ($A0,A1),A1
             jmp     (A1)
+xOnLineEnd:
             bsr.w   GetDirection
             cmp.b   TESysJust,D1
             bne.b   .L2
@@ -1489,6 +1524,7 @@ sub_40822E56:
             movea.l ExpandMem,A1
             movea.l ($A4,A1),A1
             jmp     (A1)
+xCaretInsideRun:
             st      (-6,A6)
             move.w  #$FFFF,D2
             swap    D2
@@ -1569,6 +1605,7 @@ SetDirection:
             movea.l ExpandMem,A0
             movea.l ($A8,A0),A0
             jmp     (A0)
+xSetDirection:
             subq.w  #6,SP
             move.w  D1,-(SP)
             move.l  #$82020006,-(SP)
@@ -1588,6 +1625,7 @@ GetDirection:
             movea.l ExpandMem,A1
             movea.l ($AC,A1),A1
             jmp     (A1)
+xGetDirection:
             movem.l D0/A0,-(SP)
             tst.w   ($50,A3)
             bpl.b   .L1
@@ -1633,6 +1671,7 @@ GetStylesInOrder:
             movea.l ExpandMem,A0
             movea.l ($B0,A0),A0
             jmp     (A0)
+xGetStylesInOrder:
             bsr.b   sub_40822FE2
             bsr.w   GetNextDisplayStyle
             addq.w  #1,(-8,A6)
@@ -1941,6 +1980,7 @@ sub_4082333A:
             movea.l ExpandMem,A1
             movea.l ($C4,A1),A1
             jmp     (A1)
+xMeasureWidth:
             move.w  (-$26,A6),D0
             cmp.w   (-$58,A6),D0
             beq.b   .L1
@@ -2013,6 +2053,7 @@ MeasureWholeRun:
             movea.l ExpandMem,A1
             movea.l ($C8,A1),A1
             jmp     (A1)
+xMeasureWholeRun:
             movem.l D2/A0/A4,-(SP)
             movea.l A0,A1
             movea.l ($3E,A3),A0
@@ -2067,6 +2108,7 @@ sub_40823498:
             movea.l ExpandMem,A1
             movea.l ($CC,A1),A1
             jmp     (A1)
+xHiliteLineEnds:
             cmp.w   (A2),D0
             bhi.b   .L2
             cmp.w   (A2),D1
@@ -2149,6 +2191,7 @@ sub_40823552:
             movea.l ExpandMem,A4
             movea.l ($D0,A4),A4
             jmp     (A4)
+xInvrtRectangle:
             move.w  D2,-(SP)
             movem.l D0-D1/A0-A1,-(SP)
             move.w  D5,-(SP)
@@ -2193,6 +2236,7 @@ sub_408235BE:
             movea.l ExpandMem,A1
             movea.l ($D4,A1),A1
             jmp     (A1)
+xPixelWidths:
             movem.l D0-D4/A0-A2/A4,-(SP)
             movea.l ExpandMem,A4
             move.l  D2,($3A,A4)
@@ -3113,6 +3157,7 @@ sub_40823E5E:
             movea.l ExpandMem,A0
             movea.l ($BC,A0),A0
             jmp     (A0)
+xGetCurScript:
             link.w  A6,#-6
             movem.l D2-D7/A2/A4-A5,-(SP)
             bsr.w   GetCurStyle
@@ -4064,6 +4109,7 @@ DoPaste:
             _HUnlock
 .L3:
             rts
+iTEStylPaste:
             moveq   #1,D7
             bsr.b   DoPaste
             moveq   #6,D0
@@ -4844,6 +4890,7 @@ sub_40824F14:
             movea.l ExpandMem,A1
             movea.l ($E4,A1),A1
             jmp     (A1)
+xTestRunDirection:
             movem.w D1-D2,-(SP)
             move.w  D1,(-8,A6)
             bsr.w   GetNextDisplayStyle
@@ -4893,6 +4940,7 @@ sub_40824F7E:
             movea.l ExpandMem,A0
             movea.l ($E8,A0),A0
             jmp     (A0)
+xBufferChar:
             movea.l ExpandMem,A0
             lea     ($52,A0),A0
             tst.w   (A0)
@@ -5510,6 +5558,7 @@ StyleGuts:
             movea.l ExpandMem,A0
             movea.l ($F4,A0),A0
             jmp     (A0)
+xStyleGuts:
             tst.w   D7
             beq.w   .L16
             bsr.w   SelSort
@@ -5685,6 +5734,7 @@ GetOneStyle:
             move.w  (2,A0),D0
             bsr.w   GetStyle
             rts
+iTEGetStyle:
             tst.w   ($50,A3)
             bpl.b   .L1
             move.l  (A2)+,-(SP)
@@ -5786,6 +5836,7 @@ sub_4082584C:
             movea.l ExpandMem,A0
             movea.l ($F8,A0),A0
             jmp     (A0)
+xConcatRuns:
             tst.w   ($50,A3)
             bpl.b   .L2
             move.l  A2,-(SP)
@@ -5852,6 +5903,7 @@ CheckMatch:
             moveq   #0,D0
 .L5:
             rts
+iTEReplaceStyle:
             tst.w   ($50,A3)
             bpl.b   .L7
             move.w  (A2)+,D0
@@ -5890,6 +5942,7 @@ TEGetOffset:
             move.w  D6,(A2)
             move.l  (SP)+,($1C,A3)
             bra.w   TEScroll.L1
+iGetStylHandle:
             clr.l   (A2)
             tst.w   ($50,A3)
             bpl.b   .L1
@@ -5897,6 +5950,7 @@ TEGetOffset:
 .L1:
             moveq   #6,D0
             bra.w   TECalText.L3
+iSetStylHandle:
             tst.w   ($50,A3)
             bpl.b   .L2
             movea.l ($4A,A3),A0
@@ -5905,6 +5959,7 @@ TEGetOffset:
 .L2:
             moveq   #$A,D0
             bra.w   TECalText.L3
+iTEGetPoint:
             move.w  (A2)+,D0
             move.l  A2,-(SP)
             move.w  D0,-(SP)
@@ -5952,6 +6007,7 @@ TEGetOffset:
             move.w  D0,(A2)
             moveq   #8,D0
             bra.w   TECalText.L3
+iGetStylScrap:
             clr.l   (A2)
             tst.w   ($50,A3)
             bpl.b   sub_40825A4C.L1
@@ -5982,6 +6038,7 @@ sub_40825A4C:
 .L1:
             moveq   #6,D0
             bra.w   TECalText.L3
+iSetStylScrap:
             tst.w   ($50,A3)
             bpl.w   .L12
             move.w  (A2)+,D5
@@ -6063,6 +6120,7 @@ sub_40825A4C:
 .L12:
             moveq   #$14,D0
             bra.w   TECalText.L3
+iTEStylInsert:
             bsr.w   HideCaret
             bsr.w   HiLite
             move.l  (A2)+,D0
@@ -6111,6 +6169,7 @@ sub_40825A4C:
             bsr.w   HiLite
             moveq   #$12,D0
             bra.w   TECalText.L3
+iTEGetHeight:
             movem.l (A2)+,D0-D1
             cmp.l   D0,D1
             bcc.b   .L16
@@ -6142,6 +6201,7 @@ sub_40825A4C:
             move.l  D0,(A2)
             moveq   #$E,D0
             bra.w   TECalText.L3
+iTECustomHook:
             movea.l (A2)+,A1
             move.w  (A2),D0
             lsl.w   #2,D0
@@ -6153,6 +6213,7 @@ sub_40825A4C:
             move.l  D0,(A1)
             moveq   #$C,D0
             bra.w   TECalText.L3
+iTENumStyles:
             move.l  (A2)+,D1
             move.l  (A2)+,D0
             cmp.l   D0,D1
@@ -6178,6 +6239,7 @@ sub_40825A4C:
             move.l  D0,(A2)
             moveq   #$E,D0
             bra.w   TECalText.L3
+iTEContinuousStyle:
             tst.w   ($50,A3)
             bmi.b   .L27
             movea.l (A2),A0
