@@ -221,6 +221,11 @@ RevMod3Pat:
             dc.l    $6DB6DB6D
             dc.l    $B6DB6DB6
             dc.l    $DB6DB6DB
+; RomTest
+;
+; Run a ROM test on individual ROMs
+;
+; Outputs:  D6      Failed rom indicator bit
 RomTest:
             BigLea  BaseOfROM,A0
             lea     ($30,A0),A1
@@ -284,6 +289,9 @@ StartUpROMTest:
             move.w  #$FFFF,D6
 .L2:
             RTS6
+; ExtRAMTest
+;
+; Test RAM using a march pattern
 ExtRAMTest:
             moveq   #0,D0
             moveq   #-1,D1
