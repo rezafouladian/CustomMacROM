@@ -2,13 +2,13 @@
 
             EXPORT  BadDisk_L1,BaseOfROM,Critical,ROMVersion,StBoot
 
-            IMPORT  CritErr,DispTable,ForeignOS,GOOFYDoEject,ResetEntry,RomRsrcHead
+            IMPORT  CritErr,DispTable,GOOFYDoEject,RomRsrcHead,InitDispatcher,EMT1010,BadTrap,StartSDeclMgr,InitMemVect,SwitchMMU
             IMPORT  StartBoot
 
             SECTION "Header",CODE[$40800000]
 
 BaseOfROM:
-            dc.l    0                               ; Checksum (computed by build/build.sh)
+            dc.l    0                               ; Checksum
 StartPC:
             dc.l    ResetEntry-BaseOfROM
 ROMVersion:
@@ -32,5 +32,19 @@ DispOff:
             dc.l    DispTable-BaseOfROM
 Critical:
             jmp     CritErr(PC)
+ResetEntry:
+            jmp     StartBoot(PC)
+RomLoc:
+            dc.b    $0
+            dc.b    $0
+            dc.l    0,0,0,0                         ; Byte lane checksums
+            dc.l    1024*1024                       ; Size of ROM
+ForeignOS:
+            dc.l    InitDispatcher-BaseOfROM
+            dc.l    EMT1010-BaseOfROM
+            dc.l    BadTrap-BaseOfROM
+            dc.l    StartSDeclMgr-BaseOfROM
+            dc.l    InitMemVect-BaseOfROM
+            dc.l    SwitchMMU-BaseOfROM
 
             EVEN

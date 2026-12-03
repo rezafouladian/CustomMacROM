@@ -18,31 +18,92 @@
             IMPORT  MMHPrologue,MMMMPrologue,MMNoErrEpilogue,MMNoPrologue,MMPPrologue,MMPrologue
             IMPORT  MMRHPrologue,ReleaseMP,StdGZ,a24AllocBk,a24EH,a24FreeBk
             IMPORT  a24GetSize,a24MakeBkF,a24PurgeHeap,a32EH,a32FreeBk,a32MakeBkF
-            IMPORT  a32PurgeHeap
+            IMPORT  a32PurgeHeap,BaseOfROM
 
             SECTION "MemoryMgr",CODE,ALIGN[16]
 
 Heap:
-            dc.w    0,$CD06,0,$CD2C,0,$CD5E,0,$CD5E
-            dc.w    0,$CF14,0,$CFBA,0,$D074,0,$D074
-            dc.w    0,$D086,0,$D086,0,$D0B4,0,$D0E6
-            dc.w    0,$D164,0,$D16A,0,$D0B8,0,$D0EA
-            dc.w    0,$D126,0,$D13C,0,$D180,0,$D180
-            dc.w    0,$D196,0,$D1B2,0,$D1DE,0,$D20A
-            dc.w    0,$D24A,0,$D24A,0,$D260,0,$D294
-            dc.w    0,$D2CA,0,$D2CA,0,$D2E8,0,$D320
-            dc.w    0,$D36C,0,$D384,0,$D3AC,0,$D3BA
-            dc.w    0,$D3D8,0,$D3DE,0,$D3F0,0,$D3F6
-            dc.w    0,$D408,0,$D408,0,$D454,0,$D464
-            dc.w    0,$D42E,0,$D436,0,$D490,0,$D496
-            dc.w    0,$D4C0,0,$D4C8,0,$D4DC,0,$D4E4
-            dc.w    0,$D4FE,0,$D4FE,0,$D510,0,$D53A
-            dc.w    0,$D580,0,$D58C,0,$D5A6,0,$D5E4
-            dc.w    0,$D634,0,$D640,0,$D65A,0,$D666
-            dc.w    0,$D67C,0,$D684,0,$D69A,0,$D6A2
-            dc.w    0,$D6C2,0,$D6CA,0,$D6E0,0,$D6E8
-            dc.w    0,$D6FE,0,$D706,0,$D724,0,$D72A
-            dc.w    0,$D740,0,$D752,0,$D77E,0,$D8DE
+MMTrapTable:
+            dc.l    v24SetApplBase-BaseOfROM
+            dc.l    v32SetApplBase-BaseOfROM
+            dc.l    vInitApplZone-BaseOfROM
+            dc.l    vInitApplZone-BaseOfROM
+            dc.l    v24InitZone-BaseOfROM
+            dc.l    v32InitZone-BaseOfROM
+            dc.l    vGetZone-BaseOfROM
+            dc.l    vGetZone-BaseOfROM
+            dc.l    vSetZone-BaseOfROM
+            dc.l    vSetZone-BaseOfROM
+            dc.l    v24MaxBlock-BaseOfROM
+            dc.l    v32MaxBlock-BaseOfROM
+            dc.l    v24PurgeSpace-BaseOfROM
+            dc.l    v32PurgeSpace-BaseOfROM
+            dc.l    v24CompactMem-BaseOfROM
+            dc.l    v32CompactMem-BaseOfROM
+            dc.l    v24PurgeMem-BaseOfROM
+            dc.l    v32PurgeMem-BaseOfROM
+            dc.l    vFreeMem-BaseOfROM
+            dc.l    vFreeMem-BaseOfROM
+            dc.l    v24ResrvMem-BaseOfROM
+            dc.l    v32ResrvMem-BaseOfROM
+            dc.l    v24MaxMem-BaseOfROM
+            dc.l    v32MaxMem-BaseOfROM
+            dc.l    vSetGrowZone-BaseOfROM
+            dc.l    vSetGrowZone-BaseOfROM
+            dc.l    v24SetApplLimit-BaseOfROM
+            dc.l    v32SetApplLimit-BaseOfROM
+            dc.l    vStackSpace-BaseOfROM
+            dc.l    vStackSpace-BaseOfROM
+            dc.l    v24MaxApplZone-BaseOfROM
+            dc.l    v32MaxApplZone-BaseOfROM
+            dc.l    v24NewPtr-BaseOfROM
+            dc.l    v32NewPtr-BaseOfROM
+            dc.l    v24DisposePtr-BaseOfROM
+            dc.l    v32DisposePtr-BaseOfROM
+            dc.l    v24GetPtrSize-BaseOfROM
+            dc.l    v32GetPtrSize-BaseOfROM
+            dc.l    v24SetPtrSize-BaseOfROM
+            dc.l    v32SetPtrSize-BaseOfROM
+            dc.l    vPtrZone-BaseOfROM
+            dc.l    vPtrZone-BaseOfROM
+            dc.l    v24NwHandle-BaseOfROM
+            dc.l    v32NwHandle-BaseOfROM
+            dc.l    v24NewEmptyHandle-BaseOfROM
+            dc.l    v32NewEmptyHandle-BaseOfROM
+            dc.l    v24DsposeHandle-BaseOfROM
+            dc.l    v32DsposeHandle-BaseOfROM
+            dc.l    v24GetHandleSize-BaseOfROM
+            dc.l    v32GetHandleSize-BaseOfROM
+            dc.l    v24SetHandleSize-BaseOfROM
+            dc.l    v32SetHandleSize-BaseOfROM
+            dc.l    vHandleZone-BaseOfROM
+            dc.l    vHandleZone-BaseOfROM
+            dc.l    v24RecoverHandle-BaseOfROM
+            dc.l    v32RecoverHandle-BaseOfROM
+            dc.l    v24EmptyHandle-BaseOfROM
+            dc.l    v32EmptyHandle-BaseOfROM
+            dc.l    v24ReAllocHandle-BaseOfROM
+            dc.l    v32ReAllocHandle-BaseOfROM
+            dc.l    v24Hlock-BaseOfROM
+            dc.l    v32Hlock-BaseOfROM
+            dc.l    v24HUnlock-BaseOfROM
+            dc.l    v32HUnlock-BaseOfROM
+            dc.l    v24HPurge-BaseOfROM
+            dc.l    v32HPurge-BaseOfROM
+            dc.l    v24HNoPurge-BaseOfROM
+            dc.l    v32HNoPurge-BaseOfROM
+            dc.l    v24HRSRC-BaseOfROM
+            dc.l    v32HRSRC-BaseOfROM
+            dc.l    v24HNoRSRC-BaseOfROM
+            dc.l    v32HNoRSRC-BaseOfROM
+            dc.l    v24HGetFlags-BaseOfROM
+            dc.l    v32HGetFlags-BaseOfROM
+            dc.l    v24HSetFlags-BaseOfROM
+            dc.l    v32HSetFlags-BaseOfROM
+            dc.l    v24MoreMasters-BaseOfROM
+            dc.l    v32MoreMasters-BaseOfROM
+            dc.l    v24MoveHHi-BaseOfROM
+            dc.l    v32MoveHHi-BaseOfROM
 InitMemVect:
             movem.l D0-D1/A0-A2,-(SP)
             lea     MMFlags,A0
@@ -57,7 +118,7 @@ InitMemVect:
             bclr    #1,($B73).w
 .L2:
             move.l  ROMBase,D0
-            lea     Heap,A0
+            lea     MMTrapTable,A0
             lea     ($1E00).w,A1
             lea     ($1F00).w,A2
             moveq   #$27,D1
@@ -92,6 +153,7 @@ SetApplBase:
             clr.l   -(SP)
             move.l  ($1EE0).w,-(SP)
             rts
+v24SetApplBase:
             movem.l D3/A2-A6,-(SP)
             movea.l SysZone,A6
             move.l  A0,D0
@@ -105,6 +167,7 @@ SetApplBase:
             bsr.b   sub_4080CD84
             movem.l (SP)+,D3/A2-A6
             rts
+v32SetApplBase:
             movem.l D3/A2-A6,-(SP)
             movea.l SysZone,A6
             move.l  A0,D0
@@ -122,6 +185,7 @@ InitApplZone:
             move.l  #4,-(SP)
             move.l  ($1EE0).w,-(SP)
             rts
+vInitApplZone:
             movea.l ExpandMem,A0
             lea     ($18,A0),A0
             moveq   #3,D0
@@ -294,6 +358,7 @@ InitZone:
             move.l  #8,-(SP)
             move.l  ($1EE0).w,-(SP)
             rts
+v24InitZone:
             movem.l A2-A3/A6,-(SP)
             movea.l A0,A1
             movea.l (A1)+,A6
@@ -358,6 +423,7 @@ InitZone:
             moveq   #0,D0
             move.w  D0,MemErr
             rts
+v32InitZone:
             movem.l A2-A3/A6,-(SP)
             movea.l A0,A1
             movea.l (A1)+,A6
@@ -431,14 +497,16 @@ GetZone:
             move.l  #$C,-(SP)
             move.l  ($1EE0).w,-(SP)
             rts
+vGetZone:
             movea.l TheZone,A0
-            bra.b   InitZone.L7
+            bra.b   v32InitZone.L7
 SetZone:
             move.l  #$10,-(SP)
             move.l  ($1EE0).w,-(SP)
             rts
+vSetZone:
             move.l  A0,TheZone
-            bra.b   InitZone.L7
+            bra.b   v32InitZone.L7
 MaxBlock:
             pea     sub_4080D0A0
             move.l  RealMemTop,D0
@@ -455,8 +523,10 @@ CompactMem:
             move.l  #$1C,-(SP)
             move.l  ($1EE8).w,-(SP)
             rts
+v24MaxBlock:
             moveq   #1,D1
-            bra.b   .L1
+            bra.b   v24CompactMem.L1
+v24CompactMem:
             moveq   #0,D1
 .L1:
             bsr.w   A24ACTUALS
@@ -471,13 +541,15 @@ CompactMem:
 .L3:
             bsr.l   V24CMGUTSPATCH
             move.l  D1,D0
-            beq.w   PurgeMem.L4
+            beq.w   v24PurgeMem.L4
             subq.l  #8,D0
             move.l  A0,D1
-            beq.b   PurgeMem.L4
-            bra.b   PurgeMem.L3
+            beq.b   v24PurgeMem.L4
+            bra.b   v24PurgeMem.L3
+v32MaxBlock:
             moveq   #1,D1
-            bra.b   .L4
+            bra.b   v32CompactMem.L4
+v32CompactMem:
             moveq   #0,D1
 .L4:
             bsr.w   A32ACTUALS
@@ -492,15 +564,16 @@ CompactMem:
 .L6:
             bsr.l   V32CMGUTSPATCH
             move.l  D1,D0
-            beq.b   PurgeMem.L8
+            beq.b   v32PurgeMem.L8
             subi.l  #$C,D0
             move.l  A0,D1
-            beq.b   PurgeMem.L8
-            bra.b   PurgeMem.L7
+            beq.b   v32PurgeMem.L8
+            bra.b   v32PurgeMem.L7
 PurgeMem:
             move.l  #$20,-(SP)
             move.l  ($1EE8).w,-(SP)
             rts
+v24PurgeMem:
             bsr.w   A24ACTUALS
             bsr.w   a24PurgeHeap
 .L1:
@@ -513,7 +586,8 @@ PurgeMem:
 .L3:
             addq.l  #8,A0
 .L4:
-            bra.b   .L8
+            bra.b   v32PurgeMem.L8
+v32PurgeMem:
             bsr.w   A32ACTUALS
             bsr.w   a32PurgeHeap
 .L5:
@@ -532,8 +606,10 @@ PurgeSpace:
             move.l  #$18,-(SP)
             move.l  ($1EE8).w,-(SP)
             rts
+v24PurgeSpace:
             bsr.w   A24TOTEPURGEABLES
-            bra.b   .L1
+            bra.b   v32PurgeSpace.L1
+v32PurgeSpace:
             bsr.w   A32TOTEPURGEABLES
 .L1:
             move.l  vMMEpilogue,-(SP)
@@ -542,6 +618,7 @@ FreeMem:
             move.l  #$24,-(SP)
             move.l  ($1EE8).w,-(SP)
             rts
+vFreeMem:
             move.l  ($C,A6),D0
             move.l  vMMEpilogue,-(SP)
             rts
@@ -549,6 +626,7 @@ ResrvMem:
             move.l  #$28,-(SP)
             move.l  ($1EE8).w,-(SP)
             rts
+v24ResrvMem:
             tst.l   (8,A6)
             bne.b   .L1
             move.w  ($14,A6),D2
@@ -559,7 +637,8 @@ ResrvMem:
 .L1:
             bsr.w   A24MAKEPTRSPC
             movea.l A2,A0
-            bra.w   PurgeMem.L1
+            bra.w   v24PurgeMem.L1
+v32ResrvMem:
             tst.l   (8,A6)
             bne.b   .L2
             move.w  ($14,A6),D2
@@ -570,11 +649,12 @@ ResrvMem:
 .L2:
             bsr.w   A32MAKEPTRSPC
             movea.l A2,A0
-            bra.w   PurgeMem.L5
+            bra.w   v32PurgeMem.L5
 MaxMem:
             move.l  #$2C,-(SP)
             move.l  ($1EE8).w,-(SP)
             rts
+v24MaxMem:
             move.l  RealMemTop,D0
             bsr.l   V24MAXMEMPATCH
             move.l  D1,D0
@@ -590,7 +670,8 @@ MaxMem:
             sub.l   HeapEnd,D1
             movea.l D1,A0
 .L2:
-            bra.b   .L4
+            bra.b   v32MaxMem.L4
+v32MaxMem:
             move.l  RealMemTop,D0
             bsr.l   V32MAXMEMPATCH
             move.l  D1,D0
@@ -612,13 +693,15 @@ SetGrowZone:
             move.l  #$30,-(SP)
             move.l  ($1EE0).w,-(SP)
             rts
+vSetGrowZone:
             movea.l TheZone,A1
             move.l  A0,($10,A1)
-            bra.b   SetApplLimit.L2
+            bra.b   v24SetApplLimit.L2
 SetApplLimit:
             move.l  #$34,-(SP)
             move.l  ($1EE0).w,-(SP)
             rts
+v24SetApplLimit:
             move.l  A0,D0
             and.l   Lo3Bytes,D0
             movea.l D0,A0
@@ -641,6 +724,7 @@ SetApplLimit:
 .L3:
             move.w  D0,MemErr
             rts
+v32SetApplLimit:
             move.l  A0,D0
             move.l  SP,D1
             sub.l   DefltStack,D1
@@ -663,6 +747,7 @@ StackSpace:
             move.l  #$38,-(SP)
             move.l  ($1EE0).w,-(SP)
             rts
+vStackSpace:
             moveq   #$14,D0
             add.l   SP,D0
             andi.w  #$FFFC,D0
@@ -673,6 +758,7 @@ MaxApplZone:
             move.l  #$3C,-(SP)
             move.l  ($1EE0).w,-(SP)
             rts
+v24MaxApplZone:
             move.l  ApplLimit,D0
             bsr.l   V24MAXAPPLPATCH
             lea     HeapEnd,A1
@@ -693,7 +779,8 @@ MaxApplZone:
             move.l  D2,(A0)
             add.l   D0,($C,A1)
 .L2:
-            bra.w   SetApplLimit.L2
+            bra.w   v24SetApplLimit.L2
+v32MaxApplZone:
             move.l  ApplLimit,D0
             bsr.l   V32MAXAPPLPATCH
             lea     HeapEnd,A1
@@ -716,11 +803,12 @@ MaxApplZone:
             move.l  D2,(4,A0)
             add.l   D0,($C,A1)
 .L4:
-            bra.w   SetApplLimit.L2
+            bra.w   v24SetApplLimit.L2
 NewPtr:
             move.l  #$40,-(SP)
             move.l  ($1EE8).w,-(SP)
             rts
+v24NewPtr:
             suba.l  A1,A1
             bsr.w   A24MAKEPTRSPC
             bsr.w   a24AllocBk
@@ -728,10 +816,11 @@ NewPtr:
             bsr.w   CheckClear
             moveq   #0,D0
 .L1:
-            bra.b   .L4
+            bra.b   v32NewPtr.L4
 .L2:
             moveq   #-$6C,D0
             bra.b   .L1
+v32NewPtr:
             suba.l  A1,A1
             bsr.w   A32MAKEPTRSPC
             bsr.w   A32ALLOCBK
@@ -744,46 +833,53 @@ NewPtr:
             rts
 sub_4080D39C:
             moveq   #-$6C,D0
-            bra.b   NewPtr.L4
+            bra.b   v32NewPtr.L4
 DisposePtr:
             move.l  #$44,-(SP)
             move.l  ($1EE4).w,-(SP)
             rts
+v24DisposePtr:
 DisposeTail24:
             btst    #0,($16,A6)
-            bne.b   .L1
+            bne.b   DisposeSkip
             bsr.w   a24FreeBk
-            bra.b   NewPtr.L3
-.L2:
+            bra.b   v32NewPtr.L3
+v32DisposePtr:
+DisposeTail32:
             btst    #0,($16,A6)
-            bne.b   .L1
+            bne.b   DisposeSkip
             bsr.w   a32FreeBk
-            bra.b   NewPtr.L3
-.L1:
+            bra.b   v32NewPtr.L3
+DisposeSkip:
             moveq   #-$63,D0
-            bra.b   NewPtr.L4
+            bra.b   v32NewPtr.L4
 GetPtrSize:
             move.l  #$48,-(SP)
             move.l  ($1EE4).w,-(SP)
             rts
+v24GetPtrSize:
             bsr.w   a24GetSize
-            bra.b   NewPtr.L4
+            bra.b   v32NewPtr.L4
+v32GetPtrSize:
             bsr.w   A32GETSIZE
-            bra.b   NewPtr.L4
+            bra.b   v32NewPtr.L4
 SetPtrSize:
             move.l  #$4C,-(SP)
             move.l  ($1EE4).w,-(SP)
             rts
+v24SetPtrSize:
             bsr.w   A24SETSIZE
-            bra.b   NewPtr.L4
+            bra.b   v32NewPtr.L4
+v32SetPtrSize:
             bsr.w   A32SETSIZE
-            bra.b   NewPtr.L4
+            bra.b   v32NewPtr.L4
 PtrZone:
             move.l  #$50,-(SP)
             move.l  ($1EE4).w,-(SP)
             rts
+vPtrZone:
             movea.l A6,A0
-            bra.b   NewPtr.L3
+            bra.b   v32NewPtr.L3
 CheckClear:
             btst    #9,D1
             beq.b   .L2
@@ -801,11 +897,13 @@ NewEmptyHandle:
             move.l  #$58,-(SP)
             move.l  ($1EE8).w,-(SP)
             rts
+v24NewEmptyHandle:
             bsr.w   A24NEXTMASTER
-            beq.b   NwHandle.L2
-            bra.b   .L1
+            beq.b   v32NwHandle.L2
+            bra.b   v32NewEmptyHandle.L1
+v32NewEmptyHandle:
             bsr.w   A32NEXTMASTER
-            beq.b   NwHandle.L2
+            beq.b   v32NwHandle.L2
 .L1:
             movea.l A1,A0
             clr.l   (A0)
@@ -816,18 +914,20 @@ NwHandle:
             move.l  #$54,-(SP)
             move.l  ($1EE8).w,-(SP)
             rts
+v24NwHandle:
             bsr.w   A24NEXTMASTER
             bne.b   .L1
-            bra.b   .L2
+            bra.b   v32NwHandle.L2
 .L1:
             bsr.w   a24AllocBk
-            beq.b   .L7
-            bra.b   .L4
+            beq.b   v32NwHandle.L7
+            bra.b   v32NwHandle.L4
+v32NwHandle:
             bsr.w   A32NEXTMASTER
             bne.b   .L3
 .L2:
             moveq   #-$6C,D0
-            bra.b   DsposeHandle.L3
+            bra.b   v32DsposeHandle.L3
 .L3:
             bsr.w   A32ALLOCBK
             beq.b   .L7
@@ -841,14 +941,16 @@ NwHandle:
             rts
 .L7:
             moveq   #-$6C,D0
-            bra.b   DsposeHandle.L2
+            bra.b   v32DsposeHandle.L2
 DsposeHandle:
             move.l  #$5C,-(SP)
             move.l  ($1EEC).w,-(SP)
             rts
+v24DsposeHandle:
             bne.w   DisposeTail24
-            bra.b   .L1
-            bne.w   DisposeTail24.L2
+            bra.b   v32DsposeHandle.L1
+v32DsposeHandle:
+            bne.w   v32DisposePtr
 .L1:
             move.l  A1,D0
             beq.b   .L3
@@ -859,27 +961,31 @@ DsposeHandle:
             bsr.w   ReleaseMP
 .L3:
             suba.l  A0,A0
-            bra.b   NwHandle.L6
+            bra.b   v32NwHandle.L6
 .L4:
             clr.l   (A1)
-            bra.b   NwHandle.L5
+            bra.b   v32NwHandle.L5
 GetHandleSize:
             move.l  #$60,-(SP)
             move.l  ($1EEC).w,-(SP)
             rts
-            beq.b   SetHandleSize.L1
+v24GetHandleSize:
+            beq.b   v32SetHandleSize.L1
             bsr.w   a24GetSize
-            bra.b   SetHandleSize.L2
-            beq.b   SetHandleSize.L1
+            bra.b   v32SetHandleSize.L2
+v32GetHandleSize:
+            beq.b   v32SetHandleSize.L1
             bsr.w   A32GETSIZE
-            bra.b   SetHandleSize.L2
+            bra.b   v32SetHandleSize.L2
 SetHandleSize:
             move.l  #$64,-(SP)
             move.l  ($1EEC).w,-(SP)
             rts
-            beq.b   .L1
+v24SetHandleSize:
+            beq.b   v32SetHandleSize.L1
             bsr.w   A24SETSIZE
-            bra.b   .L2
+            bra.b   v32SetHandleSize.L2
+v32SetHandleSize:
             bne.b   .L3
 .L1:
             moveq   #-$6D,D0
@@ -888,17 +994,19 @@ SetHandleSize:
             bsr.w   A32SETSIZE
 .L2:
             movea.l A1,A0
-            bra.b   NwHandle.L6
+            bra.b   v32NwHandle.L6
 HandleZone:
             move.l  #$68,-(SP)
             move.l  ($1EEC).w,-(SP)
             rts
+vHandleZone:
             movea.l A6,A0
-            bra.w   NwHandle.L5
+            bra.w   v32NwHandle.L5
 RecoverHandle:
             move.l  #$6C,-(SP)
             move.l  vMMRHPrologue,-(SP)
             rts
+v24RecoverHandle:
             movea.l BusErrVct,A2
             lea     sub_4080D566,A3
             move.l  A3,BusErrVct
@@ -913,7 +1021,8 @@ RecoverHandle:
             beq.b   .L1
             moveq   #-$73,D2
 .L1:
-            bra.b   .L2
+            bra.b   v32RecoverHandle.L2
+v32RecoverHandle:
             movea.l BusErrVct,A2
             lea     sub_4080D566,A3
             move.l  A3,BusErrVct
@@ -938,28 +1047,31 @@ EmptyHandle:
             move.l  #$70,-(SP)
             move.l  ($1EEC).w,-(SP)
             rts
+v24EmptyHandle:
             bne.b   .L1
             moveq   #0,D0
-            bra.b   .L3
+            bra.b   v32EmptyHandle.L3
 .L1:
             bsr.w   a24EH
-            bra.b   .L3
+            bra.b   v32EmptyHandle.L3
+v32EmptyHandle:
             bne.b   .L2
             moveq   #0,D0
             bra.b   .L3
 .L2:
             bsr.w   a32EH
 .L3:
-            bra.w   SetHandleSize.L2
+            bra.w   v32SetHandleSize.L2
 ReAllocHandle:
             move.l  #$74,-(SP)
             move.l  ($1EEC).w,-(SP)
             rts
+v24ReAllocHandle:
             beq.b   .L1
             btst    #0,($16,A6)
             bne.b   .L2
             bsr.w   a24EH
-            bne.w   SetHandleSize.L2
+            bne.w   v32SetHandleSize.L2
             move.l  D2,D0
 .L1:
             move.l  A1,GZRootHnd
@@ -967,20 +1079,21 @@ ReAllocHandle:
             bsr.w   a24AllocBk
             bsr.w   ClearGZStuff
             move.l  A0,D2
-            bne.w   NwHandle.L4
+            bne.w   v32NwHandle.L4
             moveq   #-$6C,D0
-            bra.w   SetHandleSize.L2
+            bra.w   v32SetHandleSize.L2
 .L2:
             bsr.w   a24GetSize
             cmp.l   D0,D2
-            bhi.b   .L5
+            bhi.b   v32ReAllocHandle.L5
             moveq   #-$63,D0
-            bra.w   SetHandleSize.L2
+            bra.w   v32SetHandleSize.L2
+v32ReAllocHandle:
             beq.b   .L3
             btst    #0,($16,A6)
             bne.b   .L4
             bsr.w   a32EH
-            bne.w   SetHandleSize.L2
+            bne.w   v32SetHandleSize.L2
             move.l  D2,D0
 .L3:
             move.l  A1,GZRootHnd
@@ -988,55 +1101,63 @@ ReAllocHandle:
             bsr.w   A32ALLOCBK
             bsr.w   ClearGZStuff
             move.l  A0,D2
-            bne.w   NwHandle.L4
+            bne.w   v32NwHandle.L4
             moveq   #-$6C,D0
-            bra.w   SetHandleSize.L2
+            bra.w   v32SetHandleSize.L2
 .L4:
             bsr.w   A32GETSIZE
             cmp.l   D0,D2
             bhi.b   .L5
             moveq   #-$63,D0
-            bra.w   SetHandleSize.L2
+            bra.w   v32SetHandleSize.L2
 .L5:
             moveq   #-$63,D0
-            bra.w   SetHandleSize.L2
+            bra.w   v32SetHandleSize.L2
 HLock:
             move.l  #$78,-(SP)
             move.l  ($1EEC).w,-(SP)
             rts
+v24Hlock:
             bra.l   v24HlockPatch
             nop
-            bra.w   HNoPurge.L1
+            bra.w   v32HNoPurge.L1
+v32Hlock:
             bra.l   v32HlockPatch
             ds.b    4
-            bra.w   HNoPurge.L1
+            bra.w   v32HNoPurge.L1
 HUnlock:
             move.l  #$7C,-(SP)
             move.l  ($1EEC).w,-(SP)
             rts
-            beq.w   HNoPurge.L2
+v24HUnlock:
+            beq.w   v32HNoPurge.L2
             bclr    #7,(A1)
-            bra.w   HNoPurge.L1
-            beq.b   HNoPurge.L2
+            bra.w   v32HNoPurge.L1
+v32HUnlock:
+            beq.b   v32HNoPurge.L2
             bclr    #7,(-$B,A0)
-            bra.b   HNoPurge.L1
+            bra.b   v32HNoPurge.L1
 HPurge:
             move.l  #$80,-(SP)
             move.l  ($1EEC).w,-(SP)
             rts
-            beq.b   HNoPurge.L2
+v24HPurge:
+            beq.b   v32HNoPurge.L2
             bset    #6,(A1)
-            bra.b   HNoPurge.L1
-            beq.b   HNoPurge.L2
+            bra.b   v32HNoPurge.L1
+v32HPurge:
+            beq.b   v32HNoPurge.L2
             bset    #6,(-$B,A0)
-            bra.b   HNoPurge.L1
+            bra.b   v32HNoPurge.L1
 HNoPurge:
             move.l  #$84,-(SP)
             move.l  ($1EEC).w,-(SP)
             rts
-            beq.b   .L2
+v24HNoPurge:
+            beq.b   v32HNoPurge.L2
             bclr    #6,(A1)
-            bra.b   .L1
+            bra.b   v32HNoPurge.L1
+v32HNoPurge:
             beq.b   .L2
             bclr    #6,(-$B,A0)
 .L1:
@@ -1051,31 +1172,37 @@ HRSRC:
             move.l  #$88,-(SP)
             move.l  ($1EEC).w,-(SP)
             rts
-            beq.b   HNoPurge.L2
+v24HRSRC:
+            beq.b   v32HNoPurge.L2
             bset    #5,(A1)
-            bra.b   HNoPurge.L1
-            beq.b   HNoPurge.L2
+            bra.b   v32HNoPurge.L1
+v32HRSRC:
+            beq.b   v32HNoPurge.L2
             bset    #5,(-$B,A0)
-            bra.b   HNoPurge.L1
+            bra.b   v32HNoPurge.L1
 HNoRSRC:
             move.l  #$8C,-(SP)
             move.l  ($1EEC).w,-(SP)
             rts
-            beq.b   HNoPurge.L2
+v24HNoRSRC:
+            beq.b   v32HNoPurge.L2
             bclr    #5,(A1)
-            bra.b   HNoPurge.L1
-            beq.b   HNoPurge.L2
+            bra.b   v32HNoPurge.L1
+v32HNoRSRC:
+            beq.b   v32HNoPurge.L2
             bclr    #5,(-$B,A0)
-            bra.b   HNoPurge.L1
+            bra.b   v32HNoPurge.L1
 HGetFlags:
             move.l  #$90,-(SP)
             move.l  ($1EEC).w,-(SP)
             rts
-            beq.b   HNoPurge.L2
+v24HGetFlags:
+            beq.b   v32HNoPurge.L2
             moveq   #0,D0
             move.b  (A1),D0
-            bra.b   .L1
-            beq.b   HNoPurge.L2
+            bra.b   v32HGetFlags.L1
+v32HGetFlags:
+            beq.b   v32HNoPurge.L2
             moveq   #0,D0
             move.b  (-$B,A0),D0
 .L1:
@@ -1086,16 +1213,19 @@ HSetFlags:
             move.l  #$94,-(SP)
             move.l  ($1EEC).w,-(SP)
             rts
-            beq.b   HNoPurge.L2
+v24HSetFlags:
+            beq.b   v32HNoPurge.L2
             move.b  D0,(A1)
-            bra.b   HNoPurge.L1
-            beq.b   HNoPurge.L2
+            bra.b   v32HNoPurge.L1
+v32HSetFlags:
+            beq.b   v32HNoPurge.L2
             move.b  D0,(-$B,A0)
-            bra.w   HNoPurge.L1
+            bra.w   v32HNoPurge.L1
 MoreMasters:
             move.l  #$98,-(SP)
             move.l  vMMMMPrologue,-(SP)
             rts
+v24MoreMasters:
             moveq   #0,D0
             bsr.w   A24HMAKEMOREMASTERS
             bne.b   .L1
@@ -1104,6 +1234,7 @@ MoreMasters:
             movea.l (SP)+,A6
             move.w  D0,MemErr
             rts
+v32MoreMasters:
             moveq   #0,D0
             bsr.w   A32HMAKEMOREMASTERS
             bne.b   .L2
@@ -1122,10 +1253,11 @@ MoveHHi:
             move.l  #$9C,-(SP)
             move.l  ($1EEC).w,-(SP)
             rts
+v24MoveHHi:
             bne.b   .L2
             moveq   #-$6D,D0
 .L1:
-            bra.w   .L29
+            bra.w   v32MoveHHi.L29
 .L2:
             movea.l A1,A4
             tst.b   (A4)
@@ -1142,14 +1274,14 @@ MoveHHi:
             moveq   #0,D0
             adda.l  D1,A0
             cmpa.l  A3,A0
-            bcc.w   .L29
+            bcc.w   v32MoveHHi.L29
             tst.b   (A0)
             beq.b   .L4
-            bpl.w   .L29
+            bpl.w   v32MoveHHi.L29
             movea.l (4,A0),A0
             adda.l  A6,A0
             tst.b   (A0)
-            bmi.w   .L29
+            bmi.w   v32MoveHHi.L29
 .L4:
             move.l  SP,D1
             and.l   Lo3Bytes,D1
@@ -1163,7 +1295,7 @@ MoveHHi:
 .L5:
             moveq   #-1,D0
             cmp.l   D2,D1
-            blt.w   .L29
+            blt.w   v32MoveHHi.L29
             subi.l  #$80,D2
             sub.l   D2,D1
             suba.l  D1,SP
@@ -1268,7 +1400,8 @@ MoveHHi:
             moveq   #0,D0
             adda.l  (8,A5),SP
             lea     ($16,SP),SP
-            bra.w   .L29
+            bra.w   v32MoveHHi.L29
+v32MoveHHi:
             bne.b   .L16
             moveq   #-$6D,D0
 .L15:

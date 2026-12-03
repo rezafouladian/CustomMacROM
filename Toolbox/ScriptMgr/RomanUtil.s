@@ -1,6 +1,6 @@
             include "Include/ROMHeader.s"
 
-            EXPORT  RomanDispTable
+            EXPORT  RomanDispTable,PrintAction,RomanName,RomanPrint,RomanScript
 
             IMPORT  BitBucket,STDEXIT,STDUNLINK,A
 
@@ -9,9 +9,7 @@
 RomanPrint:
             rts
 RomanName:
-            bchg    D2,(A2)
-            ble.b   CharType.L1+3
-            bsr.b   sub_4081D996
+            dc.b    5,'Roman'
 RomanScript:
             move.l  (4,SP),D0
             movea.l IntlSpec,A0
@@ -24,10 +22,23 @@ RomanScript:
             movea.l (0,A0,D0.w),A0
             jmp     (A0)
 RomanDispTable:
-            dc.w    $001E,$001E,$0022,$002E,$0092,$0142,$0184,$0258
-            dc.w    $03A0,$03D2,$03FC,$0428,$04A6,$0498,$04F4
-SetScript:
-GetScript:
+            dc.w    RomanGetScript-RomanDispTable
+            dc.w    RomanSetScript-RomanDispTable
+            dc.w    CharByte-RomanDispTable
+            dc.w    CharType-RomanDispTable
+            dc.w    Pixel2Char-RomanDispTable
+            dc.w    Char2Pixel-RomanDispTable
+            dc.w    Translit-RomanDispTable
+            dc.w    FindWord-RomanDispTable
+            dc.w    HiliteText-RomanDispTable
+            dc.w    DrawJust-RomanDispTable
+            dc.w    MeasureJust-RomanDispTable
+            dc.w    ParseTable-RomanDispTable
+            dc.w    PortionText-RomanDispTable
+            dc.w    FindScriptRun-RomanDispTable
+            dc.w    XVisibleLength-RomanDispTable
+RomanSetScript:
+RomanGetScript:
             bra.w   BitBucket
 CharByte:
             clr.w   ($E,SP)
@@ -301,21 +312,21 @@ FindWord:
             move.w  D4,D5
             subq.w  #2,D5
             moveq   #0,D6
-            bsr.b   sub_4081DC56
-            bsr.b   sub_4081DC56
-            bsr.b   sub_4081DC56
-            bsr.b   sub_4081DC90
+            bsr.b   FindRight
+            bsr.b   FindRight
+            bsr.b   FindRight
+            bsr.b   TupleCenter
             bne.b   .L5
             move.w  D6,-(SP)
 .L3:
-            bsr.b   sub_4081DC56
+            bsr.b   FindRight
             bsr.b   TupleRight
             beq.b   .L3
             move.w  (SP)+,D6
             subq.w  #1,D3
 .L4:
-            bsr.b   sub_4081DC72
-            bsr.b   sub_4081DCB0
+            bsr.b   FindLeft
+            bsr.b   TupleLeft
             beq.b   .L4
             subq.w  #1,D5
             addq.w  #2,D3
@@ -327,7 +338,7 @@ FindWord:
             movem.l (SP)+,D3-D7/A2-A4
             move.w  #$16,D0
             bra.w   STDUNLINK
-sub_4081DC56:
+FindRight:
             moveq   #0,D0
             addq.w  #1,D5
             blt.b   .L1
@@ -340,7 +351,7 @@ sub_4081DC56:
             andi.w  #$7FFF,D6
             or.b    D0,D6
             rts
-sub_4081DC72:
+FindLeft:
             moveq   #0,D0
             subq.w  #1,D3
             blt.b   .L1
@@ -354,32 +365,32 @@ sub_4081DC72:
             or.w    D0,D6
             ror.w   #6,D6
             rts
-sub_4081DC90:
+TupleCenter:
             bsr.b   TupleRight
-            beq.b   sub_4081DCB0.L4
+            beq.b   VanillaReturn
             move.w  D6,D1
-            bra.b   sub_4081DCB0.L1
+            bra.b   CommonLeft
 TupleRight:
             move.w  D6,D1
-            bsr.b   sub_4081DCE0
-            beq.b   sub_4081DCB0.L4
+            bsr.b   TupleExacting
+            beq.b   VanillaReturn
             andi.w  #$FFE0,D1
-            bsr.b   sub_4081DCE0
-            beq.b   sub_4081DCB0.L4
+            bsr.b   TupleExacting
+            beq.b   VanillaReturn
             andi.w  #$7C00,D1
             cmpi.w  #$400,D1
-            bra.b   sub_4081DCB0.L2
-sub_4081DCB0:
+            bra.b   TestCenter
+TupleLeft:
             move.w  D6,D1
-            bsr.b   sub_4081DCE0
-            beq.b   .L4
-.L1:
+            bsr.b   TupleExacting
+            beq.b   VanillaReturn
+CommonLeft:
             andi.w  #$3FF,D1
-            bsr.b   sub_4081DCE0
-            beq.b   .L4
+            bsr.b   TupleExacting
+            beq.b   VanillaReturn
             andi.w  #$1F,D1
             cmpi.w  #1,D1
-.L2:
+TestCenter:
             bne.b   .L3
             move.w  D6,D1
             andi.w  #$3E0,D1
@@ -390,9 +401,9 @@ sub_4081DCB0:
             move.w  D6,D1
             andi.w  #$3E0,D1
             cmpi.w  #$20,D1
-.L4:
+VanillaReturn:
             rts
-sub_4081DCE0:
+TupleExacting:
             movea.l A4,A0
             move.w  (A0)+,D0
 .L1:
@@ -493,6 +504,7 @@ FixSpExtra:
             move.l  D0,($4C,A0)
             move.w  #8,D0
             bra.w   STDUNLINK
+FindScriptRun:
             movea.l (SP)+,A1
             tst.l   (SP)+
             movea.l (SP)+,A0
@@ -500,6 +512,7 @@ FixSpExtra:
             tst.l   (SP)+
             clr.w   (SP)
             jmp     (A1)
+PortionText:
             movea.l (SP)+,A1
             tst.l   (SP)+
             move.l  (SP)+,D0

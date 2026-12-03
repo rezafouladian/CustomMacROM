@@ -1,6 +1,3 @@
-; Shared header for the split PowerBook 170 ROM: included first by every piece.
-; Holds the equate/macro includes, assembler options and ROM-wide macros.
-
             include "ROMTools/Globals.s"
             include "ROMTools/CommonConst.s"
             include "ROMTools/TrapMacros.s"
@@ -16,6 +13,15 @@
 theCRP      EQU     $0
 theTC       EQU     $8
 ElsieROMBase EQU     $A00000                        ; Elsie (Mac LC) ROM base, for ElsieTMVectors
+
+            ; ROM resources (chain from RomRsrcHead in Resources/RomResources.s).
+            ; A file of resource entries puts RsrcBase: at the start of its
+            ; section (sections are 16-byte aligned). RsrcHdrAlign goes before a
+            ; resource's 12-byte Block header so the data after it starts on a
+            ; 16-byte boundary; CNOP 0,16 goes before each entry.
+RsrcHdrAlign: MACRO
+            ds.b    (4-(*-RsrcBase))&15
+            ENDM
 
             ; Trap dispatch table entries (see InitDispatcher)
             ; Unimplemented trap, dispatches to BadTrap

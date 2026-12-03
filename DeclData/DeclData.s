@@ -1,6 +1,13 @@
             include "Include/ROMHeader.s"
 
-            SECTION "DeclData",CODE[$408F58F0]
+; The declaration ROM must end at the very end of the ROM, so its start
+; depends on its size: build/build.sh passes the start as DeclDataOrg (-D),
+; measuring the size with a first link when it changes.
+            IFND    DeclDataOrg
+DeclDataOrg EQU     $408F58F0
+            ENDC
+
+            SECTION "DeclData",CODE[DeclDataOrg]
 
 DeclData_Start:
             dc.w    $0100,$0134,$0200,$0156,$0300,$0174,$0400,$0194
@@ -3439,25 +3446,25 @@ ModeList:
             move.w  CtlJumpTbl(PC,D0.w*2),D0
             jmp     CtlJumpTbl(PC,D0.w)
 CtlJumpTbl:
-            dc.w    CtlGood.L26-CtlJumpTbl
+            dc.w    VidReset-CtlJumpTbl
             dc.w    CtlGood-CtlJumpTbl
-            dc.w    CtlGood.L27-CtlJumpTbl
-            dc.w    CtlGood.L31-CtlJumpTbl
-            dc.w    CtlGood.L48-CtlJumpTbl
-            dc.w    CtlGood.L56-CtlJumpTbl
+            dc.w    SetVidMode-CtlJumpTbl
+            dc.w    SetEntries-CtlJumpTbl
+            dc.w    SetGamma-CtlJumpTbl
+            dc.w    GrayPage-CtlJumpTbl
             dc.w    SetGray-CtlJumpTbl
             dc.w    SetInterrupt-CtlJumpTbl
             dc.w    CtlBad-CtlJumpTbl
             dc.w    SetDefaultMode-CtlJumpTbl
 CtlBad:
             moveq   #-$11,D0
-            bra.b   CtlGood.L25
+            bra.b   CtlDone
 CtlGood:
             moveq   #0,D0
-.L25:
+CtlDone:
             movea.l (SP)+,A0
-            bra.w   SetDefaultMode.L18
-.L26:
+            bra.w   ExitDrvr
+VidReset:
             move.w  #$80,(A2)
             move.w  #$80,($20,A3)
             move.w  #1,D1
@@ -3467,7 +3474,7 @@ CtlGood:
             move.l  (A3),(8,A2)
             bsr.w   sub_408FBDDA
             bra.b   CtlGood
-.L27:
+SetVidMode:
             move.w  (A2),D1
             bsr.w   sub_408FBD42
             bne.b   CtlBad
@@ -3507,7 +3514,7 @@ CtlGood:
 .L30:
             move.l  (A3),(8,A2)
             bra.w   CtlGood
-.L31:
+SetEntries:
             move.l  (A2),D0
             beq.w   CtlBad
             movem.l D4-D7/A1/A4-A6,-(SP)
@@ -3631,7 +3638,7 @@ CtlGood:
 .L47:
             movem.l (SP)+,D4-D7/A1/A4-A6
             bra.w   CtlBad
-.L48:
+SetGamma:
             move.l  (A2),D0
             beq.w   .L53
             movea.l D0,A2
@@ -3703,7 +3710,7 @@ CtlGood:
             dbra    D0,.L55
             dbra    D2,.L54
             bra.w   CtlGood
-.L56:
+GrayPage:
             move.w  ($20,A3),D1
             move.w  D1,(A2)
             bsr.w   sub_408FBD42
@@ -3816,7 +3823,7 @@ SetDefaultMode:
             moveq   #0,D0
 .L4:
             movea.l (SP)+,A0
-            bra.w   .L18
+            bra.w   ExitDrvr
 .L5:
             move.w  ($20,A3),(A2)
             clr.w   (6,A2)
@@ -3913,7 +3920,7 @@ SetDefaultMode:
             move.b  (3,SP),(A2)
             lea     ($40,SP),SP
             bra.w   .L3
-.L18:
+ExitDrvr:
             btst    #9,(6,A0)
             beq.b   .L19
             rts
@@ -4315,7 +4322,7 @@ SEGuts:
             move.b  (A0)+,(A3)
             move.b  (A0)+,(A3)
             dbra    D3,.IndexWrite
-            bra.w   CtlGood.L46
+            bra.w   SetEntries.L46
 .SeqWrite:
             move.w  (4,A2),D0
             move.b  D0,(-1,A3)
@@ -7246,8 +7253,9 @@ sub_408FE464:
             bgt.w   .L6
             move.w  ($1C,A0),D1
             move.l  ($1E,A0),D3
-            move.w  ($408FE4C2.w,PC,D2.w*2),D2
-            jmp     ($408FE4C2.w,PC,D2.w)
+            move.w  (.jmpTbl.w,PC,D2.w*2),D2
+            jmp     (.jmpTbl.w,PC,D2.w)
+.jmpTbl:
             dc.w    $006A,$0012,$00B2,$00FA,$012A,$026E,$02DC,$0342
             dc.w    $00DA,$70A5,$0801,$0008,$6700,$00C2,$6172,$6A10
             dc.w    $7407,$4A32,$2720,$00DC,$57CA,$FFF8,$6600,$00AE

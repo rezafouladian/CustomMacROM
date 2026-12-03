@@ -4,12 +4,27 @@ QDEXTDISPATCHER:
             jmp     .L1(PC,D0.w*4)
 .L1:
             jmp     NEWGWORLD
-            dc.w    $4EFA,$1080,$4EFA,$10BC,$4EFA,$0618,$4EFA,$0574
-            dc.w    $4EFA,$0510,$4EFA,$052C,$4EFA,$10F8,$4EFA,$10E4
-            dc.w    $4EFA,$10D0,$4EFA,$110C,$4EFA,$1118,$4EFA,$1134
-            dc.w    $4EFA,$1150,$4EFA,$117C,$4EFA,$11D8,$4EFA,$1224
-            dc.w    $4EFA,$1400,$4EFA,$05AC,$4EFA,$1028,$4EFA,$1424
-            dc.w    $4EFA,$1214
+            jmp     LOCKPIXELS(PC)
+            jmp     UNLOCKPIXELS(PC)
+            jmp     UPDATEGWORLD(PC)
+            jmp     DISPOSEGWORLD(PC)
+            jmp     GETGWORLD(PC)
+            jmp     SETGWORLD(PC)
+            jmp     CTABCHANGED(PC)
+            jmp     PIXPATCHANGED(PC)
+            jmp     PORTCHANGED(PC)
+            jmp     GDEVICECHANGED(PC)
+            jmp     ALLOWPURGEPIXELS(PC)
+            jmp     NOPURGEPIXELS(PC)
+            jmp     GETPIXELSSTATE(PC)
+            jmp     SETPIXELSSTATE(PC)
+            jmp     GETPIXBASEADDR(PC)
+            jmp     NEWSCREENBUFFER(PC)
+            jmp     DisposeScreenBuffer(PC)
+            jmp     GETGWORLDDEVICE(PC)
+            jmp     QDDONE(PC)
+            jmp     OffscreenVersion(PC)
+            jmp     NewTempScreenBuffer(PC)
 .L2:
             movea.l (SP)+,A0
             swap    D0
@@ -1514,7 +1529,7 @@ NewTempScreenBuffer:
             _DisposHandle
             bra.b   .L8
             CNOP    0,16
-DISPOSESCREENBUFFER:
+DisposeScreenBuffer:
             movea.l ([4.w,SP]),A1
             movea.l (A1),A0
             move.w  ($E,A1),D0
@@ -1530,8 +1545,8 @@ DISPOSESCREENBUFFER:
 .L2:
             rtd     #4
             CNOP    0,16
-OFFSCREENVERSION:
+OffscreenVersion:
             move.l  #$101,(4,SP)
             rts
             CNOP    0,16
-QDEXTEND:
+QDExtEnd:

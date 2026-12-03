@@ -5,7 +5,7 @@
 
             IMPORT  DequeueTrap,QStuff,SCCIOPBYPASSINT
 
-            SECTION "IOPMgr",CODE
+            SECTION "IOPMgr",CODE,ALIGN[16]
 
 IOPMGR:
 IOPInfoAccess:
@@ -172,10 +172,21 @@ IOPMsgRequest:
             dc.w    .RemoveRcvWaiter-.JumpTable
 .SendXmtMessage:
             st      (A1)
-            dc.w    $43EB,$0006,$40C2
-            dc.w    $007C,$0700,$B1E9,$0002,$670A,$4EBA,$4ADC,$B1E9
-            dc.w    $0002,$6640,$46C2,$7000,$1028,$0009,$2268,$000C
-            dc.w    $1F3C,$0001,$0043,$0200
+            lea     ($6,A3),A1
+            move.w  SR,D2
+            ori.w   #$700,SR
+            cmpa.l  ($2,A1),A0
+            beq.b   .a_4E5C
+            jsr     (QStuff.w,PC)
+            cmpa.l  ($2,A1),A0
+            bne.b   .notAtHead
+.a_4E5C:
+            move.w  D2,SR
+            moveq   #0,D0
+            move.b  ($9,A0),D0
+            movea.l ($C,A0),A1
+            move.b  #$1,-(SP)
+            ori.w   #$200,D3
 .SendAndInterrupt:
             move.w  D3,-(SP)
             lsl.b   #5,D3
@@ -707,9 +718,5 @@ sub_4080536E:
             bset    #0,($BFE).w
 .L1:
             rts
-            dc.b    'GaryGaryGaryGaryGaryGaryGaryGaryGaryGaryGaryGaryGaryGaryGary'
-            dc.b    'GaryGaryGaryGaryGaryGaryGaryGaryGaryGaryGaryGaryGaryGaryGary'
-            dc.b    'GaryGaryGaryGaryGaryGaryGaryGaryGaryGaryGaryGaryGaryGaryGary'
-            dc.w    $4761,$7279
 
             EVEN

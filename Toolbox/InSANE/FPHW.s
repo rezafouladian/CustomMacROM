@@ -5,6 +5,7 @@
             IMPORT  BaseOfROM,RsrcEntryPACK_5_2
 
             SECTION "InSANE_FPHW",CODE,ALIGN[16]
+RsrcBase:
 
 ; FPHW.a: PACK 4 SANE floating point (FPU)
 
@@ -16,12 +17,13 @@ RsrcEntryPACK_4:
             dc.w    4                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            dc.b    'SRCSMBPKEBAL'
-            dc.l    $C0A00000,$00003A50,$000001EC   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(FP68K_End-FP68K+27)&-16,$000001BC   ; Block header
 
             include "Toolbox/InSANE/FPHWCtrl.s"
             include "Toolbox/InSANE/FPHWArith.s"
             include "Toolbox/InSANE/FPHWNonArith.s"
             include "Toolbox/InSANE/FPHWB2DC.s"
 
+FP68K_End:
             EVEN

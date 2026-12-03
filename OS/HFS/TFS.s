@@ -39,10 +39,29 @@ TFSDispatch:
             adda.w  (0,A2,D2.w),A2
             jmp     (A2)
 TFSTrpTbl:
-            dc.w    $0024,$14D8,$1584,$1480,$14B4,$1FF0,$1B7E,$15BE
-            dc.b    $2D,$8C,$24,$8E,$22,$C6,$13,$3C,$11,$66,$16,$D4,$16,$FE,$16
-            dc.b    'l.D.Da'
-            dc.b    $12,$21,$7C,$31,$2E,$32,$41,$00,$20,$70,$00,$60,$00,$00,$BA
+            dc.w    FSControl-TFSTrpTbl
+            dc.w    OpenWD-TFSTrpTbl
+            dc.w    CloseWD-TFSTrpTbl
+            dc.w    SetDir-TFSTrpTbl
+            dc.w    GetDir-TFSTrpTbl
+            dc.w    TFMove-TFSTrpTbl
+            dc.w    CreateDir-TFSTrpTbl
+            dc.w    GetWDInfo-TFSTrpTbl
+            dc.w    GetFCBInfo-TFSTrpTbl
+            dc.w    GetCatInfo-TFSTrpTbl
+            dc.w    SetCatInfo-TFSTrpTbl
+            dc.w    SetVolInfo-TFSTrpTbl
+            dc.w    SetPMSP-TFSTrpTbl
+            dc.w    SetUpWDCB-TFSTrpTbl
+            dc.w    SetupDef-TFSTrpTbl
+            dc.w    ReadWDCB-TFSTrpTbl
+            dc.w    FndFCB.t_40811DA4-TFSTrpTbl
+            dc.w    FndFCB.t_40811DA4-TFSTrpTbl
+FSControl:
+            bsr.b   FSQueue
+            move.l  #$312E3241,($20,A0)             ; '1.2A'
+            moveq   #0,D0
+            bra.w   CmdDone
 FSQueueSync:
             bclr    #$A,D1
 FSQueue:

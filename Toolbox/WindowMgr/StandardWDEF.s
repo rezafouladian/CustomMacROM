@@ -2,19 +2,21 @@
 
             EXPORT  RsrcEntryWDEF_0
 
-            IMPORT  BaseOfROM,RsrcEntryapad_2
+            IMPORT  BaseOfROM,RsrcEntryclut_1
 
             SECTION "StandardWDEF",CODE,ALIGN[16]
+RsrcBase:
 
 RsrcEntryWDEF_0:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'WDEF' 0 (2116 bytes) - Combo mask
-            dc.l    RsrcEntryapad_2-BaseOfROM       ; Next entry
+            dc.l    RsrcEntryclut_1-BaseOfROM       ; Next entry
             dc.l    RsrcWDEF_0-BaseOfROM            ; Data
             dc.b    'WDEF'                          ; Type
             dc.w    0                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            dc.l    $C0A00000,$00000850,$00000114   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(RsrcWDEF_0_End-RsrcWDEF_0+27)&-16,$00000114   ; Block header
 RsrcWDEF_0:
             bra.b   .L1
             dc.w    0,$5744,$4546,0,$000B
@@ -708,5 +710,6 @@ sub_40877044:
             ds.b    6
             dc.w    $1FE0,$1020,$103E,$1022,$1022,$1022,$1022,$1FE2
             dc.w    $0402,$0402,$0402,$07FE
+RsrcWDEF_0_End:
 
             EVEN

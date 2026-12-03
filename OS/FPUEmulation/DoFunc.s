@@ -1,129 +1,531 @@
-.L6:
+PONE:
             dc.l    $3FFF0000,$80000000,$00000000  ; 10 ^ 0
-.L7:
+MZERO:
             dc.w    $8000,0
-.L8:
+MPIBY2:
             dc.l    $BFFF0000,$C90FDAA2,$2168C235  ; -PI/2
             dc.l    $00000000                      ; added <4/9/91, JPO>				<T3>
+QNAN:
             dc.l    $7FFF0000,$FFFFFFFF,$FFFFFFFF,$00000000 ; added <4/9/91, JPO>			<T3>
-.L9:
-            dc.l    $092E092E,$092E092E,$092E092E,$092E092E
-            dc.l    $080C03EE,$03FAFE40,$081803D2,$03D203D2
-            dc.l    $102003EE,$03FAFE40,$101C03D2,$03D203D2
-            dc.l    $085603EE,$03FAFE40,$03D803D2,$03D203D2
-            dc.l    $03D203D2,$03D203D2,$03D203D2,$03D203D2
-            dc.l    $03D203D2,$03D203D2,$03D203D2,$03D203D2
-            dc.l    $043603EE,$042AFE40,$25C203D2,$03D203D2
-            dc.l    $03D203D2,$03D203D2,$03D203D2,$03D203D2
-            dc.l    $1B5403EE,$0454FE40,$1B5003D2,$03D203D2
-            dc.l    $10E203EE,$0406FE40,$10DE03D2,$03D203D2
-            dc.l    $21BE03EE,$0412FE40,$21BA03D2,$03D203D2
-            dc.l    $03D203D2,$03D203D2,$03D203D2,$03D203D2
-            dc.l    $213A03EE,$FC56FE40,$213603D2,$03D203D2
-            dc.l    $0F0803EE,$FC56FE40,$0F0403D2,$03D203D2
-            dc.l    $123403EE,$FC56FE40,$121C03D2,$03D203D2
-            dc.l    $16C803EE,$FC56FE40,$16C403D2,$03D203D2
-            dc.l    $19A60748,$041EFE40,$198203D2,$03D203D2
-            dc.l    $1E0C0748,$041EFE40,$1DF003D2,$03D203D2
-            dc.l    $1F700748,$041EFE40,$1F5403D2,$03D203D2
-            dc.l    $03D203D2,$03D203D2,$03D203D2,$03D203D2
-            dc.l    $0460FBEC,$042AFE40,$048C03D2,$03D203D2
-            dc.l    $0498FBEC,$042AFE40,$04C403D2,$03D203D2
-            dc.l    $04D0FBEC,$042AFE40,$04FC03D2,$03D203D2
-            dc.l    $03D203D2,$03D203D2,$03D203D2,$03D203D2
-            dc.l    $03D203D2,$03D203D2,$03D203D2,$03D203D2
-            dc.l    $0F8C0748,$0724FE40,$0F7403D2,$03D203D2
-            dc.l    $03D203D2,$03D203D2,$03D203D2,$03D203D2
-            dc.l    $03D203D2,$03D203D2,$03D203D2,$03D203D2
-            dc.l    $20A40708,$FC56FE40,$209603D2,$03D203D2
-            dc.l    $123A0748,$FC56FE40,$122003D2,$03D203D2
-            dc.l    $078003EE,$FC56FE40,$079003D2,$03D203D2
-            dc.l    $07A403EE,$FC56FE40,$07C403D2,$03D203D2
-            dc.l    $03D203D2,$03D203D2,$03D203D2,$03D203D2
-            dc.l    $05280528,$05280528,$052803D2,$03D203D2
-            dc.l    $03D203D2,$03D203D2,$03D203D2,$03D203D2
-            dc.l    $03D203D2,$03D203D2,$03D203D2,$03D203D2
-            dc.l    $03D203D2,$03D203D2,$03D203D2,$03D203D2
-            dc.l    $05CA05CA,$05CA05CA,$05CA03D2,$03D203D2
-            dc.l    $066C066C,$066C066C,$066C03D2,$03D203D2
-            dc.l    $03D203D2,$03D203D2,$03D203D2,$03D203D2
-            dc.l    $03D203D2,$03D203D2,$03D203D2,$03D203D2
-            dc.l    $03D203D2,$03D203D2,$03D203D2,$03D203D2
-            dc.l    $03D203D2,$03D203D2,$03D203D2,$03D203D2
-            dc.l    $03D203D2,$03D203D2,$03D203D2,$03D203D2
-            dc.l    $03D203D2,$03D203D2,$03D203D2,$03D203D2
-            dc.l    $03D203D2,$03D203D2,$03D203D2,$03D203D2
-            dc.l    $03D203D2,$03D203D2,$03D203D2,$03D203D2
-            dc.l    $03D203D2,$03D203D2,$03D203D2,$03D203D2
-            dc.l    $13F006B4,$06D406E2,$13E003D2,$03D203D2
-            dc.l    $13F006B4,$06D406E2,$13E003D2,$03D203D2
-            dc.l    $13F006B4,$06D406E2,$13E003D2,$03D203D2
-            dc.l    $13F006B4,$06D406E2,$13E003D2,$03D203D2
-            dc.l    $13F006B4,$06D406E2,$13E003D2,$03D203D2
-            dc.l    $13F006B4,$06D406E2,$13E003D2,$03D203D2
-            dc.l    $13F006B4,$06D406E2,$13E003D2,$03D203D2
-            dc.l    $13F006B4,$06D406E2,$13E003D2,$03D203D2
+tblpre:
+            dc.w    smovcr-tblpre
+            dc.w    smovcr-tblpre
+            dc.w    smovcr-tblpre
+            dc.w    smovcr-tblpre
+            dc.w    smovcr-tblpre
+            dc.w    smovcr-tblpre
+            dc.w    smovcr-tblpre
+            dc.w    smovcr-tblpre
+            dc.w    sint-tblpre
+            dc.w    szero-tblpre
+            dc.w    sinf-tblpre
+            dc.w    src_nan-tblpre
+            dc.w    sintd-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    ssinh-tblpre
+            dc.w    szero-tblpre
+            dc.w    sinf-tblpre
+            dc.w    src_nan-tblpre
+            dc.w    ssinhd-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    sintrz-tblpre
+            dc.w    szero-tblpre
+            dc.w    sinf-tblpre
+            dc.w    src_nan-tblpre
+            dc.w    snzrinx-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    sslognp1-tblpre
+            dc.w    szero-tblpre
+            dc.w    sopr_inf-tblpre
+            dc.w    src_nan-tblpre
+            dc.w    slognp1d-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    setoxm1-tblpre
+            dc.w    szero-tblpre
+            dc.w    setoxm1i-tblpre
+            dc.w    src_nan-tblpre
+            dc.w    setoxm1d-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    stanh-tblpre
+            dc.w    szero-tblpre
+            dc.w    sone-tblpre
+            dc.w    src_nan-tblpre
+            dc.w    stanhd-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    satan-tblpre
+            dc.w    szero-tblpre
+            dc.w    spi_2-tblpre
+            dc.w    src_nan-tblpre
+            dc.w    satand-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    sasin-tblpre
+            dc.w    szero-tblpre
+            dc.w    t_operr-tblpre
+            dc.w    src_nan-tblpre
+            dc.w    sasind-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    satanh-tblpre
+            dc.w    szero-tblpre
+            dc.w    t_operr-tblpre
+            dc.w    src_nan-tblpre
+            dc.w    satanhd-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    ssin-tblpre
+            dc.w    szero-tblpre
+            dc.w    t_operr-tblpre
+            dc.w    src_nan-tblpre
+            dc.w    ssind-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    stan-tblpre
+            dc.w    szero-tblpre
+            dc.w    t_operr-tblpre
+            dc.w    src_nan-tblpre
+            dc.w    stand-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    setox-tblpre
+            dc.w    ld_pone-tblpre
+            dc.w    szr_inf-tblpre
+            dc.w    src_nan-tblpre
+            dc.w    setoxd-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    stwotox-tblpre
+            dc.w    ld_pone-tblpre
+            dc.w    szr_inf-tblpre
+            dc.w    src_nan-tblpre
+            dc.w    stwotoxd-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    stentox-tblpre
+            dc.w    ld_pone-tblpre
+            dc.w    szr_inf-tblpre
+            dc.w    src_nan-tblpre
+            dc.w    stentoxd-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    sslogn-tblpre
+            dc.w    t_dz2-tblpre
+            dc.w    sopr_inf-tblpre
+            dc.w    src_nan-tblpre
+            dc.w    sslognd-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    sslog10-tblpre
+            dc.w    t_dz2-tblpre
+            dc.w    sopr_inf-tblpre
+            dc.w    src_nan-tblpre
+            dc.w    sslog10d-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    sslog2-tblpre
+            dc.w    t_dz2-tblpre
+            dc.w    sopr_inf-tblpre
+            dc.w    src_nan-tblpre
+            dc.w    sslog2d-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    scosh-tblpre
+            dc.w    ld_pone-tblpre
+            dc.w    ld_pinf-tblpre
+            dc.w    src_nan-tblpre
+            dc.w    scoshd-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    sacos-tblpre
+            dc.w    ld_ppi2-tblpre
+            dc.w    t_operr-tblpre
+            dc.w    src_nan-tblpre
+            dc.w    sacosd-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    scos-tblpre
+            dc.w    ld_pone-tblpre
+            dc.w    t_operr-tblpre
+            dc.w    src_nan-tblpre
+            dc.w    scosd-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    sgetexp-tblpre
+            dc.w    szero-tblpre
+            dc.w    t_operr-tblpre
+            dc.w    src_nan-tblpre
+            dc.w    sgetexpd-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    sgetman-tblpre
+            dc.w    szero-tblpre
+            dc.w    t_operr-tblpre
+            dc.w    src_nan-tblpre
+            dc.w    sgetmand-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    pmod-tblpre
+            dc.w    pmod-tblpre
+            dc.w    pmod-tblpre
+            dc.w    pmod-tblpre
+            dc.w    pmod-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    prem-tblpre
+            dc.w    prem-tblpre
+            dc.w    prem-tblpre
+            dc.w    prem-tblpre
+            dc.w    prem-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    pscale-tblpre
+            dc.w    pscale-tblpre
+            dc.w    pscale-tblpre
+            dc.w    pscale-tblpre
+            dc.w    pscale-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    ssincos-tblpre
+            dc.w    ssincosz-tblpre
+            dc.w    ssincosi-tblpre
+            dc.w    ssincosnan-tblpre
+            dc.w    ssincosd-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    ssincos-tblpre
+            dc.w    ssincosz-tblpre
+            dc.w    ssincosi-tblpre
+            dc.w    ssincosnan-tblpre
+            dc.w    ssincosd-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    ssincos-tblpre
+            dc.w    ssincosz-tblpre
+            dc.w    ssincosi-tblpre
+            dc.w    ssincosnan-tblpre
+            dc.w    ssincosd-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    ssincos-tblpre
+            dc.w    ssincosz-tblpre
+            dc.w    ssincosi-tblpre
+            dc.w    ssincosnan-tblpre
+            dc.w    ssincosd-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    ssincos-tblpre
+            dc.w    ssincosz-tblpre
+            dc.w    ssincosi-tblpre
+            dc.w    ssincosnan-tblpre
+            dc.w    ssincosd-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    ssincos-tblpre
+            dc.w    ssincosz-tblpre
+            dc.w    ssincosi-tblpre
+            dc.w    ssincosnan-tblpre
+            dc.w    ssincosd-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    ssincos-tblpre
+            dc.w    ssincosz-tblpre
+            dc.w    ssincosi-tblpre
+            dc.w    ssincosnan-tblpre
+            dc.w    ssincosd-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    ssincos-tblpre
+            dc.w    ssincosz-tblpre
+            dc.w    ssincosi-tblpre
+            dc.w    ssincosnan-tblpre
+            dc.w    ssincosd-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
+            dc.w    serror-tblpre
 do_func:
             clr.b   (-$46,A6)
             bfextu  (-$E4,A6){0:6},D0
             cmpi.l  #$17,D0
-            bne.b   .L1
-            bra.w   sub_408915C0.L11
-.L1:
+            bne.b   not_fmovecr
+            bra.w   smovcr
+not_fmovecr:
             move.w  (-$E4,A6),D0
             andi.l  #$7F,D0
             cmpi.l  #$38,D0
-            bge.b   .L2
+            bge.b   serror
             bfextu  (-$E8,A6){0:3},D1
             lsl.l   #3,D0
             add.l   D1,D0
-            lea     sub_40890C9C.L9,A1
+            lea     tblpre,A1
             adda.w  (0,A1,D0.w*2),A1
             lea     (-$CC,A6),A0
             move.l  (-$80,A6),D1
             andi.l  #$FF,D1
             fmove.l #0,FPCR
             jmp     (A1)
-.L2:
+serror:
             st      (-$4C,A6)
             rts
-sub_40891138:
+snzrinx:
             btst    #7,(A0)
-            bne.b   .L1
-            bsr.w   sub_408914C0
+            bne.b   ld_mzinx
+            bsr.w   ld_pzero
             bra.w   sub_40890AB4.L4
-.L1:
-            bsr.w   sub_408914D0
+ld_mzinx:
+            bsr.w   ld_mzero
             bra.w   sub_40890AB4.L4
+szero:
             btst    #7,(A0)
-            bne.w   sub_408914D0
-            bra.w   sub_408914C0
+            bne.w   ld_mzero
+            bra.w   ld_pzero
+sinf:
             btst    #7,(A0)
-            bne.w   sub_40891496
-            bra.w   .L4
+            bne.w   ld_minf
+            bra.w   ld_pinf
+sone:
             btst    #7,(A0)
-            bne.w   sub_408914B0
-            bra.w   sub_408914A8
+            bne.w   ld_mone
+            bra.w   ld_pone
+spi_2:
             btst    #7,(A0)
-            bne.w   .L3
-            bra.w   .L2
+            bne.w   ld_mpi2
+            bra.w   ld_ppi2
+szr_inf:
             btst    #7,(A0)
-            bne.w   sub_408914C0
-            bra.w   .L4
+            bne.w   ld_pzero
+            bra.w   ld_pinf
+sopr_inf:
             btst    #7,(A0)
-            bne.w   sub_408909B6
-            bra.w   .L4
+            bne.w   t_operr
+            bra.w   ld_pinf
+sslognp1:
             fmovem.x (A0),FP0
             fcmp.b  #$FF,FP0
-            fbgt.w  sub_408931B0.L1
-            fbeq.w  sub_40890882.L4
+            fbgt.w  slognp1
+            fbeq.w  t_dz2
             fmove.l #0,FPSR
-            bra.w   sub_408909B6
+            bra.w   t_operr
+setoxm1i:
             btst    #$7,(A0)
-            bne.w   sub_408914B0
-            bra.w   sub_40891138.L4
+            bne.w   ld_mone
+            bra.w   ld_pinf
+sslogn:
             btst    #$7,(A0)
-            bne.w   sub_408909B6
+            bne.w   t_operr
             cmpi.w  #$3FFF,(A0)
             bne.w   slogn
             cmpi.l  #$80000000,($4,A0)
@@ -132,67 +534,73 @@ sub_40891138:
             bne.w   slogn
             fmove.b  #$0,FP0
             rts
+sslognd:
             btst    #7,(A0)
             beq.w   sub_4089313C
-            bra.w   sub_408909B6
+            bra.w   t_operr
+sslog10:
             btst    #7,(A0)
-            bne.w   sub_408909B6
+            bne.w   t_operr
             cmpi.w  #$3FFF,(A0)
-            bne.w   sub_408931B0.L6
+            bne.w   slognp1.L6
             cmpi.l  #$80000000,(4,A0)
-            bne.w   sub_408931B0.L6
+            bne.w   slognp1.L6
             tst.l   (8,A0)
-            bne.w   sub_408931B0.L6
+            bne.w   slognp1.L6
             fmove.b #0,FP0
             rts
+sslog10d:
             btst    #7,(A0)
-            beq.w   sub_408931B0.L5
-            bra.w   sub_408909B6
+            beq.w   slognp1.L5
+            bra.w   t_operr
+sslog2:
             btst    #7,(A0)
-            bne.w   sub_408909B6
+            bne.w   t_operr
             cmpi.w  #$3FFF,(A0)
-            bne.w   sub_408931B0.L9
+            bne.w   slognp1.L9
             cmpi.l  #$80000000,(4,A0)
-            bne.w   sub_408931B0.L9
+            bne.w   slognp1.L9
             tst.l   (8,A0)
-            bne.w   sub_408931B0.L9
+            bne.w   slognp1.L9
             fmove.b #0,FP0
             rts
+sslog2d:
             btst    #7,(A0)
-            beq.w   sub_408931B0.L7
-            bra.w   sub_408909B6
+            beq.w   slognp1.L7
+            bra.w   t_operr
 .a_4068:
-            dc.w    InstallFPSP+$45C0-.a_4068
-            dc.w    .a_40B2-.a_4068
-            dc.w    .a_40D8-.a_4068
-            dc.w    .a_40AA-.a_4068
-            dc.w    .a_40B6-.a_4068
-            dc.w    .a_40B2-.a_4068
-            dc.w    .a_40B6-.a_4068
-            dc.w    .a_40AA-.a_4068
-            dc.w    .a_40B2-.a_4068
-            dc.w    .a_40B2-.a_4068
-            dc.w    .a_40B2-.a_4068
-            dc.w    .a_40AA-.a_4068
-            dc.w    .a_40AE-.a_4068
-            dc.w    .a_40AE-.a_4068
-            dc.w    .a_40AE-.a_4068
-            dc.w    .a_40AE-.a_4068
+            dc.w    smod-.a_4068
+            dc.w    pmod.a_40B2-.a_4068
+            dc.w    pmod.a_40D8-.a_4068
+            dc.w    pmod.a_40AA-.a_4068
+            dc.w    pmod.a_40B6-.a_4068
+            dc.w    pmod.a_40B2-.a_4068
+            dc.w    pmod.a_40B6-.a_4068
+            dc.w    pmod.a_40AA-.a_4068
+            dc.w    pmod.a_40B2-.a_4068
+            dc.w    pmod.a_40B2-.a_4068
+            dc.w    pmod.a_40B2-.a_4068
+            dc.w    pmod.a_40AA-.a_4068
+            dc.w    pmod.a_40AE-.a_4068
+            dc.w    pmod.a_40AE-.a_4068
+            dc.w    pmod.a_40AE-.a_4068
+            dc.w    pmod.a_40AE-.a_4068
+pmod:
             bfextu  (-$E8,A6){0:3},D0
             bfextu  (-$E0,A6){0:3},D1
             bclr    #$2,D0
             bclr    #$2,D1
             lsl.b   #$2,D1
             or.b    D0,D1
-            lea     (.a_4068.w,PC),A1
+            lea     (sslog2d.a_4068.w,PC),A1
             adda.w  (0,A1,D1.w*2),A1
             jmp     (A1)
 .a_40AA:
-            bra.w   InstallFPSP+$39A0
+            bra.w   src_nan
 .a_40AE:
-            bra.w   InstallFPSP+$392A
+            bra.w   dst_nan
 .a_40B2:
-            bra.w   sub_408909B6
+            bra.w   t_operr
 .a_40B6:
             move.b  (-$CC,A6),D1
             move.b  (-$D8,A6),D0
@@ -202,8 +610,8 @@ sub_40891138:
             bset    #$7,(-$7B,A6)
 .a_40CC:
             btst    #$7,D0
-            beq.w   sub_408914C0
-            bra.w   sub_408914D0
+            beq.w   ld_pzero
+            bra.w   ld_mzero
 .a_40D8:
             move.b  (-$CC,A6),D1
             move.b  (-$D8,A6),D0
@@ -215,43 +623,44 @@ sub_40891138:
             tst.b   (-$E0,A6)
             bpl.b   .a_40FC
             lea     (-$D8,A6),A0
-            bra.w   sub_40890B12.L9
+            bra.w   t_resdnrm
 .a_40FC:
             fmove.l (-$80,A6),FPCR
             fmove.x  (-$D8,A6),FP0
             rts
 .a_410A:
-            dc.w    InstallFPSP+$45C6-.a_410A
-            dc.w    .a_4154-.a_410A
-            dc.w    .a_417A-.a_410A
-            dc.w    .a_414C-.a_410A
-            dc.w    .a_4158-.a_410A
-            dc.w    .a_4154-.a_410A
-            dc.w    .a_4158-.a_410A
-            dc.w    .a_414C-.a_410A
-            dc.w    .a_4154-.a_410A
-            dc.w    .a_4154-.a_410A
-            dc.w    .a_4154-.a_410A
-            dc.w    .a_414C-.a_410A
-            dc.w    .a_4150-.a_410A
-            dc.w    .a_4150-.a_410A
-            dc.w    .a_4150-.a_410A
-            dc.w    .a_4150-.a_410A
+            dc.w    srem-.a_410A
+            dc.w    prem.a_4154-.a_410A
+            dc.w    prem.a_417A-.a_410A
+            dc.w    prem.a_414C-.a_410A
+            dc.w    prem.a_4158-.a_410A
+            dc.w    prem.a_4154-.a_410A
+            dc.w    prem.a_4158-.a_410A
+            dc.w    prem.a_414C-.a_410A
+            dc.w    prem.a_4154-.a_410A
+            dc.w    prem.a_4154-.a_410A
+            dc.w    prem.a_4154-.a_410A
+            dc.w    prem.a_414C-.a_410A
+            dc.w    prem.a_4150-.a_410A
+            dc.w    prem.a_4150-.a_410A
+            dc.w    prem.a_4150-.a_410A
+            dc.w    prem.a_4150-.a_410A
+prem:
             bfextu  (-$E8,A6){0:3},D0
             bfextu  (-$E0,A6){0:3},D1
             bclr    #$2,D0
             bclr    #$2,D1
             lsl.b   #$2,D1
             or.b    D0,D1
-            lea     (.a_410A.w,PC),A1
+            lea     (pmod.a_410A.w,PC),A1
             adda.w  (0,A1,D1.w*2),A1
             jmp     (A1)
 .a_414C:
-            bra.w   InstallFPSP+$39A0
+            bra.w   src_nan
 .a_4150:
-            bra.w   InstallFPSP+$392A
+            bra.w   dst_nan
 .a_4154:
-            bra.w   sub_408909B6
+            bra.w   t_operr
 .a_4158:
             move.b  (-$CC,A6),D1
             move.b  (-$D8,A6),D0
@@ -261,8 +670,8 @@ sub_40891138:
             bset    #$7,(-$7B,A6)
 .a_416E:
             btst    #$7,D0
-            beq.w   sub_408914C0
-            bra.w   sub_408914D0
+            beq.w   ld_pzero
+            bra.w   ld_mzero
 .a_417A:
             move.b  (-$CC,A6),D1
             move.b  (-$D8,A6),D0
@@ -274,97 +683,101 @@ sub_40891138:
             tst.b   (-$E0,A6)
             bpl.b   .a_419E
             lea     (-$D8,A6),A0
-            bra.w   sub_40890B12.L9
+            bra.w   t_resdnrm
 .a_419E:
             fmove.l (-$80,A6),FPCR
             fmove.x  (-$D8,A6),FP0
             rts
 .a_41AC:
-            dc.w    sub_40891984.a_47B2-.a_41AC
-            dc.w    sub_40891984.a_47B2-.a_41AC
-            dc.w    .a_41EE-.a_41AC
-            dc.w    .a_4210-.a_41AC
-            dc.w    .a_41F6-.a_41AC
-            dc.w    .a_41F6-.a_41AC
-            dc.w    .a_41EE-.a_41AC
-            dc.w    .a_4210-.a_41AC
-            dc.w    .a_4204-.a_41AC
-            dc.w    .a_4204-.a_41AC
-            dc.w    .a_41EE-.a_41AC
-            dc.w    .a_4210-.a_41AC
-            dc.w    .a_41F2-.a_41AC
-            dc.w    .a_41F2-.a_41AC
-            dc.w    .a_41F2-.a_41AC
-            dc.w    .a_41F2-.a_41AC
+            dc.w    sscale-.a_41AC
+            dc.w    sscale-.a_41AC
+            dc.w    pscale.a_41EE-.a_41AC
+            dc.w    pscale.a_4210-.a_41AC
+            dc.w    pscale.a_41F6-.a_41AC
+            dc.w    pscale.a_41F6-.a_41AC
+            dc.w    pscale.a_41EE-.a_41AC
+            dc.w    pscale.a_4210-.a_41AC
+            dc.w    pscale.a_4204-.a_41AC
+            dc.w    pscale.a_4204-.a_41AC
+            dc.w    pscale.a_41EE-.a_41AC
+            dc.w    pscale.a_4210-.a_41AC
+            dc.w    pscale.a_41F2-.a_41AC
+            dc.w    pscale.a_41F2-.a_41AC
+            dc.w    pscale.a_41F2-.a_41AC
+            dc.w    pscale.a_41F2-.a_41AC
+pscale:
             bfextu  (-$E8,A6){0:3},D0
             bfextu  (-$E0,A6){0:3},D1
             bclr    #$2,D0
             bclr    #$2,D1
             lsl.b   #$2,D1
             or.b    D0,D1
-            lea     (.a_41AC.w,PC),A1
+            lea     (prem.a_41AC.w,PC),A1
             adda.w  (0,A1,D1.w*2),A1
             jmp     (A1)
 .a_41EE:
-            bra.w   sub_408909B6
+            bra.w   t_operr
 .a_41F2:
-            bra.w   InstallFPSP+$392A
+            bra.w   dst_nan
 .a_41F6:
             btst    #$7,(-$D8,A6)
-            beq.w   sub_408914C0
-            bra.w   sub_408914D0
+            beq.w   ld_pzero
+            bra.w   ld_mzero
 .a_4204:
             btst    #$7,(-$D8,A6)
-            beq.b   sub_40891138.L4
-            bra.w   sub_40891496
+            beq.b   ld_pinf
+            bra.w   ld_minf
 .a_4210:
-            bra.w   InstallFPSP+$39A0
+            bra.w   src_nan
+ssincosz:
             btst    #$7,(-$CC,A6)
             beq.b   .a_4224
-            fmove.s  (sub_40890C9C.L7.w,PC),FP0
+            fmove.s  (MZERO.w,PC),FP0
             bra.b   .a_422A
 .a_4224:
             fmove.b  #$0,FP0
 .a_422A:
-            fmovem.x (sub_40890C9C.L6.w,PC),FP1
-            bra.w   sub_40891984.a_51D4
-            fmove.x  (InstallFPSP+$3B50.w,PC),FP1
-            bsr.w   sub_40891984.a_51D4
-            bra.w   sub_408909B6
+            fmovem.x (PONE.w,PC),FP1
+            bra.w   ssincos.a_51D4
+ssincosi:
+            fmove.x  (QNAN.w,PC),FP1
+            bsr.w   ssincos.a_51D4
+            bra.w   t_operr
+ssincosnan:
             move.l  (-$CC,A6),(-$74,A6)
             move.l  (-$C8,A6),(-$70,A6)
             move.l  (-$C4,A6),(-$6C,A6)
             bset    #$6,(-$70,A6)
             fmovem.x (-$74,A6),FP1
-            bsr.w   sub_40891984.a_51D4
-            bra.w   InstallFPSP+$39A0
-.L2:
-            fmove.x sub_408934EA.L43,FP0
+            bsr.w   ssincos.a_51D4
+            bra.w   src_nan
+ld_ppi2:
+            fmove.x PIBY2,FP0
             bra.w   sub_40890AB4.L4
-.L3:
-            fmove.x sub_40890C9C.L8,FP0
+ld_mpi2:
+            fmove.x MPIBY2,FP0
             ori.l   #$8000000,(-$7C,A6)
             bra.w   sub_40890AB4.L4
-.L4:
+ld_pinf:
             fmove.s #"$7F800000",FP0
             ori.l   #$2000000,(-$7C,A6)
             rts
-sub_40891496:
+ld_minf:
             fmove.s #"$FF800000",FP0
             ori.l   #$A000000,(-$7C,A6)
             rts
-sub_408914A8:
-            fmove.x sub_40890C9C.L6,FP0
+ld_pone:
+            fmove.x PONE,FP0
             rts
-sub_408914B0:
+ld_mone:
             fmove.b #$FF,FP0
             ori.l   #$8000000,(-$7C,A6)
             rts
-sub_408914C0:
+ld_pzero:
             fmove.b #0,FP0
             ori.l   #$4000000,(-$7C,A6)
             rts
-sub_408914D0:
-            fmove.s sub_40890C9C.L7,FP0
+ld_mzero:
+            fmove.s MZERO,FP0
             ori.l   #$C000000,(-$7C,A6)
             rts

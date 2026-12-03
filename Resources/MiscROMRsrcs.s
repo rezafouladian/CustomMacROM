@@ -2,19 +2,21 @@
 
             EXPORT  RsrcEntryPICT_501
 
-            IMPORT  BaseOfROM,RsrcEntryapad_0
+            IMPORT  BaseOfROM,RsrcEntryDRVR_50
 
-            SECTION "MiscROMRsrcs",CODE
+            SECTION "MiscROMRsrcs",CODE,ALIGN[16]
+RsrcBase:
 
 RsrcEntryPICT_501:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'PICT' 501 "Decrypt Data" (276 bytes) - Combo mask
-            dc.l    RsrcEntryapad_0-BaseOfROM       ; Next entry
+            dc.l    RsrcEntryDRVR_50-BaseOfROM       ; Next entry
             dc.l    RsrcPICT_501-BaseOfROM          ; Data
             dc.b    'PICT'                          ; Type
             dc.w    501                             ; ID
             dc.b    $58                             ; Attributes
             dc.b    12,'Decrypt Data'               ; Name
-            dc.l    $C0A00000,$00000120,$000001BC   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(RsrcPICT_501_End-RsrcPICT_501+27)&-16,$0000019C   ; Block header
 RsrcPICT_501:
             dc.b    $01,$12,$00,$7B,$00,$52,$00,$93,$00,$91,$11,$01,$A0,$00,$82,$A0
             dc.b    $00,$8E,$01,$00,$0A,$00,$00,$00,$00,$02,$D0,$02,$40,$98,$00,$0A
@@ -34,6 +36,6 @@ RsrcPICT_501:
             dc.b    $1B,$36,$D9,$B6,$FF,$00,$0B,$07,$0F,$0F,$0E,$6C,$19,$9E,$F1,$B6
             dc.b    $FF,$00,$02,$F7,$00,$02,$F7,$00,$02,$F7,$00,$A0,$00,$8F,$A0,$00
             dc.b    $83,$FF,$00,$00
-            ds.b    12
+RsrcPICT_501_End:
 
             EVEN

@@ -1,45 +1,45 @@
-.L1:
+mns_inf:
             dc.l    $FFFF0000,$00000000,$00000000
-.L2:
+pls_inf:
             dc.l    $7FFF0000,$00000000,$00000000
-.L3:
+nan:
             dc.l    $7FFF0000,$FFFFFFFF,$FFFFFFFF  ; added <4/9/91, JPO>			<T3>
-.L4:
+t_dz2:
             bset    #3,(-$7C,A6)
             fmove.l #0,FPSR
             btst    #2,(-$7E,A6)
-            bne.b   sub_4089099A.L1
-            bra.b   .L6
-.L5:
+            bne.b   dz_ena_end
+            bra.b   m_inf
+t_dz:
             fmove.l #0,FPSR
             btst    #2,(-$7E,A6)
-            bne.b   sub_4089099A
+            bne.b   dz_ena
             btst    #7,(-$CC,A6)
-            beq.b   .L7
-.L6:
-            fmovem.x .L1(PC),FP0
+            beq.b   p_inf
+m_inf:
+            fmovem.x mns_inf(PC),FP0
             bset    #3,(-$7C,A6)
-            bra.b   .L8
-.L7:
-            fmovem.x .L2(PC),FP0
-.L8:
+            bra.b   set_fpsr
+p_inf:
+            fmovem.x pls_inf(PC),FP0
+set_fpsr:
             ori.l   #$2000410,(-$7C,A6)
             rts
-sub_4089099A:
+dz_ena:
             btst    #7,(-$CC,A6)
-            beq.b   .L1
+            beq.b   dz_ena_end
             bset    #3,(-$7C,A6)
-.L1:
+dz_ena_end:
             ori.l   #$2000410,(-$7C,A6)
             st      (-$4C,A6)
             rts
-sub_408909B6:
+t_operr:
             ori.l   #$1002080,(-$7C,A6)
             btst    #5,(-$7E,A6)
-            bne.b   .L1
-            fmovem.x sub_40890882.L3(PC),FP0
+            bne.b   op_ena
+            fmovem.x nan(PC),FP0
             rts
-.L1:
+op_ena:
             st      (-$4C,A6)
             rts
 sub_408909D4:
@@ -79,7 +79,7 @@ sub_408909D4:
             bfclr   (A0){1:15}
             bra.b   .L5
 .L4:
-            bsr.w   sub_4088FCF8
+            bsr.w   nrm_set
 .L5:
             fmovem.x (A0),FP0
             rts
@@ -130,13 +130,14 @@ sub_40890AB4:
 .L4:
             ori.l   #$208,(-$7C,A6)
             rts
-sub_40890B12:
+t_frcinx:
             ori.l   #$208,(-$7C,A6)
             btst    #3,(-$7A,A6)
             beq.b   .L1
             bset    #5,(-$79,A6)
 .L1:
             rts
+dst_nan:
             btst    #7,(-$D8,A6)
             beq.b   .L2
             bset    #3,(-$7C,A6)
@@ -167,6 +168,7 @@ sub_40890B12:
             fmove.x (-$D8,A6),FP0
             ori.l   #$1004080,(-$7C,A6)
             rts
+src_nan:
             btst    #7,(-$CC,A6)
             beq.b   .L6
             bset    #3,(-$7C,A6)
@@ -189,10 +191,10 @@ sub_40890B12:
             fmove.x (-$CC,A6),FP0
             ori.l   #$1004080,(-$7C,A6)
             rts
-.L16:
+t_extdnrm:
             ori.l   #$A28,(-$7C,A6)
-            bra.b   .L10
-.L9:
+            bra.b   t_resdnrm.L10
+t_resdnrm:
             ori.l   #$800,(-$7C,A6)
 .L10:
             btst    #3,(-$7E,A6)
@@ -206,7 +208,7 @@ sub_40890B12:
             sne     (2,A0)
             tst.w   (A0)
             beq.b   .L11
-            bsr.w   sub_4088FCF8
+            bsr.w   nrm_set
 .L11:
             bclr    #7,(A0)
             bfclr   (2,A0){0:8}
@@ -248,7 +250,7 @@ sub_40890C9C:
             btst    #7,(A0)
             sne     (2,A0)
             bclr    #7,(-$E0,A2)
-            bsr.w   sub_4088FCF8
+            bsr.w   nrm_set
             bclr    #7,(A0)
             bfclr   (2,A0){0:8}
             beq.b   .L1
@@ -261,7 +263,7 @@ sub_40890C9C:
             btst    #7,(A0)
             sne     (2,A0)
             bclr    #7,(-$E8,A2)
-            bsr.w   sub_4088FCF8
+            bsr.w   nrm_set
             bclr    #7,(A0)
             bfclr   (2,A0){0:8}
             beq.b   .L3

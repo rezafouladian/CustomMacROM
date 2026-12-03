@@ -281,7 +281,7 @@ FndFCB:
             move.l  A2,D2
             move.w  ($1C,A0),D0
 .L1:
-            bsr.w   sub_408108C6
+            bsr.w   Gt1stFCB
 .L2:
             move.l  (0,A1,D1.w),D3
             beq.b   .L5
@@ -299,7 +299,7 @@ FndFCB:
             subq.w  #1,D0
             beq.b   .L6
 .L5:
-            bsr.w   sub_408108CE
+            bsr.w   GtNxtFCB
             bcs.b   .L2
             moveq   #-$26,D0
             bra.b   .L7
@@ -309,6 +309,7 @@ FndFCB:
 .L7:
             tst.w   D0
             rts
+.t_40811DA4:
             bsr.w   FSQueue
             bsr.w   sub_40811C86
             bne.b   .L8

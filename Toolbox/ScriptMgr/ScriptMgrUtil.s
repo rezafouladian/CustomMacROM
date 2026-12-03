@@ -2,7 +2,7 @@
 
             EXPORT  XSCRIPTUTIL,BitBucket,STDEXIT,STDUNLINK,utilTable,utilTableBase
 
-            IMPORT  SwapIcon,SwapKybd,A
+            IMPORT  SwapIcon,SwapKybd,A,FormatOrder,InitDateCache,IntlTokenize,LongDate2Secs,LongSecs2Date,String2Date,String2Time,StyledLineBreak,ToggleDate,ValidDate,xForm2Str,xFormStr2X,xFormX2Str,xStr2Form
 
             SECTION "ScriptMgrUtil",CODE,ALIGN[16]
 
@@ -34,10 +34,29 @@ XSCRIPTUTIL:
             movea.l (0,A0,D0.w),A0
             jmp     (A0)
 utilTableBase:
-            dc.w    $0444,$29F4,$32A4,$2714,$20A4,$04E4,$0954,$07F4
-            dc.w    $120C,$0E24,$0C14,$1634,$1584,$13C4
+            dc.w    ValidDate-utilTable
+            dc.w    xFormStr2X-utilTable
+            dc.w    xFormX2Str-utilTable
+            dc.w    xForm2Str-utilTable
+            dc.w    xStr2Form-utilTable
+            dc.w    ToggleDate-utilTable
+            dc.w    LongSecs2Date-utilTable
+            dc.w    LongDate2Secs-utilTable
+            dc.w    String2Time-utilTable
+            dc.w    String2Date-utilTable
+            dc.w    InitDateCache-utilTable
+            dc.w    IntlTokenize-utilTable
+            dc.w    FormatOrder-utilTable
+            dc.w    StyledLineBreak-utilTable
 utilTable:
-            dc.w    $006E,$0094,$0132,$00C0,$0206,$0246,$02B6,$032A
+            dc.w    FontScript-utilTable
+            dc.w    IntlScript-utilTable
+            dc.w    KeyScript-utilTable
+            dc.w    Font2Script-utilTable
+            dc.w    GetEnvirons-utilTable
+            dc.w    SetEnvirons-utilTable
+            dc.w    GetScript-utilTable
+            dc.w    SetScript-utilTable
 .L1:
             dc.w    $1012,$1416,$181A,$1C1E,$200C,$0E08,$0A00,$0204
             dc.w    $0600
@@ -47,7 +66,7 @@ utilTable:
             dc.w    $000C
 .L3:
             subq.w  #6,SP
-            bsr.b   sub_4081E3DA
+            bsr.b   FontScript
             addq.w  #2,SP
             movea.l ($24,A0),A0
             jmp     (A0)
@@ -68,7 +87,7 @@ BitBucketReg:
 .L2:
             dbra    D0,.L1
             jmp     (A0)
-sub_4081E3DA:
+FontScript:
             tst.b   QDExist
             beq.b   .L2
 .L1:
@@ -86,7 +105,8 @@ sub_4081E3DA:
             move.b  (6,A1),D1
             move.l  (SP)+,D2
             addq.l  #4,SP
-            bra.b   .L7
+            bra.b   Font2Script.L7
+IntlScript:
             tst.b   QDExist
             beq.b   .L5
 .L4:
@@ -106,7 +126,8 @@ sub_4081E3DA:
             or.b    (6,A1),D1
             move.l  (SP)+,D2
             addq.l  #4,SP
-            bra.b   .L7
+            bra.b   Font2Script.L7
+Font2Script:
             move.l  (SP)+,D2
             addq.l  #4,SP
             movea.l IntlSpec,A1
@@ -156,6 +177,7 @@ sub_4081E3DA:
             move.w  D0,(SP)
             movea.l D2,A1
             jmp     (A1)
+KeyScript:
             link.w  A6,#0
             move.l  A2,-(SP)
             movea.l IntlSpec,A2
@@ -238,13 +260,14 @@ sub_4081E3DA:
             movea.l (SP)+,A2
             move.w  #6,D0
             bra.w   STDUNLINK
+GetEnvirons:
             link.w  A6,#0
             moveq   #0,D0
             movea.l IntlSpec,A1
             move.w  ($C,A6),D2
             cmpi.w  #$22,D2
             bhi.b   .L26
-            lea     .L31,A0
+            lea     SetEnvirons.L31,A0
             moveq   #0,D1
             adda.w  D2,A0
             move.b  (A0)+,D1
@@ -264,6 +287,7 @@ sub_4081E3DA:
             move.l  D0,($E,A6)
             move.w  #6,D0
             bra.w   STDUNLINK
+SetEnvirons:
             link.w  A6,#0
             move.w  #$FFFF,($12,A6)
             movea.l IntlSpec,A1
@@ -297,6 +321,7 @@ sub_4081E3DA:
             dc.w    $0002,$0202,$0401,$0501,$0601,$0701,$0801,$0901
             dc.w    $1604,$2602,$2802,$2A02,$3402,$3C04,$3604,$0A04
             dc.w    $0E04,$3A02
+GetScript:
             link.w  A6,#0
             move.w  ($E,A6),D0
             cmpi.w  #$40,D0
@@ -325,7 +350,7 @@ sub_4081E3DA:
 .L35:
             cmpi.w  #$54,D2
             bhi.b   .L38
-            lea     .L48,A0
+            lea     SetScript.L48,A0
             moveq   #0,D1
             adda.w  D2,A0
             move.b  (A0)+,D1
@@ -346,6 +371,7 @@ sub_4081E3DA:
             move.l  D0,($10,A6)
             move.w  #8,D0
             bra.w   STDUNLINK
+SetScript:
             link.w  A6,#0
             move.w  ($12,A6),D0
             cmpi.w  #$40,D0

@@ -1,6 +1,9 @@
+smod:
             clr.l   (-$44,A6)
-            bra.b   InstallFPSP+$45CE
+            bra.b   mod_rem
+srem:
             move.l  #$1,(-$44,A6)
+mod_rem:
             movem.l D2-D7/A2,-(SP)
             suba.l  A2,A2
             bfextu  (A0){1:15},D3

@@ -1,7 +1,15 @@
 CrsrCore:
 InitCrTable:
-            dc.w    $02F0,$0322,$0362,$0AC0,$0AD0,$0310,$052A,$02E2
-            dc.w    $05F0,$03C4
+            dc.w    HideCursor_CrsrCore-InitCrTable
+            dc.w    ShowCursor_CrsrCore-InitCrTable
+            dc.w    ShieldCursor_CrsrCore-InitCrTable
+            dc.w    ScrnAddress-InitCrTable
+            dc.w    ScrnSize-InitCrTable
+            dc.w    InitCursor_CrsrCore-InitCrTable
+            dc.w    SetCursor_CrsrCore-InitCrTable
+            dc.w    ObscureCursor_CrsrCore-InitCrTable
+            dc.w    AllocCrsr-InitCrTable
+            dc.w    SetCCursor_CrsrCore-InitCrTable
 CrsrVBLTask:
             tst.b   CrsrNew
             beq.w   .L19
@@ -293,9 +301,11 @@ CURSORSECT:
 .L2:
             movem.l (SP)+,D0/A0-A1
             rts
+ObscureCursor_CrsrCore:
             move.b  #1,CrsrBusy
             move.b  #1,CrsrObscure
             bra.b   ERASECURSOR
+HideCursor_CrsrCore:
             move.b  #1,CrsrBusy
             subq.w  #1,CrsrState
 ERASECURSOR:
@@ -306,10 +316,12 @@ ERASECURSOR:
 .L1:
             clr.b   CrsrBusy
             rts
+InitCursor_CrsrCore:
             move.b  #1,CrsrBusy
             clr.b   CrsrObscure
             clr.w   CrsrState
             clr.w   ($D4C).w
+ShowCursor_CrsrCore:
             move.b  #1,CrsrBusy
             tst.w   ($D4C).w
             beq.b   .L2
@@ -331,6 +343,7 @@ DRAWCURSOR:
 .L1:
             clr.b   CrsrBusy
             rts
+ShieldCursor_CrsrCore:
             tst.w   ($D4C).w
             beq.b   .L6
             movem.l D0/A0,-(SP)
@@ -371,6 +384,7 @@ DRAWCURSOR:
             move.l  (SP)+,(SP)
             move.l  (SP)+,(SP)
             rts
+SetCCursor_CrsrCore:
             movem.l D3-D4/A2-A4,-(SP)
             movea.l ($18,SP),A2
             movea.l A2,A0
@@ -486,6 +500,7 @@ GetMainCrsr:
             move.w  ($30,A0),($3A,A1)
             move.w  ($2E,A0),($4C,A1)
             rts
+SetCursor_CrsrCore:
             movea.l ([CrsrPtr.w]),A0
             move.b  #1,CrsrBusy
             move.w  #$8000,(A0)

@@ -1,5 +1,6 @@
+SRC_BNDS:
             dc.w    $3FFF,$400C
-.a_47B2:
+sscale:
             fmove.l #$0,FPCR
             moveq   #$0,D1
             move.w  (-$D8,A6),D1
@@ -7,20 +8,21 @@
             andi.l  #$7FFF,D1
             move.w  (-$CC,A6),D0
             andi.w  #$7FFF,D0
-            cmp2.w  (InstallFPSP+$47AE.w,PC),D0
-            bcc.b   InstallFPSP+$4804
+            cmp2.w  (SRC_BNDS.w,PC),D0
+            bcc.b   src_in
             cmpi.w  #$400C,D0
-            bge.w   InstallFPSP+$4A32
+            bge.w   src_out
             move.b  (-$E0,A6),D0
             andi.b  #$E0,D0
             tst.b   D0
-            beq.b   .a_47F6
+            beq.b   no_denorm
             lea     (-$D8,A6),A0
-            bra.w   sub_40890B12.L9
-.a_47F6:
+            bra.w   t_resdnrm
+no_denorm:
             fmove.l (-$80,A6),FPCR
             fmove.x  (-$D8,A6),FP0
             rts
+src_in:
             fmove.x (-$CC,A6),FP0
             fmove.l #$10,FPCR
             fmove.l FP0,D0
@@ -60,7 +62,7 @@
             move.w  D1,(-$D8,A6)
             ori.l   #$800,(-$7C,A6)
             lea     (-$D8,A6),A0
-            bra.w   sub_40890B12.L9
+            bra.w   t_resdnrm
 .L10:
             move.w  D1,(-$D8,A6)
             fmove.l (-$80,A6),FPCR
@@ -156,7 +158,7 @@
             ori.l   #$8000000,(-$7C,A6)
 .L23:
             lea     (-$D8,A6),A0
-            bra.w   sub_40890B12.L9
+            bra.w   t_resdnrm
 .L24:
             movem.l D2-D3,-(SP)
             move.w  (-$D8,A6),D1
@@ -196,7 +198,8 @@
             ori.l   #$800,(-$7C,A6)
             movem.l (SP)+,D2-D3
             lea     (-$D8,A6),A0
-            bra.w   sub_40890B12.L9
+            bra.w   t_resdnrm
+src_out:
             tst.b   (-$54,A6)
             beq.b   .L30
             ori.l   #$8000,D1

@@ -2,7 +2,7 @@
 
             EXPORT  INITSCSIDONE,InitSCSIMgr,SCSIINTHNDRESUME
 
-            IMPORT  FASTREADOSS,FASTWRITEOSS,INITSCSIMGRPATCH1,INITSCSIMGRPATCH2,INSTALLSCSIINTHND96,PFastReadOSS
+            IMPORT  FASTREADOSS,FASTWRITEOSS,INITSCSIMGRPATCH1,INITSCSIMGRPATCH2,INSTALLSCSIINTHND96,PFastReadOSS,ARB,AltBusCall,BUSERRHANDLER,CLEARIRQ,COMMAND,ClearBus,ClearState,DATADMA,DATAIO,DELAY22,DISENABLE,DoBusInfo,DoKillio,DoRequestIO,EnDequeue,FASTWRITE,FIND,FastComp,FastRead,LogError,MSGBUSDEVRST,MSGCMDCOMPLETE,MSGDISCONNECT,MSGIDENTIFYIN,MSGIDENTIFYOUT,MSGIN,MSGINVALIDIN,MSGINVALIDOUT,MSGKILLIO,MSGLCCF,MSGMSGREJIN,MSGMSGREJOUT,MSGNOOP,MSGOUT,MSGRESTOREPTRS,MSGSAVEDATAPTR,Message,PFASTWRITE,PFastRead,Preflight,ResetBus,SETTIMER,SETUP,STATUSPHASE,Sel,SlowComp,SlowRead,SlowWrite,Transfer,DOSCSICOMPLETE,DOSCSIMSGIN,DOSCSIMSGOUT,DOSCSISELECT,DoSCSICmd,DoSCSIGet,DoSCSIReset,DoSCSIStat,NewSCSIRBlind,NewSCSIRead,NewSCSIWBlind,NewSCSIWrite,Unimplemented_
             IMPORT  PFASTWRITEOSS,SCSIDT,SCSIIntHnd,SCSIMgr,TIMETASK,VFASTREADOSS
             IMPORT  VFASTWRITEOSS
 
@@ -178,29 +178,90 @@ INITSCSIDONE:
             movem.l (SP)+,D0-D7/A0-A5
             rts
 OffsetTbl:
-            dc.w    $0052,$007C,$00CC,$00F4,$01D2,$0120,$0118,$0028
-            dc.w    $011C,$0114,$002E,$00CC,$0230,$0244
+            dc.w    DoSCSIReset-SCSIMgr
+            dc.w    DoSCSIGet-SCSIMgr
+            dc.w    DOSCSISELECT-SCSIMgr
+            dc.w    DoSCSICmd-SCSIMgr
+            dc.w    DOSCSICOMPLETE-SCSIMgr
+            dc.w    NewSCSIRead-SCSIMgr
+            dc.w    NewSCSIWrite-SCSIMgr
+            dc.w    Unimplemented_-SCSIMgr
+            dc.w    NewSCSIRBlind-SCSIMgr
+            dc.w    NewSCSIWBlind-SCSIMgr
+            dc.w    DoSCSIStat-SCSIMgr
+            dc.w    DOSCSISELECT-SCSIMgr
+            dc.w    DOSCSIMSGIN-SCSIMgr
+            dc.w    DOSCSIMSGOUT-SCSIMgr
 OffsetTbl2:
-            dc.w    $13F8,$13F8,$0DD6,$0E4C,$05A4,$05A4,$1276,$0E98
-            dc.w    $18DA,$1934,$1DEE,$1AF4
-            ds.b    4
-            dc.w    $1DEC,$1AF2,$18DA,$1934,$1DEE,$1AF4,$1F6E,0
-            dc.w    $1FD4,0,$0EFC,$0F14,$0F60,0,$1122,$1152
-            dc.w    $118C,$11B2,$1208
-            ds.b    14
-            dc.w    $12BE,$1304,$1330,$1382,$13DA,$1380
-            ds.b    20
-            dc.w    $179C,$07D4,$15F0,$15F8,$06A6,$0A6C,$0966,$0924
-            dc.w    $0826,$0618,$1648,$16EC,$178A,$06BE,$189A,$09DC
-            dc.w    $05A4,$07BC,$1604,$1518
-            ds.b    24
-            dc.w    $053C,$0562,$056C
-            ds.b    8
-            dc.w    $051A
+            dc.w    DATAIO-SCSIMgr
+            dc.w    DATAIO-SCSIMgr
+            dc.w    COMMAND-SCSIMgr
+            dc.w    STATUSPHASE-SCSIMgr
+            dc.w    ResetBus-SCSIMgr
+            dc.w    ResetBus-SCSIMgr
+            dc.w    MSGOUT-SCSIMgr
+            dc.w    MSGIN-SCSIMgr
+            dc.w    SlowRead-SCSIMgr
+            dc.w    SlowWrite-SCSIMgr
+            dc.w    FastRead-SCSIMgr
+            dc.w    FASTWRITE-SCSIMgr
+            dc.w    0,0
+            dc.w    PFastRead-SCSIMgr
+            dc.w    PFASTWRITE-SCSIMgr
+            dc.w    SlowRead-SCSIMgr
+            dc.w    SlowWrite-SCSIMgr
+            dc.w    FastRead-SCSIMgr
+            dc.w    FASTWRITE-SCSIMgr
+            dc.w    SlowComp-SCSIMgr
+            dc.w    0
+            dc.w    FastComp-SCSIMgr
+            dc.w    0
+            dc.w    MSGINVALIDIN-SCSIMgr
+            dc.w    MSGIDENTIFYIN-SCSIMgr
+            dc.w    MSGCMDCOMPLETE-SCSIMgr
+            dc.w    0
+            dc.w    MSGSAVEDATAPTR-SCSIMgr
+            dc.w    MSGRESTOREPTRS-SCSIMgr
+            dc.w    MSGDISCONNECT-SCSIMgr
+            dc.w    MSGMSGREJIN-SCSIMgr
+            dc.w    MSGLCCF-SCSIMgr
+            dc.w    0,0,0,0,0,0,0
+            dc.w    MSGIDENTIFYOUT-SCSIMgr
+            dc.w    MSGMSGREJOUT-SCSIMgr
+            dc.w    MSGINVALIDOUT-SCSIMgr
+            dc.w    MSGKILLIO-SCSIMgr
+            dc.w    MSGNOOP-SCSIMgr
+            dc.w    MSGBUSDEVRST-SCSIMgr
+            dc.w    0,0,0,0,0,0,0,0,0,0
+            dc.w    SCSIIntHnd-SCSIMgr
+            dc.w    Message-SCSIMgr
+            dc.w    CLEARIRQ-SCSIMgr
+            dc.w    DISENABLE-SCSIMgr
+            dc.w    LogError-SCSIMgr
+            dc.w    SCSIDT-SCSIMgr
+            dc.w    FIND-SCSIMgr
+            dc.w    SETUP-SCSIMgr
+            dc.w    Preflight-SCSIMgr
+            dc.w    EnDequeue-SCSIMgr
+            dc.w    ARB-SCSIMgr
+            dc.w    Sel-SCSIMgr
+            dc.w    DELAY22-SCSIMgr
+            dc.w    ClearState-SCSIMgr
+            dc.w    Transfer-SCSIMgr
+            dc.w    SETTIMER-SCSIMgr
+            dc.w    ResetBus-SCSIMgr
+            dc.w    ClearBus-SCSIMgr
+            dc.w    BUSERRHANDLER-SCSIMgr
+            dc.w    DATADMA-SCSIMgr
+            dc.w    0,0,0,0,0,0,0,0,0,0,0,0
+            dc.w    DoRequestIO-SCSIMgr
+            dc.w    DoKillio-SCSIMgr
+            dc.w    DoBusInfo-SCSIMgr
+            dc.w    0,0,0,0
+            dc.w    AltBusCall-SCSIMgr
 msgTbl:
             dc.w    $0800,$1014,$1800,$001C
             ds.b    28
             dc.b    '@DHLPTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH'
-            ds.b    30
 
             EVEN

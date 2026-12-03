@@ -2,19 +2,21 @@
 
             EXPORT  RsrcEntryiopc_1
 
-            IMPORT  BaseOfROM,RsrcEntryRSRC_5
+            IMPORT  BaseOfROM,RsrcEntryattx_1
 
             SECTION "SWIMIOP",CODE,ALIGN[16]
+RsrcBase:
 
 RsrcEntryiopc_1:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'iopc' 1 (13316 bytes) - Combo mask
-            dc.l    RsrcEntryRSRC_5-BaseOfROM       ; Next entry
+            dc.l    RsrcEntryattx_1-BaseOfROM       ; Next entry
             dc.l    Rsrciopc_1-BaseOfROM            ; Data
             dc.b    'iopc'                          ; Type
             dc.w    1                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            dc.l    $C0A00000,$00003410,$000001A4   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(Rsrciopc_1_End-Rsrciopc_1+27)&-16,$0000018C   ; Block header
 Rsrciopc_1:
             dc.b    $58,$00,$7C,$52,$18,$85,$87,$BD,$00,$78,$19,$00,$79,$0D,$00,$7A
             dc.b    $85,$8C,$AD,$00,$77,$8D,$40,$F0,$BD,$00,$77,$8D,$40,$F0,$A5,$87
@@ -849,4 +851,5 @@ Rsrciopc_1:
             dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
             dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 
+Rsrciopc_1_End:
             EVEN

@@ -5,6 +5,7 @@
             IMPORT  BaseOfROM,RsrcEntryMBDF_0
 
             SECTION "ScrollBarCDEF",CODE,ALIGN[16]
+RsrcBase:
 
 RsrcEntryCDEF_1:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'CDEF' 1 (1492 bytes) - Combo mask
@@ -14,7 +15,8 @@ RsrcEntryCDEF_1:
             dc.w    1                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            dc.l    $C0A00000,$000005E0,$000000F4   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(RsrcCDEF_1_End-RsrcCDEF_1+27)&-16,$000000F4   ; Block header
 RsrcCDEF_1:
             bra.b   .L1
             dc.w    0,$4344,$4546,$0001,$000A
@@ -523,5 +525,6 @@ RoundOff:
             addq.w  #1,D4
             move.w  D4,($10,A4)
             rts
+RsrcCDEF_1_End:
 
             EVEN

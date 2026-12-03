@@ -337,15 +337,7 @@ PRAMInitTbl:
             ds.b    14
 ReadTime:
             movem.l D1-D2/D4-D5/A0/A2-A3,-(SP)
-            BigJmp  ReadTimePatch,A0                ; Overpatched: rest of the read loop zeroed
-            ds.b    24
-            ; Unreachable tail of the original ReadTime (same as ReadTimePatch .L4)
-            moveq   #-$55,D0
-            move.l  Scratch20,TimeLM
-.NoEntry:
-            movem.l (SP)+,D1-D2/D4-D5/A0/A2-A3
-            tst.w   D0
-            rts
+            BigJmp  ReadTimePatch,A0                ; Overpatched: the read loop is in ReadTimePatch
 WriteTime:
             BigJmp  WRITETIMEPATCH,A0
 WriteTimePatchRtn:

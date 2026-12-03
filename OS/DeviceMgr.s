@@ -7,11 +7,13 @@
             IMPORT  FileClose,FileOpen,FileRead,OPENPATCH,QStuff,READUPDATE
             IMPORT  WRITEUPDATE
 
-            SECTION "DeviceMgr",CODE
+            SECTION "DeviceMgr",CODE,ALIGN[16]
 
 FSIODneTbl:
 IOCORE:
-            dc.w    $0006,$004A,$0052
+            dc.w    Fetch-FSIODneTbl
+            dc.w    Stash-FSIODneTbl
+            dc.w    IODone-FSIODneTbl
 Fetch:
             bclr    #$F,D0
 .L1:

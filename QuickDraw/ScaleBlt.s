@@ -1,4 +1,4 @@
-SCALEBLT:
+scaleBlt:
             move.l  SP,(-$258,A6)
             move.l  D0,(-$208,A6)
             move.l  D1,(-$20C,A6)
@@ -7,41 +7,41 @@ SCALEBLT:
             lsr.l   #2,D0
             subi.l  #$640,D0
             move.l  D0,(-$84,A6)
-            bpl.b   .L1
+            bpl.b   .stkOK
             jsr     ([$1C5C.w])
-.L1:
+.stkOK:
             move.w  (-$14A,A6),D0
-            beq.w   .L10
+            beq.w   HasClut
             cmpi.w  #$10,D0
-            bne.w   .L26
+            bne.w   done
             clr.l   (-$2A4,A6)
             move.w  D4,D5
             lsl.w   #3,D5
             cmpi.w  #4,D3
-            beq.b   .L2
+            beq.b   .src16
             bset    #2,D5
-.L2:
+.src16:
             movea.l ([TheGDevice.w]),A2
             cmpi.w  #$10,(-$D6,A6)
-            beq.w   .L9
+            beq.w   DirectSrc
             movea.l ([$16.w,A2]),A1
             movea.l ($2A,A1),A0
             move.l  ([A0]),D1
             movea.l ([6.w,A2]),A0
             cmp.l   (A0),D1
-            beq.b   .L4
+            beq.b   .L1
             move.l  ($2A,A1),-(SP)
             move.l  (6,A2),-(SP)
             move.w  ($A,A2),-(SP)
             jsr     ([$16E4.w])
             tst.w   QDErr
-            beq.b   .L3
+            beq.b   .noErr
             addq.w  #4,SP
-            bra.w   .L26
-.L3:
+            bra.w   done
+.noErr:
             movea.l ([TheGDevice.w]),A2
             movea.l ([6.w,A2]),A0
-.L4:
+.L1:
             addq.w  #6,A0
             move.l  A0,(-$28C,A6)
             subq.w  #6,A0
@@ -55,16 +55,16 @@ SCALEBLT:
             lsl.l   D2,D0
             lea     (6,A0,D0.l),A1
             tst.w   (2,A1)
-            bpl.b   .L5
+            bpl.b   .chkDither
             addq.w  #6,A1
             move.l  A1,(-$290,A6)
             addq.w  #2,D5
             moveq   #$28,D0
             cmp.l   (A0),D0
-            beq.b   .L9
-.L5:
+            beq.b   DirectSrc
+.chkDither:
             tst.b   (-$A5,A6)
-            beq.b   .L9
+            beq.b   DirectSrc
             addq.w  #1,D5
             moveq   #0,D0
             move.w  (-$206,A6),D0
@@ -72,23 +72,23 @@ SCALEBLT:
             addi.l  #$80,D0
             lsr.l   D4,D0
             btst    #1,D5
-            bne.b   .L6
+            bne.b   .gray
             move.w  D0,D1
             add.w   D0,D0
             add.w   D1,D0
-.L6:
+.gray:
             lsr.w   #1,D0
             sub.l   D0,(-$84,A6)
-            bpl.b   .L7
+            bpl.b   .stkOK2
             jsr     ([$1C5C.w])
-.L7:
+.stkOK2:
             clr.l   -(SP)
-.L8:
+.ClearB:
             clr.l   -(SP)
-            dbra    D0,.L8
+            dbra    D0,.ClearB
             move.l  SP,(-$2A4,A6)
             clr.b   (-$2A9,A6)
-.L9:
+DirectSrc:
             move.w  D5,D0
             lsr.w   #3,D0
             lea     ($1CC8.w,D0.w*4),A0
@@ -96,8 +96,8 @@ SCALEBLT:
             andi.w  #7,D5
             adda.l  (0,A0,D5.w*4),A0
             move.l  A0,(-$228,A6)
-            bra.w   .L17
-.L10:
+            bra.w   gotScaleCase
+HasClut:
             move.w  D4,D5
             lsl.w   #2,D5
             or.w    D3,D5
@@ -105,26 +105,26 @@ SCALEBLT:
             moveq   #1,D0
             lsl.w   D1,D0
             sub.l   D0,(-$84,A6)
-            bpl.b   .L11
+            bpl.b   .stkOK
             jsr     ([$1C5C.w])
-.L11:
+.stkOK:
             moveq   #0,D7
             cmpi.w  #1,(-$D4,A6)
-            bne.b   .L12
+            bne.b   .PROCOK
             movea.l ($28,A6),A1
             tst.w   (4,A1)
-            bmi.b   .L12
+            bmi.b   .PROCOK
             moveq   #1,D7
             pea     ONEBITPROC
             jsr     ([$16E8.w])
-.L12:
+.PROCOK:
             movea.l (-$1D0,A6),A5
             move.l  A4,-(SP)
             move.w  #$20,-(SP)
             jsr     ([$1A38.w])
             move.w  (-$148,A6),D1
             cmp.w   (-$D4,A6),D1
-            bne.b   .L15
+            bne.b   .ScaleOK
             moveq   #1,D0
             lsl.w   D1,D0
             move.w  D0,D1
@@ -132,27 +132,27 @@ SCALEBLT:
             subq.w  #1,D0
             movea.l SP,A0
             adda.w  D1,A0
-.L13:
+.L1:
             cmp.l   -(A0),D0
-            dbne    D0,.L13
-            bne.b   .L15
+            dbne    D0,.L1
+            bne.b   .ScaleOK
             tst.w   D7
-            beq.b   .L14
+            beq.b   .NOPRC
             pea     ONEBITPROC
             jsr     ([$1730.w])
-.L14:
+.NOPRC:
             lea     (-$F4,A6),A5
             move.l  (-$1C8,A6),D7
             moveq   #0,D0
-            bra.w   .L27
-.L15:
+            bra.w   GoBack
+.ScaleOK:
             move.l  SP,(-$23C,A6)
             lea     (-$F4,A6),A5
             tst.w   D7
-            beq.b   .L16
+            beq.b   IndexedSrc
             pea     ONEBITPROC
             jsr     ([$1730.w])
-.L16:
+IndexedSrc:
             move.w  D5,D0
             lsr.w   #2,D0
             lea     ($1CB0.w,D0.w*4),A0
@@ -160,36 +160,36 @@ SCALEBLT:
             andi.w  #3,D5
             adda.l  (0,A0,D5.w*4),A0
             move.l  A0,(-$228,A6)
-.L17:
+gotScaleCase:
             moveq   #$A,D0
             movea.l ($A,A6),A0
             movea.l (A0),A0
             cmp.w   (A0),D0
-            beq.w   .L18
+            beq.w   .chkVis
             move.l  ($A,A6),-(SP)
             pea     (-$74,A6)
             move.w  #$FFFF,-(SP)
             jsr     ([$1AA4.w])
-            blt.w   .L26
-            bgt.b   .L18
+            blt.w   done
+            bgt.b   .chkVis
             movea.l (-$1D0,A6),A1
             movea.l (A1),A1
             move.l  (-$82,A1),($A,A6)
-.L18:
+.chkVis:
             movea.l ($E,A6),A0
             movea.l (A0),A0
             cmp.w   (A0),D0
-            beq.b   .L19
+            beq.b   .chkClip
             move.l  ($E,A6),-(SP)
             pea     (-$74,A6)
             move.w  #$FFFF,-(SP)
             jsr     ([$1AA4.w])
-            blt.w   .L26
-            bgt.w   .L19
+            blt.w   done
+            bgt.w   .chkClip
             movea.l (-$1D0,A6),A1
             movea.l (A1),A1
             move.l  (-$82,A1),($E,A6)
-.L19:
+.chkClip:
             movea.l ($12,A6),A0
             movea.l (A0),A0
             cmp.w   (A0),D0
@@ -198,7 +198,7 @@ SCALEBLT:
             pea     (-$74,A6)
             move.w  #$FFFF,-(SP)
             jsr     ([$1AA4.w])
-            blt.w   .L26
+            blt.w   done
             bgt.b   .L20
             movea.l (-$1D0,A6),A1
             movea.l (A1),A1
@@ -294,10 +294,10 @@ SCALEBLT:
             move.w  #4,(-$78,A6)
             move.w  (-$148,A6),D4
             move.w  (-$D4,A6),D5
-.L24:
+NXTMASK:
             move.w  (-$70,A6),D2
             sub.w   (-4,A6),D2
-            ble.b   .L26
+            ble.b   done
             move.w  D2,D3
             jsr     ([-$1C.w,A6])
             move.w  D2,D1
@@ -309,33 +309,34 @@ SCALEBLT:
             movea.l (-$2BC,A6),A3
             movea.l (-$228,A6),A2
             jmp     (A2)
-.L26:
+done:
             moveq   #1,D0
-.L27:
+GoBack:
             movea.l (-$258,A6),SP
             rts
+scIndexedto32:
             move.w  (-$1C2,A6),D7
             movea.l (-$23C,A6),A3
-            lea     .L29,A0
+            lea     .first,A0
             move.l  A3,(-$2BC,A6)
             move.l  A0,(-$228,A6)
-            bra.b   .L29
-.L28:
+            bra.b   .first
+.nxtScan:
             move.l  (-$7C,A6),D2
             adda.l  D2,A5
             move.l  (-$1BC,A6),D2
             adda.l  D2,A4
             addq.w  #1,(-4,A6)
             subq.w  #1,D1
-            ble.b   .L24
-.L29:
+            ble.b   NXTMASK
+.first:
             move.l  (-$230,A6),D6
             movea.l A4,A0
             movea.l A5,A2
             movea.l (-$C,A6),A1
-.L30:
+.inst:
             move.l  (A1)+,D3
-            bmi.b   .L28
+            bmi.b   .nxtScan
             adda.w  D3,A2
             lsr.w   #2,D3
             lsl.w   D7,D3
@@ -344,18 +345,19 @@ SCALEBLT:
             lsr.w   #5,D3
             lea     (0,A0,D3.w*4),A0
             swap    D3
-.L31:
+.blit:
             move.l  (A0)+,D5
-.L32:
+.NXPXL:
             bfextu  D5{D6:D4},D0
             move.l  (0,A3,D0.w*4),(A2)+
             add.w   D4,D6
             andi.w  #$1F,D6
-            dbeq    D3,.L32
-            dbne    D3,.L31
-            beq.b   .L30
+            dbeq    D3,.NXPXL
+            dbne    D3,.blit
+            beq.b   .inst
             subq.w  #4,A0
-            bra.b   .L30
+            bra.b   .inst
+sc32to8:
             move.w  (-$29E,A6),D6
             moveq   #8,D7
             sub.w   D6,D7
@@ -363,11 +365,11 @@ SCALEBLT:
             asr.l   #1,D0
             adda.l  D0,A4
             movea.l (-$28C,A6),A3
-            lea     .L34,A0
+            lea     .first,A0
             move.l  A3,(-$2BC,A6)
             move.l  A0,(-$228,A6)
-            bra.b   .L34
-.L33:
+            bra.b   .first
+.nxtScan:
             move.l  (-$7C,A6),D2
             adda.l  D2,A5
             move.l  (-$1BC,A6),D2
@@ -375,16 +377,16 @@ SCALEBLT:
             addq.w  #1,(-4,A6)
             swap    D1
             subq.w  #1,D1
-            ble.w   .L24
-.L34:
+            ble.w   NXTMASK
+.first:
             movea.l A4,A0
             movea.l A5,A2
             movea.l (-$C,A6),A1
             swap    D1
-.L35:
+.inst:
             move.w  #3,D1
             move.l  (A1)+,D3
-            bmi.b   .L33
+            bmi.b   .nxtScan
             adda.w  D3,A2
             lea     (0,A0,D3.w*4),A0
             swap    D3
@@ -423,7 +425,7 @@ SCALEBLT:
             or.l    D5,D0
             move.l  D0,(A2)+
             dbra    D3,.L36
-            bra.b   .L35
+            bra.b   .inst
 .L40:
             move.l  (A0)+,D5
             bra.b   .L43
@@ -453,7 +455,8 @@ SCALEBLT:
             dbra    D1,.L42
             move.l  D0,(A2)+
             dbra    D3,.L41
-            bra.w   .L35
+            bra.w   .inst
+sc32to8gray:
             moveq   #0,D4
             move.l  D4,D6
             move.l  D4,D7
@@ -473,7 +476,7 @@ SCALEBLT:
             addq.w  #1,(-4,A6)
             swap    D1
             subq.w  #1,D1
-            ble.w   .L24
+            ble.w   NXTMASK
 .L46:
             movea.l A4,A0
             movea.l A5,A2
@@ -560,7 +563,7 @@ SCALEBLT:
 .L57:
             move.w  (-$70,A6),D2
             sub.w   (-4,A6),D2
-            ble.w   .L26
+            ble.w   done
             move.w  D2,D3
             jsr     ([-$1C.w,A6])
             move.w  D2,D1
@@ -578,6 +581,7 @@ SCALEBLT:
             movea.l (-$2BC,A6),A3
             movea.l (-$228,A6),A2
             jmp     (A2)
+sc32to8Dither:
             subq.w  #4,SP
             move.l  (-$234,A6),D0
             asr.l   #1,D0
@@ -589,7 +593,7 @@ SCALEBLT:
             lea     sub_4083A430.L1,A0
             move.l  A3,(-$2BC,A6)
             move.l  A0,(-$228,A6)
-            bra.b   .L57
+            bra.b   sc32to8gray.L57
 sub_4083A430:
             move.l  (-$7C,A6),D2
             add.l   D2,(-$200,A6)
@@ -598,7 +602,7 @@ sub_4083A430:
             addq.w  #1,(-4,A6)
             subq.w  #1,(SP)
             move.w  (SP),D1
-            ble.w   SCALEBLT.L57
+            ble.w   sc32to8gray.L57
 .L1:
             movea.l (-$1F8,A6),A0
             movea.l (-$200,A6),A2
@@ -717,35 +721,90 @@ DitherCore8:
             swap    D1
             dbra    D1,.L1
             rts
-            dc.w    $6000,$FC40
+Bogus:                              ; conversion this ROM has no loop for: just returns (success)
+            bra.w   done
 SCDIRTAB1:
-            dc.w    $FFFF,$FFFC,$FFFF,$FFFC,$FFFF,$FFFC,$FFFF,$FFFC
-            dc.w    $FFFF,$FFFC,$FFFF,$FFFC,$FFFF,$FFFC,$FFFF,$FFFC
+            dc.l    Bogus-SCDIRTAB1
+            dc.l    Bogus-SCDIRTAB1
+            dc.l    Bogus-SCDIRTAB1
+            dc.l    Bogus-SCDIRTAB1
+            dc.l    Bogus-SCDIRTAB1
+            dc.l    Bogus-SCDIRTAB1
+            dc.l    Bogus-SCDIRTAB1
+            dc.l    Bogus-SCDIRTAB1
 SCDIRTAB2:
-            dc.w    $FFFF,$FFDC,$FFFF,$FFDC,$FFFF,$FFDC,$FFFF,$FFDC
-            dc.w    $FFFF,$FFDC,$FFFF,$FFDC,$FFFF,$FFDC,$FFFF,$FFDC
+            dc.l    Bogus-SCDIRTAB2
+            dc.l    Bogus-SCDIRTAB2
+            dc.l    Bogus-SCDIRTAB2
+            dc.l    Bogus-SCDIRTAB2
+            dc.l    Bogus-SCDIRTAB2
+            dc.l    Bogus-SCDIRTAB2
+            dc.l    Bogus-SCDIRTAB2
+            dc.l    Bogus-SCDIRTAB2
 SCDIRTAB4:
-            dc.w    $FFFF,$FFBC,$FFFF,$FFBC,$FFFF,$FFBC,$FFFF,$FFBC
-            dc.w    $FFFF,$FFBC,$FFFF,$FFBC,$FFFF,$FFBC,$FFFF,$FFBC
+            dc.l    Bogus-SCDIRTAB4
+            dc.l    Bogus-SCDIRTAB4
+            dc.l    Bogus-SCDIRTAB4
+            dc.l    Bogus-SCDIRTAB4
+            dc.l    Bogus-SCDIRTAB4
+            dc.l    Bogus-SCDIRTAB4
+            dc.l    Bogus-SCDIRTAB4
+            dc.l    Bogus-SCDIRTAB4
 SCDIRTAB8:
-            dc.w    $FFFF,$FF9C,$FFFF,$FF9C,$FFFF,$FF9C,$FFFF,$FF9C
-            dc.w    $FFFF,$FC50,$FFFF,$FE56,$FFFF,$FD2A,$FFFF,$FD2A
+            dc.l    Bogus-SCDIRTAB8
+            dc.l    Bogus-SCDIRTAB8
+            dc.l    Bogus-SCDIRTAB8
+            dc.l    Bogus-SCDIRTAB8
+            dc.l    sc32to8-SCDIRTAB8
+            dc.l    sc32to8Dither-SCDIRTAB8
+            dc.l    sc32to8gray-SCDIRTAB8
+            dc.l    sc32to8gray-SCDIRTAB8
 SCDIRTAB16:
-            dc.w    $FFFF,$FF7C,$FFFF,$FF7C,$FFFF,$FF7C,$FFFF,$FF7C
-            dc.w    $FFFF,$FF7C,$FFFF,$FF7C,$FFFF,$FF7C,$FFFF,$FF7C
+            dc.l    Bogus-SCDIRTAB16
+            dc.l    Bogus-SCDIRTAB16
+            dc.l    Bogus-SCDIRTAB16
+            dc.l    Bogus-SCDIRTAB16
+            dc.l    Bogus-SCDIRTAB16
+            dc.l    Bogus-SCDIRTAB16
+            dc.l    Bogus-SCDIRTAB16
+            dc.l    Bogus-SCDIRTAB16
 SCDIRTAB32:
-            dc.w    $FFFF,$FF5C,$FFFF,$FF5C,$FFFF,$FF5C,$FFFF,$FF5C
-            dc.w    $FFFF,$FF5C,$FFFF,$FF5C,$FFFF,$FF5C,$FFFF,$FF5C
+            dc.l    Bogus-SCDIRTAB32
+            dc.l    Bogus-SCDIRTAB32
+            dc.l    Bogus-SCDIRTAB32
+            dc.l    Bogus-SCDIRTAB32
+            dc.l    Bogus-SCDIRTAB32
+            dc.l    Bogus-SCDIRTAB32
+            dc.l    Bogus-SCDIRTAB32
+            dc.l    Bogus-SCDIRTAB32
 SCINDTAB1:
-            dc.w    $FFFF,$FF3C,$FFFF,$FF3C,$FFFF,$FF3C,$FFFF,$FF3C
+            dc.l    Bogus-SCINDTAB1
+            dc.l    Bogus-SCINDTAB1
+            dc.l    Bogus-SCINDTAB1
+            dc.l    Bogus-SCINDTAB1
 SCINDTAB2:
-            dc.w    $FFFF,$FF2C,$FFFF,$FF2C,$FFFF,$FF2C,$FFFF,$FF2C
+            dc.l    Bogus-SCINDTAB2
+            dc.l    Bogus-SCINDTAB2
+            dc.l    Bogus-SCINDTAB2
+            dc.l    Bogus-SCINDTAB2
 SCINDTAB4:
-            dc.w    $FFFF,$FF1C,$FFFF,$FF1C,$FFFF,$FF1C,$FFFF,$FF1C
+            dc.l    Bogus-SCINDTAB4
+            dc.l    Bogus-SCINDTAB4
+            dc.l    Bogus-SCINDTAB4
+            dc.l    Bogus-SCINDTAB4
 SCINDTAB8:
-            dc.w    $FFFF,$FF0C,$FFFF,$FF0C,$FFFF,$FF0C,$FFFF,$FF0C
+            dc.l    Bogus-SCINDTAB8
+            dc.l    Bogus-SCINDTAB8
+            dc.l    Bogus-SCINDTAB8
+            dc.l    Bogus-SCINDTAB8
 SCINDTAB16:
-            dc.w    $FFFF,$FEFC,$FFFF,$FEFC,$FFFF,$FEFC,$FFFF,$FEFC
+            dc.l    Bogus-SCINDTAB16
+            dc.l    Bogus-SCINDTAB16
+            dc.l    Bogus-SCINDTAB16
+            dc.l    Bogus-SCINDTAB16
 SCINDTAB32:
-            dc.w    $FFFF,$FB36,$FFFF,$FB36,$FFFF,$FB36,$FFFF,$FB36
-            ds.b    12
+            dc.l    scIndexedto32-SCINDTAB32
+            dc.l    scIndexedto32-SCINDTAB32
+            dc.l    scIndexedto32-SCINDTAB32
+            dc.l    scIndexedto32-SCINDTAB32
+            CNOP    0,16

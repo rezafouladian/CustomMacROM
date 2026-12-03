@@ -5,6 +5,7 @@
             IMPORT  BaseOfROM,RsrcEntrysnd_1
 
             SECTION "Kbd",CODE,ALIGN[16]
+RsrcBase:
 
 RsrcEntryKCAP_7:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'KCAP' 7 (580 bytes) - Combo mask
@@ -14,8 +15,8 @@ RsrcEntryKCAP_7:
             dc.w    7                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            ds.b    12
-            dc.l    $C0A00000,$00000250,$000000D4   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(RsrcKCAP_7_End-RsrcKCAP_7+27)&-16,$000000D4   ; Block header
 RsrcKCAP_7:
             dc.w    $003C,$002D,$00DC,$01C7,$000C,$002A,$0024,$0170
             dc.w    $0008,$0000,$0015,$0015,$0043,$0035,$0032,$000A
@@ -53,6 +54,8 @@ RsrcKCAP_7:
             dc.w    $0015,$006A,$0000,$0031,$0082,$0064,$0001,$0015
             dc.w    $0015,$0029,$0005,$0000,$0024,$0046,$0118,$0000
             dc.w    $0029,$0015,$0000,$004C,$006E,$017C,$0000,$0000
+RsrcKCAP_7_End:
+            CNOP    0,16
 RsrcEntryKCAP_6:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'KCAP' 6 (564 bytes) - Combo mask
             dc.l    RsrcEntryKCAP_7-BaseOfROM       ; Next entry
@@ -61,8 +64,8 @@ RsrcEntryKCAP_6:
             dc.w    6                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            ds.b    12
-            dc.l    $C0A00000,$00000240,$000000CC   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(RsrcKCAP_6_End-RsrcKCAP_6+27)&-16,$000000CC   ; Block header
 RsrcKCAP_6:
             dc.w    $003C,$002D,$00DC,$01C7,$000C,$002A,$0024,$0170
             dc.w    $0007,$0000,$0015,$0015,$0046,$0035,$0032,$000A
@@ -99,6 +102,8 @@ RsrcKCAP_6:
             dc.w    $0000,$0015,$002E,$0001,$0038,$006E,$000A,$0038
             dc.w    $0000,$00F5,$0000,$0015,$0060,$0000,$0031,$0082
             dc.w    $0069,$0000,$0029,$0015,$0000,$004C,$006E,$017C
+RsrcKCAP_6_End:
+            CNOP    0,16
 RsrcEntryKMAP_2:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'KMAP' 2 (148 bytes) - Combo mask
             dc.l    RsrcEntryKCAP_6-BaseOfROM       ; Next entry
@@ -107,8 +112,8 @@ RsrcEntryKMAP_2:
             dc.w    2                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            ds.b    12
-            dc.l    $C0A00000,$000000A0,$000000C4   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(RsrcKMAP_2_End-RsrcKMAP_2+27)&-16,$000000C4   ; Block header
 RsrcKMAP_2:
             dc.b    $00,$02,$00,$00,$00,$01,$02,$03,$04,$05,$06,$07,$08,$09,$0A,$0B
             dc.b    $0C,$0D,$0E,$0F,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$1A,$1B
@@ -119,6 +124,8 @@ RsrcKMAP_2:
             dc.b    $5C,$5D,$5E,$5F,$60,$61,$62,$63,$64,$65,$66,$67,$68,$69,$6A,$6B
             dc.b    $6C,$6D,$6E,$6F,$70,$71,$72,$73,$74,$75,$76,$77,$78,$79,$7A,$3C
             dc.b    $3D,$3E,$36,$7F,$00,$02,$39,$0E,$02,$00,$02,$B9,$0E,$02,$00,$02
+RsrcKMAP_2_End:
+            CNOP    0,16
 RsrcEntryKMAP_0:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'KMAP' 0 (148 bytes) - Combo mask
             dc.l    RsrcEntryKMAP_2-BaseOfROM       ; Next entry
@@ -127,8 +134,8 @@ RsrcEntryKMAP_0:
             dc.w    0                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            ds.b    12
-            dc.l    $C0A00000,$000000A0,$000000BC   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(RsrcKMAP_0_End-RsrcKMAP_0+27)&-16,$000000BC   ; Block header
 RsrcKMAP_0:
             dc.b    $00,$00,$00,$00,$00,$01,$02,$03,$04,$05,$06,$07,$08,$09,$0A,$0B
             dc.b    $0C,$0D,$0E,$0F,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$1A,$1B
@@ -139,6 +146,7 @@ RsrcKMAP_0:
             dc.b    $5C,$5D,$5E,$5F,$60,$61,$62,$63,$64,$65,$66,$67,$68,$69,$6A,$6B
             dc.b    $6C,$6D,$6E,$6F,$70,$71,$72,$73,$74,$75,$76,$77,$78,$79,$7A,$3C
             dc.b    $3D,$3E,$36,$7F,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+RsrcKMAP_0_End:
             CNOP    0,16
 RsrcEntryKCHR_0:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'KCHR' 0 (1428 bytes) - Combo mask
@@ -148,7 +156,8 @@ RsrcEntryKCHR_0:
             dc.w    0                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            dc.l    $C0A00000,$000005A0,$000000B4   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(RsrcKCHR_0_End-RsrcKCHR_0+27)&-16,$000000B4   ; Block header
 RsrcKCHR_0:
             dc.b    $00,$00,$00,$00,$01,$00,$02,$02,$01,$00,$03,$06,$04,$04,$05,$05
             dc.b    $04,$04,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07
@@ -240,4 +249,5 @@ RsrcKCHR_0:
             dc.b    $69,$95,$6F,$9A,$75,$9F,$79,$D8,$00,$AC,$03,$2D,$00,$07,$20,$7E
             dc.b    $41,$CC,$4E,$84,$4F,$CD,$61,$8B,$6E,$96,$6F,$9B,$00,$7E,$00,$00
 
+RsrcKCHR_0_End:
             EVEN

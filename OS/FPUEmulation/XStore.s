@@ -20,7 +20,7 @@ sub_4088E71C:
             bra.b   .L3
 .L2:
             move.l  D0,-(SP)
-            bsr.w   sub_4088FCF8
+            bsr.w   nrm_set
             move.l  (SP)+,D0
 .L3:
             lea     sub_4088E4FE.L1,A1

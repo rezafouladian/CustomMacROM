@@ -1,6 +1,6 @@
 sub_4089313C:
             tst.l   (A0)
-            bmi.w   sub_408909B6
+            bmi.w   t_operr
             bsr.b   lognrm
             bra.b   sub_408931B0
 lognrm:
@@ -33,7 +33,7 @@ lognrm:
             rts
 slogn:
             tst.l   (A0)
-            bmi.w   sub_408909B6
+            bmi.w   t_operr
             clr.l   (-$54,A6)
             move.l  (A0),(-$74,A6)
             move.l  (4,A0),(-$70,A6)
@@ -43,14 +43,14 @@ sub_408931B0:
             move.l  (A0),D0
             move.w  (4,A0),D0
             fmove.x (A0),FP0
-            cmp2.l  (InstallFPSP+$7D10.w,PC),D0
+            cmp2.l  (BND1LOG.w,PC),D0
             bcc.w   .a_60A0
 .a_5FC4:
             asr.l   #$8,D0
             asr.l   #$8,D0
             subi.l  #$3FFF,D0
             add.l   (-$54,A6),D0
-            lea     (InstallFPSP+$7DB0.w,PC),A0
+            lea     (LOGTBL.w,PC),A0
             fmove.l  D0,FP1
             move.l  #$3FFF0000,(-$74,A6)
             move.l  (-$70,A6),(-$60,A6)
@@ -69,20 +69,20 @@ sub_408931B0:
             fmovem.x FP2-FP3,-(SP)
 .a_6026:
             fmul.x  (A0),FP0
-            fmul.x  (InstallFPSP+$7D20.w,PC),FP1
+            fmul.x  (LOGOF2.w,PC),FP1
             fmove.x  FP0,FP2
             fmul.x  FP2,FP2
             fmove.x FP1,(-$40,A6)
             fmove.x  FP2,FP3
             fmove.x  FP2,FP1
-            fmul.d  (InstallFPSP+$7D40.w,PC),FP1
-            fmul.d  (InstallFPSP+$7D48.w,PC),FP2
-            fadd.d  (InstallFPSP+$7D50.w,PC),FP1
-            fadd.d  (InstallFPSP+$7D58.w,PC),FP2
+            fmul.d  (LOGA6.w,PC),FP1
+            fmul.d  (LOGA5.w,PC),FP2
+            fadd.d  (LOGA4.w,PC),FP1
+            fadd.d  (LOGA3.w,PC),FP2
             fmul.x  FP3,FP1
             fmul.x  FP3,FP2
-            fadd.d  (InstallFPSP+$7D60.w,PC),FP1
-            fadd.d  (InstallFPSP+$7D68.w,PC),FP2
+            fadd.d  (LOGA2.w,PC),FP1
+            fadd.d  (LOGA1.w,PC),FP2
             fmul.x  FP3,FP1
             adda.w  #$10,A0
             fmul.x  FP3,FP2
@@ -93,11 +93,11 @@ sub_408931B0:
             fadd.x  FP1,FP0
             fmove.l D1,FPCR
             fadd.x  (-$40,A6),FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
 .a_60A0:
             fmove.x  FP0,FP1
-            fsub.s  (sub_408934EA.L62.w,PC),FP1
-            fadd.s  (sub_408934EA.L62.w,PC),FP0
+            fsub.s  (one.w,PC),FP1
+            fadd.s  (one.w,PC),FP0
             fadd.x  FP1,FP1
 .a_60B4:
             fdiv.x  FP0,FP1
@@ -107,57 +107,58 @@ sub_408931B0:
             fmove.x FP1,(-$30,A6)
             fmove.x  FP0,FP1
             fmul.x  FP1,FP1
-            fmove.d  (InstallFPSP+$7D70.w,PC),FP3
-            fmove.d  (InstallFPSP+$7D78.w,PC),FP2
+            fmove.d  (LOGB5.w,PC),FP3
+            fmove.d  (LOGB4.w,PC),FP2
             fmul.x  FP1,FP3
             fmul.x  FP1,FP2
-            fadd.d  (InstallFPSP+$7D80.w,PC),FP3
-            fadd.d  (InstallFPSP+$7D88.w,PC),FP2
+            fadd.d  (LOGB3.w,PC),FP3
+            fadd.d  (LOGB2.w,PC),FP2
             fmul.x  FP3,FP1
             fmul.x  FP0,FP2
-            fadd.d  (InstallFPSP+$7D90.w,PC),FP1
+            fadd.d  (LOGB1.w,PC),FP1
             fmul.x  (-$30,A6),FP0
             fadd.x  FP2,FP1
             fmovem.x (SP)+,FP2-FP3
             fmul.x  FP1,FP0
             fmove.l D1,FPCR
             fadd.x  (-$30,A6),FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
             rts
-            bra.w   sub_40890B12.L16
-.L1:
+slognp1d:
+            bra.w   t_extdnrm
+slognp1:
             fmove.x (A0),FP0
             fabs.x  FP0,FP0
-            fcmp.x  sub_408934EA.L65,FP0
+            fcmp.x  LTHOLD,FP0
             fbgt.w  .L2
             fmove.l #0,FPSR
             fmove.l D1,FPCR
             fmove.x (A0),FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
 .L2:
             fmove.x (A0),FP0
             clr.l   (-$54,A6)
             fmove.x FP0,FP1
-            fadd.s  sub_408934EA.L62,FP0
+            fadd.s  one,FP0
             fmove.x FP0,(-$74,A6)
             move.w  (-$70,A6),(-$72,A6)
             move.l  (-$74,A6),D0
             tst.l   D0
             ble.w   .L3
-            cmp2.l  (InstallFPSP+$7D18.w,PC),D0
-            bcs.w   .a_5FC4
-            cmp2.l  (InstallFPSP+$7D10.w,PC),D0
+            cmp2.l  (BND2LOG.w,PC),D0
+            bcs.w   sub_408931B0.a_5FC4
+            cmp2.l  (BND1LOG.w,PC),D0
             bcs.b   .a_6194
             fadd.x  FP1,FP1
-            fadd.s  (sub_408934EA.L62.w,PC),FP0
-            bra.w   .a_60B4
+            fadd.s  (one.w,PC),FP0
+            bra.w   sub_408931B0.a_60B4
 .a_6194:
             move.l  (-$70,A6),(-$60,A6)
             andi.l  #$FE000000,(-$60,A6)
             ori.l   #$1000000,(-$60,A6)
             cmpi.l  #$3FFF8000,D0
             bge.b   .a_61F6
-            fmove.s  (InstallFPSP+$7D98.w,PC),FP0
+            fmove.s  (TWO.w,PC),FP0
             move.l  #$3FFF0000,(-$64,A6)
             clr.l   (-$5C,A6)
             fsub.x  (-$64,A6),FP0
@@ -169,12 +170,12 @@ sub_408931B0:
             fadd.x  FP1,FP1
             fmovem.x FP2-FP3,-(SP)
             fadd.x  FP1,FP0
-            lea     (InstallFPSP+$7DB0.w,PC),A0
+            lea     (LOGTBL.w,PC),A0
             adda.l  D0,A0
-            fmove.s  (sub_408934EA.L64.w,PC),FP1
-            bra.w   .a_6026
+            fmove.s  (negone.w,PC),FP1
+            bra.w   sub_408931B0.a_6026
 .a_61F6:
-            fmove.s  (sub_408934EA.L62.w,PC),FP0
+            fmove.s  (one.w,PC),FP0
             move.l  #$3FFF0000,(-$64,A6)
             clr.l   (-$5C,A6)
             fsub.x  (-$64,A6),FP0
@@ -185,41 +186,41 @@ sub_408931B0:
             asr.l   #$4,D0
             fadd.x  FP1,FP0
             fmovem.x FP2-FP3,-(SP)
-            lea     (InstallFPSP+$7DB0.w,PC),A0
+            lea     (LOGTBL.w,PC),A0
             adda.l  D0,A0
-            fmove.s  (sub_408934EA.L63.w,PC),FP1
-            bra.w   .a_6026
+            fmove.s  (zero.w,PC),FP1
+            bra.w   sub_408931B0.a_6026
 .L3:
             tst.l   D0
             bmi.b   .L4
-            fmove.s sub_408934EA.L64,FP0
+            fmove.s negone,FP0
             fmove.l D1,FPCR
-            bra.w   sub_40890882.L5
+            bra.w   t_dz
 .L4:
-            fmove.s sub_408934EA.L63,FP0
+            fmove.s zero,FP0
             fmove.l D1,FPCR
-            bra.w   sub_408909B6
+            bra.w   t_operr
 .L5:
             tst.l   (A0)
-            bmi.w   sub_408909B6
+            bmi.w   t_operr
             move.l  D1,-(SP)
             moveq   #0,D1
             bsr.w   sub_4089313C
             fmove.l (SP)+,FPCR
-            fmul.x  sub_408934EA.L60,FP0
-            bra.w   sub_40890B12
+            fmul.x  INV_L10,FP0
+            bra.w   t_frcinx
 .L6:
             tst.l   (A0)
-            bmi.w   sub_408909B6
+            bmi.w   t_operr
             move.l  D1,-(SP)
             moveq   #0,D1
             bsr.w   slogn
             fmove.l (SP)+,FPCR
-            fmul.x  sub_408934EA.L60,FP0
-            bra.w   sub_40890B12
+            fmul.x  INV_L10,FP0
+            bra.w   t_frcinx
 .L7:
             tst.l   (A0)
-            bmi.w   sub_408909B6
+            bmi.w   t_operr
             bsr.w   lognrm
             tst.l   (8,A0)
             bne.b   .L8
@@ -233,11 +234,11 @@ sub_408931B0:
             moveq   #0,D1
             bsr.w   sub_408931B0
             fmove.l (SP)+,FPCR
-            fmul.x  sub_408934EA.L61,FP0
-            bra.w   sub_40890B12
+            fmul.x  INV_L2,FP0
+            bra.w   t_frcinx
 .L9:
             tst.l   (A0)
-            bmi.w   sub_408909B6
+            bmi.w   t_operr
             tst.l   (8,A0)
             bne.b   sub_408934EA
             move.l  (4,A0),D0
@@ -254,5 +255,5 @@ sub_408934EA:
             moveq   #0,D1
             bsr.w   slogn
             fmove.l (SP)+,FPCR
-            fmul.x  .L61,FP0
-            bra.w   sub_40890B12
+            fmul.x  INV_L2,FP0
+            bra.w   t_frcinx

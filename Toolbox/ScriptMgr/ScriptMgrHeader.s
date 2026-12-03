@@ -1,12 +1,12 @@
             include "Include/ROMHeader.s"
 
-            EXPORT  CODEENTRY,PATCHSTART
+            EXPORT  CODEENTRY,PatchStart
 
             SECTION "ScriptMgrHeader",CODE,ALIGN[16]
 
 CODEENTRY:
 VERSIONADDRESS:
             dc.w    $0215
-PATCHSTART:
+PatchStart:
 
             EVEN

@@ -60,7 +60,7 @@ CkMFSMap:
             moveq   #0,D2
             moveq   #0,D7
             bsr.w   sub_40811A30
-            bne.b   sub_40810604.L8
+            bne.b   SetupDef.L8
 .L5:
             tst.b   (A5)
             bne.b   .L6
@@ -81,17 +81,17 @@ CkMFSMap:
 .L8:
             lea     ($16,A5,D0.w),A3
             bsr.b   CkFilLen
-            bne.b   sub_40810604.L7
+            bne.b   SetupDef.L7
             lea     ($20,A5,D0.w),A3
             bsr.b   CkFilLen
-            bne.b   sub_40810604.L7
+            bne.b   SetupDef.L7
             bsr.w   sub_40810C92
             bcs.b   .L7
 .L9:
             bsr.w   sub_40811A40
             beq.b   .L5
             cmpi.w  #$FFDF,D0
-            bne.w   sub_40810604.L8
+            bne.w   SetupDef.L8
             cmp.l   ($26,A2),D2
             bcs.b   .L10
             addq.l  #1,D2
@@ -235,11 +235,11 @@ MFSFlush:
             bra.b   .L12
 .L13:
             bset    #6,($13,A2)
-            bsr.b   sub_408108C6
+            bsr.b   Gt1stFCB
 .L14:
             cmpa.l  ($14,A1,D1.w),A2
             beq.b   .L15
-            bsr.b   sub_408108CE
+            bsr.b   GtNxtFCB
             bcs.b   .L14
             bclr    #6,($13,A2)
 .L15:

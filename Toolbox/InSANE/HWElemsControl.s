@@ -5,6 +5,7 @@
             IMPORT  BaseOfROM,RsrcEntryPACK_4
 
             SECTION "InSANE_HWElems",CODE,ALIGN[16]
+RsrcBase:
 
 ; HWElemsControl.a: PACK 5 SANE elementary functions (FPU)
 
@@ -16,8 +17,8 @@ RsrcEntryPACK_5:
             dc.w    5                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            dc.b    'omputer, Inc'
-            dc.l    $C0A00000,$000013B0,$000001E4   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(RsrcPACK_5_End-RsrcPACK_5+27)&-16,$000001B4   ; Block header
 RsrcPACK_5:
             bra.b   .L1
             dc.w    0,$5041,$434B,$0005,$0008
@@ -150,4 +151,5 @@ RRandom:
             include "Toolbox/InSANE/HWElemsSinCos.s"
             include "Toolbox/InSANE/HWElemsCoeffs.s"
 
+RsrcPACK_5_End:
             EVEN

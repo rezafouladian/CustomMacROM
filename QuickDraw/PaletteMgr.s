@@ -3084,10 +3084,20 @@ RELEASELIST:
             rtd     #4
             CNOP    0,16
 .L6:
-            dc.b    $EE,$B0,$EF,$90,$FE,$90,$FE
-            ds.b    13
-            dc.w    $D1E0,$FEC0,$E090,$FF00,$FF04,$FF60,$FF7E,$FFA0
-            dc.w    $FFB0
+            dc.w    ENTRY2INDEX-RELEASELIST.L6
+            dc.w    INDEX2ENTRIES-RELEASELIST.L6
+            dc.w    RESTOREDEVICECLUT-RELEASELIST.L6
+            dc.w    RESIZEPALETTE-RELEASELIST.L6
+            dc.w    0,0,0,0,0,0
+            dc.w    DELTARGB-RELEASELIST.L6
+            dc.w    NEWHILITECOLOR-RELEASELIST.L6
+            dc.w    PMGREXIT-RELEASELIST.L6
+            dc.w    SAVEFORE-RELEASELIST.L6
+            dc.w    SAVEBACK-RELEASELIST.L6
+            dc.w    RESTOREFORE-RELEASELIST.L6
+            dc.w    RESTOREBACK-RELEASELIST.L6
+            dc.w    REINSTANTIATECOLORS-RELEASELIST.L6
+            dc.w    RELEASELIST-RELEASELIST.L6
 PMgrDispatch:
             cmpi.b  #$13,D0
             bcc.b   .L1

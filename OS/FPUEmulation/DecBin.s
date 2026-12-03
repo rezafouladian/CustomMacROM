@@ -1,3 +1,4 @@
+RTABLE:
             dc.b    $00,$00,$00,$00,$02,$03,$02,$03,$02,$03,$03,$02,$03,$02,$02,$03
 sub_4088E4FE:
             fmove.l #0,FPCR
@@ -83,7 +84,7 @@ sub_4088E4FE:
             ori.l   #$40000000,D4
             ori.l   #$40000000,(A0)
 .a_13F8:
-            lea     (sub_408934EA.L8.w,PC),A1
+            lea     (PTENRN.w,PC),A1
             moveq   #$0,D3
             fmove.b  #$1,FP1
             moveq   #$3,D2
@@ -124,7 +125,7 @@ sub_4088E4FE:
             andi.l  #$BFFFFFFF,D4
             andi.l  #$BFFFFFFF,(A0)
 .a_145E:
-            lea     (sub_408934EA.L8.w,PC),A1
+            lea     (PTENRN.w,PC),A1
             moveq   #$0,D3
             fmove.b  #$1,FP1
             moveq   #$3,D2
@@ -144,22 +145,22 @@ sub_4088E4FE:
             asl.l   #$2,D2
             bfextu  D4{0:2},D0
             add.l   D0,D2
-            lea     (InstallFPSP+$12EE.w,PC),A1
+            lea     (RTABLE.w,PC),A1
             move.b  (0,A1,D2.w),D0
             moveq   #$0,D3
             bfins   D0,D3{26:2}
             fmove.l D3,FPCR
             asr.l   #$1,D0
             bcc.b   .a_14B2
-            lea     (sub_408934EA.L12.w,PC),A1
+            lea     (PTENRP.w,PC),A1
             bra.b   .a_14C0
 .a_14B2:
             asr.l   #$1,D0
             bcc.b   .a_14BC
-            lea     (sub_408934EA.L10.w,PC),A1
+            lea     (PTENRM.w,PC),A1
             bra.b   .a_14C0
 .a_14BC:
-            lea     (sub_408934EA.L8.w,PC),A1
+            lea     (PTENRN.w,PC),A1
 .a_14C0:
             move.l  D1,D0
             bpl.b   .a_14CC

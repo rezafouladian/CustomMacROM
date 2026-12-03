@@ -1,9 +1,11 @@
-            bra.w   sub_40890B12.L16
+satanhd:
+            bra.w   t_extdnrm
+satanh:
             move.l  (A0),D0
             move.w  ($4,A0),D0
             andi.l  #$7FFFFFFF,D0
             cmpi.l  #$3FFF8000,D0
-            bge.b   .a_4AC0
+            bge.b   ATANHBIG
             fabs.x  (A0),FP0
             fmove.x  FP0,FP1
             fneg.x  FP1
@@ -17,25 +19,27 @@
             fmovem.x FP0,(A0)
             move.l  D1,-(SP)
             moveq   #$0,D1
-            bsr.w   sub_408931B0.L1
+            bsr.w   slognp1
             fmove.l (SP)+,FPCR
             fmul.s  (SP)+,FP0
-            bra.w   sub_40890B12
-.a_4AC0:
+            bra.w   t_frcinx
+ATANHBIG:
             fabs.x  (A0),FP0
             fcmp.s  #"$3F800000",FP0
-            fbgt.w  sub_408909B6
-            bra.w   sub_40890882.L5
+            fbgt.w  t_operr
+            bra.w   t_dz
+scoshd:
             fmove.s  #"$3F800000",FP0
             fmove.l D1,FPCR
             fadd.s  #"$00800000",FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
+scosh:
             fmove.x  (A0),FP0
             move.l  (A0),D0
             move.w  ($4,A0),D0
             andi.l  #$7FFFFFFF,D0
             cmpi.l  #$400CB167,D0
-            bgt.b   .a_4B36
+            bgt.b   COSHBIG
             fabs.x  FP0
             move.l  D1,-(SP)
             moveq   #$0,D1
@@ -47,38 +51,40 @@
             fdiv.x  FP0,FP1
             fmove.l D1,FPCR
             fadd.x  FP1,FP0
-            bra.w   sub_40890B12
-.a_4B36:
+            bra.w   t_frcinx
+COSHBIG:
             cmpi.l  #$400CB2B3,D0
-            bgt.b   .a_4B68
+            bgt.b   COSHHUGE
             fabs.x  FP0
-            fsub.d  (sub_408934EA.L13.w,PC),FP0
-            fsub.d  (sub_408934EA.L14.w,PC),FP0
+            fsub.d  (T1.w,PC),FP0
+            fsub.d  (T2.w,PC),FP0
             move.l  D1,-(SP)
             moveq   #$0,D1
             fmovem.x FP0,(A0)
             bsr.w   setox
             fmove.l (SP)+,FPCR
-            fmul.x  (InstallFPSP+$6630.w,PC),FP0
-            bra.w   sub_40890B12
-.a_4B68:
+            fmul.x  (TWO16380.w,PC),FP0
+            bra.w   t_frcinx
+COSHHUGE:
             fmove.l #$0,FPSR
             bclr    #$7,(A0)
             fmovem.x (A0),FP0
             bra.w   sub_40890AB4
-            bra.w   sub_40890B12.L16
+ssinhd:
+            bra.w   t_extdnrm
+ssinh:
             fmove.x  (A0),FP0
             move.l  (A0),D0
             move.w  ($4,A0),D0
             movea.l D0,A1
             andi.l  #$7FFFFFFF,D0
             cmpi.l  #$400CB167,D0
-            bgt.b   InstallFPSP+$4BEC
+            bgt.b   SINHBIG
             fabs.x  FP0
             movem.l D1/A1,-(SP)
             fmovem.x FP0,(A0)
             moveq   #0,D1
-            bsr.w   sub_408928B4
+            bsr.w   setoxm1
             fmove.l #0,FPCR
             movem.l (SP)+,D1/A1
             fmove.x FP0,FP1
@@ -92,35 +98,39 @@
             move.l  D0,-(SP)
             fmove.l D1,FPCR
             fmul.s  (SP)+,FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
+SINHBIG:
             cmpi.l  #$400CB2B3,D0
             bgt.w   sub_40890AB4
             fabs.x  FP0,FP0
-            fsub.d  sub_408934EA.L13,FP0
+            fsub.d  T1,FP0
             clr.l   -(SP)
             move.l  #$80000000,-(SP)
             move.l  A1,D0
             andi.l  #$80000000,D0
             ori.l   #$7FFB0000,D0
             move.l  D0,-(SP)
-            fsub.d  sub_408934EA.L14,FP0
+            fsub.d  T2,FP0
             move.l  D1,-(SP)
             moveq   #0,D1
             fmovem.x FP0,(A0)
             bsr.w   setox
             fmove.l (SP)+,FPCR
             fmul.x  (SP)+,FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
+BNDTANH:
             dc.w    $3FD7,$8000,$3FFF,$DDCE
-            bra.w   sub_40890B12.L16
+stanhd:
+            bra.w   t_extdnrm
+stanh:
             fmove.x  (A0),FP0
             fmove.x FP0,(-$20,A6)
             move.l  (A0),D0
             move.w  ($4,A0),D0
             move.l  D0,(-$20,A6)
             andi.l  #$7FFFFFFF,D0
-            cmp2.l  (InstallFPSP+$4C36.w,PC),D0
-            bcs.b   .a_4CC0
+            cmp2.l  (BNDTANH.w,PC),D0
+            bcs.b   TANHBORS
             move.l  (-$20,A6),D0
             move.l  D0,(-$44,A6)
             andi.l  #$7FFF0000,D0
@@ -131,7 +141,7 @@
             move.l  D1,-(SP)
             moveq   #$0,D1
             fmovem.x FP0,(A0)
-            bsr.w   sub_408928B4
+            bsr.w   setoxm1
             move.l  (SP)+,D1
             fmove.x  FP0,FP1
             fadd.s  #"$40000000",FP1
@@ -140,12 +150,12 @@
             eor.l   D0,(-$10,A6)
             fmove.l D1,FPCR
             fdiv.x  (-$10,A6),FP0
-            bra.w   sub_40890B12
-.a_4CC0:
+            bra.w   t_frcinx
+TANHBORS:
             cmpi.l  #$3FFF8000,D0
-            blt.b   .a_4D3E
+            blt.b   TANHSM
             cmpi.l  #$40048AA1,D0
-            bgt.w   .a_4D50
+            bgt.w   TANHHUGE
             move.l  (-$20,A6),D0
             move.l  D0,(-$44,A6)
             andi.l  #$7FFF0000,D0
@@ -169,13 +179,13 @@
             fmove.s  D0,FP0
             fmove.l D1,FPCR
             fadd.x  FP1,FP0
-            bra.w   sub_40890B12
-.a_4D3E:
+            bra.w   t_frcinx
+TANHSM:
             clr.w   (-$1E,A6)
             fmove.l D1,FPCR
             fmove.x  (-$20,A6),FP0
-            bra.w   sub_40890B12
-.a_4D50:
+            bra.w   t_frcinx
+TANHHUGE:
             move.l  (-$20,A6),D0
             andi.l  #$80000000,D0
             ori.l   #$3F800000,D0
@@ -184,4 +194,4 @@
             eori.l  #$80800000,D0
             fmove.l D1,FPCR
             fadd.s  D0,FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx

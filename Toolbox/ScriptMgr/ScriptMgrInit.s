@@ -2,25 +2,25 @@
 
             EXPORT  SmgrInitialize
 
-            IMPORT  CODEENTRY,PATCHSTART,RomanDispTable,utilTable,utilTableBase,A
+            IMPORT  CODEENTRY,PatchStart,XSCRIPTUTIL,RomanDispTable,utilTable,utilTableBase,A,AppendSymbol,CheckForDigits,CheckForm,CheckPartsIntegrity,Cond,ConvertToString,ExpHandling,ExpMatching,INUNQUOTEDS,IsSubstring,MakeExp,MatchingSubstring,PrintAction,TackOnExp,XFIXSMGRWORLD,XSwapIcon,XSwapKybd,RomanName,RomanPrint,RomanScript
 
-            SECTION "ScriptMgrInit",CODE
+            SECTION "ScriptMgrInit",CODE,ALIGN[16]
 
 SmgrInitialize:
             link.w  A6,#0
             movem.l D0-D7/A0-A4,-(SP)
             movea.l ExpandMem,A4
             tst.w   ROM85
-            blt.w   .L10
+            blt.w   RomanDone
             move.l  #$220,D0
-            bsr.w   sub_40821B9E
+            bsr.w   NewBufPtr_ScriptMgr
             lea     (CODEENTRY.w,PC),A1
             move.w  (A1),(A0)
             move.l  A0,(6,A4)
             move.l  A0,IntlSpec
             movea.l A0,A4
             moveq   #$58,D0
-            bsr.w   sub_40821B9E
+            bsr.w   NewBufPtr_ScriptMgr
             lea     ($38,A0),A1
             move.l  A1,($52,A4)
             move.w  #$FFE4,($56,A4)
@@ -28,27 +28,27 @@ SmgrInitialize:
             lea     (utilTableBase.w,PC),A1
             lea     (utilTable.w,PC),A3
             move.w  #$15,D0
-.L1:
+.dispTabLoop:
             move.w  (A1)+,D1
             lea     (0,A3,D1.w),A2
             move.l  A2,(A0)+
-            dbra    D0,.L1
-            lea     (PATCHSTART.w,PC),A3
+            dbra    D0,.dispTabLoop
+            lea     (PatchStart.w,PC),A3
             lea     SmgrTable,A2
-.L2:
+SMgrLoop:
             move.l  (A2)+,D0
-            beq.b   .L3
+            beq.b   BootConf
             lea     (0,A3,D0.w),A0
             swap    D0
             move.l  A0,(0,A4,D0.w)
-            bra.b   .L2
-.L3:
+            bra.b   SMgrLoop
+BootConf:
             subq.w  #4,SP
             move.l  #'itlc',-(SP)
             clr.w   -(SP)
             _GetResource
             move.l  (SP),D0
-            beq.w   .L9
+            beq.w   BadError
             movea.l D0,A0
             movea.l (A0),A0
             move.b  (4,A0),D0
@@ -65,7 +65,7 @@ SmgrInitialize:
             _ReleaseResource
             movea.l ExpandMem,A2
             move.l  ($E,A2),D0
-            bne.b   .L5
+            bne.b   .doneKeyCacheAlloc
             clr.l   -(SP)
             move.l  #'KCHR',-(SP)
             clr.w   -(SP)
@@ -73,25 +73,25 @@ SmgrInitialize:
             _GetResource
             movea.l (SP)+,A0
             move.l  A0,D4
-            beq.w   .L9
+            beq.w   BadError
             _GetHandleSize
             cmpi.l  #$800,D0
-            bge.b   .L4
+            bge.b   .L2
             move.l  #$800,D0
-.L4:
+.L2:
             addi.l  #$200,D0
             move.l  D0,D3
             _NewPtrSysClear
-            bne.w   .L9
+            bne.w   BadError
             move.l  A0,($E,A2)
             movea.l A0,A1
             movea.l D4,A0
             movea.l (A0),A0
             move.l  D3,D0
             _BlockMove
-.L5:
+.doneKeyCacheAlloc:
             moveq   #$74,D0
-            bsr.w   sub_40821B9E
+            bsr.w   NewBufPtr_ScriptMgr
             movea.l A0,A2
             move.l  A2,($72,A4)
             move.w  #$101,(A2)
@@ -100,7 +100,7 @@ SmgrInitialize:
             move.l  A0,($2C,A2)
             move.w  #3,($A,A2)
             moveq   #$3C,D0
-            bsr.w   sub_40821B9E
+            bsr.w   NewBufPtr_ScriptMgr
             move.l  A0,($40,A2)
             move.w  #$C,($44,A2)
             move.w  #$28,($46,A2)
@@ -108,11 +108,11 @@ SmgrInitialize:
             movea.l A1,A4
             move.w  #$E,D0
             move.l  A2,-(SP)
-.L6:
+.romanTabLoop:
             move.w  (A1)+,D1
             lea     (0,A4,D1.w),A2
             move.l  A2,(A0)+
-            dbra    D0,.L6
+            dbra    D0,.romanTabLoop
             movea.l (SP)+,A2
             move.w  #$3FFF,D4
             subq.w  #4,SP
@@ -120,26 +120,26 @@ SmgrInitialize:
             move.w  D4,-(SP)
             _GetResource
             tst.l   (SP)+
-            bne.b   .L7
+            bne.b   .SkipResetFond
             clr.w   D4
-.L7:
+.SkipResetFond:
             move.w  D4,(8,A2)
             lea     RomanTable,A1
-.L8:
+RomanLoop:
             move.l  (A1)+,D0
-            beq.b   .L10
+            beq.b   RomanDone
             lea     (0,A3,D0.w),A0
             swap    D0
             move.l  A0,(0,A2,D0.w)
-            bra.b   .L8
-.L9:
+            bra.b   RomanLoop
+BadError:
             move.w  #$7FFF,D0
             _SysError
-.L10:
+RomanDone:
             movem.l (SP)+,D0-D7/A0-A4
             unlk    A6
             rts
-sub_40821B9E:
+NewBufPtr_ScriptMgr:
             _NewPtrSysClear
             beq.b   .L1
             move.w  #$7FFF,D0
@@ -148,20 +148,32 @@ sub_40821B9E:
             rts
             CNOP    0,16
 SmgrTable:
-            dc.w    $0016,$057E,$01C0,$3B8E,$01C4,$39EE,$01C8,$3B2E
-            dc.w    $01CC,$33FE,$01D0,$32EE,$01D4,$321E,$01D8,$339E
-            dc.w    $01DC,$308E,$01E0,$2EDE,$01E4,$2A1E,$01E8,$28EE
-            dc.w    $01EC,$282E,$01F0,$299E,$01F4,$05C2,$01F8,$067C
-            dc.w    $01FC,$0788
-            ds.b    12
-PatchTable:
-            ori.l   #$1900A06,(0,A5,D0.w)
-            ori.b   #0,D0
-            ori.b   #0,D0
+            dc.w    $0016,PrintAction-PatchStart
+            dc.w    $01C0,AppendSymbol-PatchStart
+            dc.w    $01C4,ConvertToString-PatchStart
+            dc.w    $01C8,ExpHandling-PatchStart
+            dc.w    $01CC,ExpMatching-PatchStart
+            dc.w    $01D0,CheckForDigits-PatchStart
+            dc.w    $01D4,MatchingSubstring-PatchStart
+            dc.w    $01D8,Cond-PatchStart
+            dc.w    $01DC,CheckForm-PatchStart
+            dc.w    $01E0,TackOnExp-PatchStart
+            dc.w    $01E4,MakeExp-PatchStart
+            dc.w    $01E8,CheckPartsIntegrity-PatchStart
+            dc.w    $01EC,INUNQUOTEDS-PatchStart
+            dc.w    $01F0,IsSubstring-PatchStart
+            dc.w    $01F4,XSwapIcon-PatchStart
+            dc.w    $01F8,XSwapKybd-PatchStart
+            dc.w    $01FC,XFIXSMGRWORLD-PatchStart
+            dc.w    0,0,0,0,0,0
+PatchTable:                                         ; not used in ROM builds (IF NOT forRom)
+            dc.w    $00B5,$0190,XSCRIPTUTIL-PatchStart  ; _ScriptUtil, sVectScriptUtil
+            dc.w    0                                   ; single word termination
+            CNOP    0,16
 RomanTable:
-            ori.b   #$E,-(A0)
-            ori.b   #$16,-(A4)
-            ori.b   #$10,(0,A0,D0.w)
-            dc.w    0
+            dc.w    $0020,RomanPrint-PatchStart
+            dc.w    $0024,RomanScript-PatchStart
+            dc.w    $0030,RomanName-PatchStart
+            dc.w    0,0
 
             EVEN

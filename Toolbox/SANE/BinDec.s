@@ -5,6 +5,7 @@
             IMPORT  BaseOfROM,RsrcEntryCDEF_0
 
             SECTION "BinDec",CODE,ALIGN[16]
+RsrcBase:
 
 RsrcEntryPACK_7:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'PACK' 7 (1380 bytes) - Combo mask
@@ -14,7 +15,8 @@ RsrcEntryPACK_7:
             dc.w    7                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            dc.l    $C0A00000,$00000570,$000000E4   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(Pkg7_End-Pkg7+27)&-16,$000000E4   ; Block header
 Pkg7:
             bra.b   .L1
             dc.w    0
@@ -141,4 +143,5 @@ select2:
             include "Toolbox/SANE/Str2Dec.s" ; _cstr2dec, _pstr2dec
             include "Toolbox/SANE/Dec2Str.s" ; _dec2str
 
+Pkg7_End:
             EVEN

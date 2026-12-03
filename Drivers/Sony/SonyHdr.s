@@ -4,7 +4,6 @@
 
             IMPORT  BaseOfROM,RsrcEntrySERD_0
 
-            SECTION "Sony",CODE
             SECTION "Sony",CODE,ALIGN[16]
 RsrcBase:
 
@@ -16,7 +15,8 @@ RsrcEntryDRVR_4:
             dc.w    4                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    5,'.Sony'                       ; Name
-            dc.l    $C0A00000,$000068D0,$00000174   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(RsrcDRVR_4_End-RsrcDRVR_4+27)&-16,$00000164   ; Block header
 RsrcDRVR_4:
             dc.w    $4F00                           ; drvrFlags
             dc.w    0                               ; drvrDelay
@@ -61,4 +61,5 @@ SonyClose:
             include "Drivers/Sony/SonyRawTrack.s"      ; Raw Track Dump control call
             include "Drivers/Sony/SonyPortable.s"      ; PowerBook power manager / secure support (not in the old sources)
 
+RsrcDRVR_4_End:
             EVEN

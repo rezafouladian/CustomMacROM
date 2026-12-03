@@ -1,144 +1,151 @@
 round:
-            bsr.b   sub_4088FB88
+            bsr.b   ext_grs
             tst.l   D0
-            bne.b   .L1
+            bne.b   rnd_cont
             swap    D1
-            bra.w   sub_4088FB88.L12
-.L1:
+            bra.w   truncate
+rnd_cont:
             ori.l   #$208,(-$7C,A6)
-            lea     .L2,A1
+            lea     mode_tab,A1
             adda.w  (0,A1,D1.w*2),A1
             jmp     (A1)
-.L2:
-.a_293C:
-            dc.w    InstallFPSP+$2976-.a_293C
-            dc.w    InstallFPSP+$2970-.a_293C
-            dc.w    InstallFPSP+$295A-.a_293C
-            dc.w    .a_2944-.a_293C
-.a_2944:
+mode_tab:
+            dc.w    rnd_near-mode_tab
+            dc.w    rnd_zero-mode_tab
+            dc.w    rnd_mnus-mode_tab
+            dc.w    rnd_plus-mode_tab
+rnd_plus:
             swap    D1
             tst.b   ($2,A0)
-            bmi.w   sub_4088FB88.L12
+            bmi.w   truncate
             moveq   #-1,D0
-            lea     (sub_4088FB88.L6.w,PC),A1
+            lea     (add_to_l.w,PC),A1
             adda.w  (0,A1,D1.w*2),A1
             jmp     (A1)
+rnd_mnus:
             swap    D1
             tst.b   (2,A0)
-            bpl.w   sub_4088FB88.L12
+            bpl.w   truncate
             moveq   #-1,D0
-            lea     sub_4088FB88.L6,A1
+            lea     add_to_l,A1
             adda.w  (0,A1,D1.w*2),A1
             jmp     (A1)
+rnd_zero:
             swap    D1
-            bra.w   sub_4088FB88.L12
+            bra.w   truncate
+rnd_near:
             swap    D1
             asl.l   #1,D0
-            bcc.w   sub_4088FB88.L12
-            lea     sub_4088FB88.L6,A1
+            bcc.w   truncate
+            lea     add_to_l,A1
             adda.w  (0,A1,D1.w*2),A1
             jmp     (A1)
-sub_4088FB88:
+ext_grs:
             swap    D1
             cmpi.w  #0,D1
-            bne.b   .L1
-            bra.b   .L5
-.L1:
+            bne.b   sgl_or_dbl
+            bra.b   end_ext_grs
+sgl_or_dbl:
             movem.l D2-D3,-(SP)
             cmpi.w  #1,D1
-            bne.b   .L2
+            bne.b   grs_dbl
             bfextu  (4,A0){24:2},D3
             moveq   #$1E,D2
             lsl.l   D2,D3
             move.l  (4,A0),D2
             andi.l  #$3F,D2
-            bne.b   .L3
+            bne.b   st_stky
             tst.l   (8,A0)
-            bne.b   .L3
+            bne.b   st_stky
             tst.l   D0
-            bne.b   .L3
-            bra.b   .L4
-.L2:
+            bne.b   st_stky
+            bra.b   end_sd
+grs_dbl:
             bfextu  (8,A0){21:2},D3
             moveq   #$1E,D2
             lsl.l   D2,D3
             move.l  (8,A0),D2
             andi.l  #$1FF,D2
-            bne.b   .L3
+            bne.b   st_stky
             tst.l   D0
-            bne.b   .L3
-            bra.b   .L4
-.L3:
+            bne.b   st_stky
+            bra.b   end_sd
+st_stky:
             bset    #$1D,D3
-.L4:
+end_sd:
             move.l  D3,D0
             movem.l (SP)+,D2-D3
-.L5:
+end_ext_grs:
             swap    D1
             rts
-.L6:
-.a_29E8:
-            dc.w    InstallFPSP+$2A1C-.a_29E8
-            dc.w    .a_29F0-.a_29E8
-            dc.w    InstallFPSP+$2A46-.a_29E8
-            dc.w    InstallFPSP+$2A46-.a_29E8
-.a_29F0:
+add_to_l:
+            dc.w    add_ext-add_to_l
+            dc.w    add_sgl-add_to_l
+            dc.w    add_dbl-add_to_l
+            dc.w    add_dbl-add_to_l
+add_sgl:
             addi.l  #$100,($4,A0)
-            bcc.b   .a_2A04
+            bcc.b   scc_clr
             roxr.w  ($4,A0)
             roxr.w  ($6,A0)
             addq.w  #$1,(A0)
-.a_2A04:
+scc_clr:
             tst.l   D0
-            bne.b   .a_2A0E
+            bne.b   sgl_done
             andi.w  #$FE00,($6,A0)
-.a_2A0E:
+sgl_done:
             andi.l  #$FFFFFF00,($4,A0)
             clr.l   ($8,A0)
             rts
+add_ext:
             addq.l  #1,(8,A0)
-            bcc.b   .L7
+            bcc.b   xcc_clr
             addq.l  #1,(4,A0)
-            bcc.b   .L7
+            bcc.b   xcc_clr
             roxr    (4,A0)
             roxr    (6,A0)
             roxr    (8,A0)
             roxr    ($A,A0)
             addq.w  #1,(A0)
-.L7:
+xcc_clr:
             tst.l   D0
-            bne.b   .L8
+            bne.b   add_ext_done
             andi.b  #$FE,($B,A0)
-.L8:
+add_ext_done:
             rts
+add_dbl:
             addi.l  #$800,(8,A0)
-            bcc.b   .L9
+            bcc.b   dcc_clr
             addq.l  #1,(4,A0)
-            bcc.b   .L9
+            bcc.b   dcc_clr
             roxr    (4,A0)
             roxr    (6,A0)
             roxr    (8,A0)
             roxr    ($A,A0)
             addq.w  #1,(A0)
-.L9:
+dcc_clr:
             tst.l   D0
-            bne.b   .L10
+            bne.b   dbl_done
             andi.w  #$F000,($A,A0)
-.L10:
+dbl_done:
             andi.l  #$FFFFF800,(8,A0)
             rts
 .L11:
-            dc.l    $0012FF92,$FFF6FFF6
-.L12:
-            lea     .L11,A1
+            dc.w    truncate.t_4088FC8E-.L11
+            dc.w    sgl_done-.L11
+            dc.w    dbl_done-.L11
+            dc.w    dbl_done-.L11
+truncate:
+            lea     dbl_done.L11,A1
             adda.w  (0,A1,D1.w*2),A1
             jmp     (A1)
+.t_4088FC8E:
             rts
 sub_4088FC90:
             move.w  (A0),D0
             cmpi.w  #$40,D0
             bmi.b   .L1
-            bsr.b   sub_4088FCF8
+            bsr.b   nrm_set
             rts
 .L1:
             movem.l D2-D3/D5-D6,-(SP)
@@ -148,7 +155,7 @@ sub_4088FC90:
             beq.b   .L3
             cmp.w   D3,D0
             bmi.b   .L2
-            bsr.b   sub_4088FCF8
+            bsr.b   nrm_set
             movem.l (SP)+,D2-D3/D5-D6
             rts
 .L2:
@@ -171,14 +178,14 @@ sub_4088FC90:
             addi.w  #$20,D3
             cmp.w   D3,D0
             bmi.b   .L2
-            bsr.b   sub_4088FCF8
+            bsr.b   nrm_set
             movem.l (SP)+,D2-D3/D5-D6
             rts
 .L4:
             clr.w   (A0)
             movem.l (SP)+,D2-D3/D5-D6
             rts
-sub_4088FCF8:
+nrm_set:
             move.l  D7,-(SP)
             bfffo   (4,A0){0:0},D7
             beq.b   .L1

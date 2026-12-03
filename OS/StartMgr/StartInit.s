@@ -1,10 +1,11 @@
             include "Include/ROMHeader.s"
 
-            EXPORT  CheckForEgret,DrawBeepScreen,DrawBeepScreenReturn,ForeignOS,GOOFYDoEject,InitCrsrVars
+            EXPORT  CheckForEgret,DrawBeepScreen,DrawBeepScreenReturn,GOOFYDoEject,InitCrsrVars
             EXPORT  InitIWM,InitMemMgr,InitSCC,InitSCSI,InitShutdownMgr,PMSPSwOS
-            EXPORT  ResetEntry,SoundInitPatchRtn,StartBoot,StartInit1,WDCBSwOS,AddVidDevice
+            EXPORT  SwitchMMU,SoundInitPatchRtn,StartBoot,StartInit1,WDCBSwOS,AddVidDevice
             EXPORT  CLOSENETBOOTPATCH,OpensDrvr
 
+            IMPORT  SETUPSCSITIME
             IMPORT  BacklightPatch,BadTrap,BaseOfROM,Critical,CrsrCore,CrsrVBLTask
             IMPORT  DisableIntSources,DisableMMUPatch,DoEject,DrawBeepScreenPatch,DTCore,ECLIPSEEGRETPATCHES
             IMPORT  EgretMgr,ElsieTranslate24To32,EMT1010,EnableCachesPatch,EnableExtCache,ENABLEONESECINTS
@@ -19,23 +20,6 @@
 
             SECTION "StartInit",CODE,ALIGN[16]
 
-ResetEntry:
-            jmp     StartBoot
-RomLoc:
-            dc.b    $0
-            dc.b    $0
-            dc.l    $120B50F
-            dc.l    $138C8FB
-            dc.l    $11EE472
-            dc.l    $1388767
-            dc.l    1024*1024                       ; Size of ROM
-ForeignOS:
-            dc.l    InitDispatcher-BaseOfROM
-            dc.l    EMT1010-BaseOfROM
-            dc.l    BadTrap-BaseOfROM
-            dc.l    StartSDeclMgr-BaseOfROM
-            dc.l    InitMemVect-BaseOfROM
-            dc.l    SwitchMMU-BaseOfROM
 SwitchMMU:
             movec   CACR,D0
             move.w  D0,D1
@@ -566,8 +550,18 @@ TimerInt:
             movea.l A3,SP
             jmp     (A2)
 TimingTable:
-            dc.w    $0012,$0D00,$001C,$0D02,$002E,$0B24,$0042,$0CEA
-            dc.w    0,$1341,$1000,$1342,$1200,$51C8,$FFFE,$4ED2
+            dc.w    .DbraTime-*,$0D00               ; simple DBRA loop timing (TimeDBRA)
+            dc.w    .SCCTime-*,$0D02                ; SCC access timing (TimeSCCDB)
+            dc.w    .SCSITime-*,$0B24               ; SCSI access timing (TimeSCSIDB)
+            dc.w    .VIATime-*,$0CEA                ; VIA access timing (TimeVIADB)
+            dc.w    0                               ; end of list
+.DbraTime:
+            move.b  D1,($1000,A1)                   ; load low order byte
+            move.b  D2,($1200,A1)                   ; load high order byte & go
+.dbraLoop:
+            dbra    D0,.dbraLoop                    ; time an empty DBRA loop
+            jmp     (A2)
+.SCCTime:
             movea.l SCCRd,A0
             move.b  D1,($1000,A1)
             move.b  D2,($1200,A1)
@@ -575,11 +569,17 @@ TimingTable:
             btst    #0,(A0)
             dbra    D0,.L2
             jmp     (A2)
-            dc.w    $60FF,0,$38A0
-            ds.b    18
-            dc.w    $41E9,$1C00,$1341,$1000,$1342,$1200,$0810,0
-            dc.w    $51C8,$FFFA,$4ED2
-            ds.b    14
+.SCSITime:
+            bra.l   SETUPSCSITIME
+.VIATime:
+            lea     ($1C00,A1),A0
+            move.b  D1,($1000,A1)
+            move.b  D2,($1200,A1)
+.viaLoop:
+            btst    #0,(A0)
+            dbra    D0,.viaLoop
+            jmp     (A2)
+            CNOP    0,16
 RunDiags:
             BigJmp  StartTest1,A0
 STARTTESTFLAGS:

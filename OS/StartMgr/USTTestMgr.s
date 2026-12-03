@@ -437,12 +437,52 @@ CmdTable:
             dc.w    Service-*
             dc.b    4,'L'
             dc.w    LoadAddr-*
-            dc.w    $0242,$016A,$0044,$0184,$0043,$01A4
-            dc.w    $0447,$01C6,$0430,$01DC,$0431,$01F2,$0432,$0208
-            dc.w    $0033,$0210,$0034,$0254,$0035,$0258,$0036,$0270
-            dc.w    $0037,$0272,$0041,$0276,$0048,$027A,$0052,$027E
-            dc.w    $004D,$029A,$0045,$02B8,$0049,$02BC,$0250,$02C2
-            dc.w    $0454,$02CA,$044E,$0394,$0056,$0486,$005A,$04EA
+            dc.b    2,'B'
+            dc.w    ByteCnt-*
+            dc.b    0,'D'
+            dc.w    GetData-*
+            dc.b    0,'C'
+            dc.w    CheckSum-*
+            dc.b    4,'G'
+            dc.w    Execute-*
+            dc.b    4,'0'
+            dc.w    LoadA0-*
+            dc.b    4,'1'
+            dc.w    LoadA1-*
+            dc.b    4,'2'
+            dc.w    SetCache-*
+            dc.b    0,'3'
+            dc.w    MMUOff-*
+            dc.b    0,'4'
+            dc.w    ClearResult-*
+            dc.b    0,'5'
+            dc.w    StartBootMsg-*
+            dc.b    0,'6'
+            dc.w    CPUReset-*
+            dc.b    0,'7'
+            dc.w    PreventSleep-*
+            dc.b    0,'A'
+            dc.w    ASCIIMode-*
+            dc.b    0,'H'
+            dc.w    HEXMode-*
+            dc.b    0,'R'
+            dc.w    SendResults-*
+            dc.b    0,'M'
+            dc.w    MemDump-*
+            dc.b    0,'E'
+            dc.w    EchoOn-*
+            dc.b    0,'I'
+            dc.w    InitTestManager-*
+            dc.b    2,'P'
+            dc.w    PwrMgrCmd-*
+            dc.b    4,'T'
+            dc.w    DoCritTest-*
+            dc.b    4,'N'
+            dc.w    DoNonCritTest-*
+            dc.b    0,'V'
+            dc.w    EchoVersion-*
+            dc.b    0,'Z'
+            dc.w    NubSTMDispatch-*
             ds.b    4
 EchoCmd:
             move.b  #'*',D0
@@ -516,7 +556,7 @@ LoadAddr:
             moveq   #4,D2
             lea     EchoCmd,A6
             jmp     PutNBytes
-ByteCnt
+ByteCnt:
             swap    D4
             move.w  D1,D4
             swap    D4
@@ -823,7 +863,7 @@ DoNonCritTest:
             lea     ($1E,SP),SP
             move.l  #$4E0000,D5
             bra.w   EchoCmd
-EchoVersion
+EchoVersion:
             BSR6    SETUPBASES
             BSR6    InitSCC
             lea     Version,A1

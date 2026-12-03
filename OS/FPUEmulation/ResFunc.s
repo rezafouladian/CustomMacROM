@@ -18,7 +18,7 @@ res_func:
             lea     (-$D8,A6),A0
             bclr    #7,(A0)
             sne     (2,A0)
-            bsr.w   sub_4088FCF8
+            bsr.w   nrm_set
             bclr    #7,(A0)
             bfclr   (2,A0){0:8}
             beq.b   .L2
@@ -167,7 +167,7 @@ res_func:
             andi.w  #$8000,(A0)
             bra.b   .L22
 .L20:
-            bsr.w   sub_4088FCF8
+            bsr.w   nrm_set
             bra.b   .L23
 .L21:
             tst.l   (4,A0)
@@ -193,7 +193,7 @@ res_func:
 .L25:
             bclr    #7,(A0)
             sne     (2,A0)
-            bsr.w   sub_4088FCF8
+            bsr.w   nrm_set
             bclr    #7,(A0)
             bfclr   (2,A0){0:8}
             beq.b   .L26
@@ -761,7 +761,7 @@ res_func:
             clr.w   (A0)
             bra.b   .L86
 .L85:
-            bsr.w   sub_4088FCF8
+            bsr.w   nrm_set
 .L86:
             bfclr   (-$10A,A6){0:8}
             beq.b   .L92

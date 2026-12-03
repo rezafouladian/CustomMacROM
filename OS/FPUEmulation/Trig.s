@@ -1,9 +1,13 @@
-            bra.w   sub_40890B12.L16
+ssind:
+            bra.w   t_extdnrm
+scosd:
             fmove.s  #"$3F800000",FP0
             fmove.l #$0,FPSR
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
+ssin:
             clr.l   (-$44,A6)
-            bra.b   .a_4DA2
+            bra.b   scos.a_4DA2
+scos:
             move.l  #$1,(-$44,A6)
 .a_4DA2:
             fmove.x  (A0),FP0
@@ -17,12 +21,12 @@
 .a_4DC4:
             cmpi.l  #$4004BC7E,D0
             blt.b   .a_4DD2
-            bsr.w   .a_536E
+            bsr.w   stan.a_536E
             bra.b   .a_4DF6
 .a_4DD2:
             fmove.x  FP0,FP1
-            fmul.d  (InstallFPSP+$66B8.w,PC),FP1
-            lea     (InstallFPSP+$6940.w,PC),A1
+            fmul.d  (TWOBYPI.w,PC),FP1
+            lea     (PITBL+$200.w,PC),A1
             fmove.l FP1,(-$50,A6)
             move.l  (-$50,A6),D0
             asl.l   #$4,D0
@@ -36,8 +40,8 @@
             bmi.b   .a_4E7E
             fmove.x FP0,(-$20,A6)
             fmul.x  FP0,FP0
-            fmove.d  (InstallFPSP+$6640.w,PC),FP3
-            fmove.d  (InstallFPSP+$6648.w,PC),FP2
+            fmove.d  (SINA7.w,PC),FP3
+            fmove.d  (SINA6.w,PC),FP2
             fmove.x  FP0,FP1
             fmul.x  FP1,FP1
             ror.l   #$1,D0
@@ -45,25 +49,25 @@
             eor.l   D0,(-$20,A6)
             fmul.x  FP1,FP3
             fmul.x  FP1,FP2
-            fadd.d  (InstallFPSP+$6650.w,PC),FP3
-            fadd.d  (InstallFPSP+$6658.w,PC),FP2
+            fadd.d  (SINA5.w,PC),FP3
+            fadd.d  (SINA4.w,PC),FP2
             fmul.x  FP1,FP3
             fmul.x  FP1,FP2
-            fadd.d  (InstallFPSP+$6660.w,PC),FP3
-            fadd.x  (InstallFPSP+$6670.w,PC),FP2
+            fadd.d  (SINA3.w,PC),FP3
+            fadd.x  (SINA2.w,PC),FP2
             fmul.x  FP3,FP1
             fmul.x  FP0,FP2
-            fadd.x  (InstallFPSP+$6680.w,PC),FP1
+            fadd.x  (SINA1.w,PC),FP1
             fmul.x  (-$20,A6),FP0
             fadd.x  FP2,FP1
             fmul.x  FP1,FP0
             fmove.l D1,FPCR
             fadd.x  (-$20,A6),FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
 .a_4E7E:
             fmul.x  FP0,FP0
-            fmove.d  (InstallFPSP+$6690.w,PC),FP2
-            fmove.d  (InstallFPSP+$6698.w,PC),FP3
+            fmove.d  (COSB8.w,PC),FP2
+            fmove.d  (COSB7.w,PC),FP3
             fmove.x  FP0,FP1
             fmul.x  FP1,FP1
             fmove.x FP0,(-$20,A6)
@@ -75,37 +79,39 @@
             fmul.x  FP1,FP3
             ori.l   #$3F800000,D0
             move.l  D0,(-$54,A6)
-            fadd.d  (InstallFPSP+$66A0.w,PC),FP2
-            fadd.d  (InstallFPSP+$66A8.w,PC),FP3
+            fadd.d  (COSB6.w,PC),FP2
+            fadd.d  (COSB5.w,PC),FP3
             fmul.x  FP1,FP2
             fmul.x  FP1,FP3
-            fadd.d  (InstallFPSP+$66B0.w,PC),FP2
-            fadd.x  (InstallFPSP+$66C0.w,PC),FP3
+            fadd.d  (COSB4.w,PC),FP2
+            fadd.x  (COSB3.w,PC),FP3
             fmul.x  FP1,FP2
             fmul.x  FP3,FP1
-            fadd.x  (InstallFPSP+$66D0.w,PC),FP2
-            fadd.s  (InstallFPSP+$66DC.w,PC),FP1
+            fadd.x  (COSB2.w,PC),FP2
+            fadd.s  (COSB1.w,PC),FP1
             fmul.x  FP2,FP0
             fadd.x  FP1,FP0
             fmul.x  (-$20,A6),FP0
             fmove.l D1,FPCR
             fadd.s  (-$54,A6),FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
 .a_4F10:
             move.l  (-$44,A6),D0
             bgt.b   .a_4F28
             clr.w   (-$1E,A6)
             fmove.l D1,FPCR
             fmove.x  (-$20,A6),FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
 .a_4F28:
             fmove.s  #"$3F800000",FP0
             fmove.l D1,FPCR
             fsub.s  #"$00800000",FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
+ssincosd:
             fmove.s  #"$3F800000",FP1
-            bsr.w   .a_51D4
-            bra.w   sub_40890B12.L16
+            bsr.w   ssincos.a_51D4
+            bra.w   t_extdnrm
+ssincos:
             move.l  #$4,(-$44,A6)
             fmove.x  (A0),FP0
             move.l  (A0),D0
@@ -118,12 +124,12 @@
 .a_4F7A:
             cmpi.l  #$4004BC7E,D0
             blt.b   .a_4F88
-            bsr.w   .a_536E
+            bsr.w   stan.a_536E
             bra.b   .a_4FAC
 .a_4F88:
             fmove.x  FP0,FP1
-            fmul.d  (InstallFPSP+$66B8.w,PC),FP1
-            lea     (InstallFPSP+$6940.w,PC),A1
+            fmul.d  (TWOBYPI.w,PC),FP1
+            lea     (PITBL+$200.w,PC),A1
             fmove.l FP1,(-$50,A6)
             move.l  (-$50,A6),D0
             asl.l   #$4,D0
@@ -136,50 +142,50 @@
             bpl.w   .a_50BA
             fmove.x FP0,(-$74,A6)
             fmul.x  FP0,FP0
-            fmove.d  (InstallFPSP+$6640.w,PC),FP1
-            fmove.d  (InstallFPSP+$6690.w,PC),FP2
+            fmove.d  (SINA7.w,PC),FP1
+            fmove.d  (COSB8.w,PC),FP2
             fmul.x  FP0,FP1
             move.l  D2,-(SP)
             move.l  D0,D2
             fmul.x  FP0,FP2
             ror.l   #$1,D2
             andi.l  #$80000000,D2
-            fadd.d  (InstallFPSP+$6648.w,PC),FP1
+            fadd.d  (SINA6.w,PC),FP1
             eor.l   D0,D2
             andi.l  #$80000000,D2
-            fadd.d  (InstallFPSP+$6698.w,PC),FP2
+            fadd.d  (COSB7.w,PC),FP2
             fmul.x  FP0,FP1
             eor.l   D2,(-$74,A6)
             move.l  (SP)+,D2
             fmul.x  FP0,FP2
             ror.l   #$1,D0
             andi.l  #$80000000,D0
-            fadd.d  (InstallFPSP+$6650.w,PC),FP1
+            fadd.d  (SINA5.w,PC),FP1
             move.l  #$3F800000,(-$54,A6)
             eor.l   D0,(-$54,A6)
-            fadd.d  (InstallFPSP+$66A0.w,PC),FP2
+            fadd.d  (COSB6.w,PC),FP2
             fmul.x  FP0,FP1
             fmul.x  FP0,FP2
             fmove.x FP0,(-$64,A6)
-            fadd.d  (InstallFPSP+$6658.w,PC),FP1
+            fadd.d  (SINA4.w,PC),FP1
             eor.l   D0,(-$64,A6)
-            fadd.d  (InstallFPSP+$66A8.w,PC),FP2
+            fadd.d  (COSB5.w,PC),FP2
             fmul.x  FP0,FP1
             fmul.x  FP0,FP2
-            fadd.d  (InstallFPSP+$6660.w,PC),FP1
-            fadd.d  (InstallFPSP+$66B0.w,PC),FP2
+            fadd.d  (SINA3.w,PC),FP1
+            fadd.d  (COSB4.w,PC),FP2
             fmul.x  FP0,FP1
             fmul.x  FP0,FP2
-            fadd.x  (InstallFPSP+$6670.w,PC),FP1
-            fadd.x  (InstallFPSP+$66C0.w,PC),FP2
+            fadd.x  (SINA2.w,PC),FP1
+            fadd.x  (COSB3.w,PC),FP2
             fmul.x  FP0,FP1
             fmul.x  FP0,FP2
-            fadd.x  (InstallFPSP+$6680.w,PC),FP1
-            fadd.x  (InstallFPSP+$66D0.w,PC),FP2
+            fadd.x  (SINA1.w,PC),FP1
+            fadd.x  (COSB2.w,PC),FP2
             fmul.x  FP0,FP1
             fmul.x  FP2,FP0
             fmul.x  (-$74,A6),FP1
-            fadd.s  (InstallFPSP+$66DC.w,PC),FP0
+            fadd.s  (COSB1.w,PC),FP0
             fmul.x  (-$64,A6),FP0
             move.l  D1,-(SP)
             andi.l  #$FF,D1
@@ -188,46 +194,46 @@
             bsr.w   .a_51D4
             fmove.l (SP)+,FPCR
             fadd.s  (-$54,A6),FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
 .a_50BA:
             fmove.x FP0,(-$74,A6)
             fmul.x  FP0,FP0
-            fmove.d  (InstallFPSP+$6690.w,PC),FP1
-            fmove.d  (InstallFPSP+$6640.w,PC),FP2
+            fmove.d  (COSB8.w,PC),FP1
+            fmove.d  (SINA7.w,PC),FP2
             fmul.x  FP0,FP1
             fmove.x FP0,(-$64,A6)
             fmul.x  FP0,FP2
             ror.l   #$1,D0
             andi.l  #$80000000,D0
-            fadd.d  (InstallFPSP+$6698.w,PC),FP1
-            fadd.d  (InstallFPSP+$6648.w,PC),FP2
+            fadd.d  (COSB7.w,PC),FP1
+            fadd.d  (SINA6.w,PC),FP2
             eor.l   D0,(-$74,A6)
             eor.l   D0,(-$64,A6)
             fmul.x  FP0,FP1
             ori.l   #$3F800000,D0
             move.l  D0,(-$54,A6)
             fmul.x  FP0,FP2
-            fadd.d  (InstallFPSP+$66A0.w,PC),FP1
-            fadd.d  (InstallFPSP+$6650.w,PC),FP2
+            fadd.d  (COSB6.w,PC),FP1
+            fadd.d  (SINA5.w,PC),FP2
             fmul.x  FP0,FP1
             fmul.x  FP0,FP2
-            fadd.d  (InstallFPSP+$66A8.w,PC),FP1
-            fadd.d  (InstallFPSP+$6658.w,PC),FP2
+            fadd.d  (COSB5.w,PC),FP1
+            fadd.d  (SINA4.w,PC),FP2
             fmul.x  FP0,FP1
             fmul.x  FP0,FP2
-            fadd.d  (InstallFPSP+$66B0.w,PC),FP1
-            fadd.d  (InstallFPSP+$6660.w,PC),FP2
+            fadd.d  (COSB4.w,PC),FP1
+            fadd.d  (SINA3.w,PC),FP2
             fmul.x  FP0,FP1
             fmul.x  FP0,FP2
-            fadd.x  (InstallFPSP+$66C0.w,PC),FP1
-            fadd.x  (InstallFPSP+$6670.w,PC),FP2
+            fadd.x  (COSB3.w,PC),FP1
+            fadd.x  (SINA2.w,PC),FP2
             fmul.x  FP0,FP1
             fmul.x  FP0,FP2
-            fadd.x  (InstallFPSP+$66D0.w,PC),FP1
-            fadd.x  (InstallFPSP+$6680.w,PC),FP2
+            fadd.x  (COSB2.w,PC),FP1
+            fadd.x  (SINA1.w,PC),FP2
             fmul.x  FP0,FP1
             fmul.x  FP2,FP0
-            fadd.s  (InstallFPSP+$66DC.w,PC),FP1
+            fadd.s  (COSB1.w,PC),FP1
             fmul.x  (-$74,A6),FP0
             fmul.x  (-$64,A6),FP1
             move.l  D1,-(SP)
@@ -237,7 +243,7 @@
             bsr.b   .a_51D4
             fmove.l (SP)+,FPCR
             fadd.x  (-$74,A6),FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
 .a_51A4:
             clr.w   (-$1E,A6)
             fmove.s  #"$3F800000",FP1
@@ -248,11 +254,11 @@
             bsr.b   .a_51D4
             fmove.l (SP)+,FPCR
             fmove.x  (-$20,A6),FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
 .a_51D4:
             bfextu  (-$E4,A6){13:3},D0
             cmpi.b  #$3,D0
-            ble.b   InstallFPSP+$51F2
+            ble.b   sto_cos
             fmovem.x FP1,-(SP)
             moveq   #$7,D1
             sub.l   D0,D1
@@ -260,6 +266,7 @@
             bset    D1,D0
             fmovem.x (SP)+,D0
             rts
+sto_cos:
             cmpi.b  #0,D0
             beq.b   .L34
             cmpi.b  #1,D0
@@ -277,7 +284,9 @@
 .L34:
             fmovem.x FP1,(-$B0,A6)
             rts
-            bra.w   sub_40890B12.L16
+stand:
+            bra.w   t_extdnrm
+stan:
             fmove.x  (A0),FP0
             move.l  (A0),D0
             move.w  ($4,A0),D0
@@ -294,8 +303,8 @@
             bra.b   .a_527E
 .a_5258:
             fmove.x  FP0,FP1
-            fmul.d  (InstallFPSP+$66B8.w,PC),FP1
-            lea     (InstallFPSP+$6940.w,PC),A1
+            fmul.d  (TWOBYPI.w,PC),FP1
+            lea     (PITBL+$200.w,PC),A1
             fmove.l FP1,D0
             asl.l   #$4,D0
             adda.l  D0,A1
@@ -307,42 +316,42 @@
             bmi.b   .a_52EA
             fmove.x  FP0,FP1
             fmul.x  FP1,FP1
-            fmove.d  (InstallFPSP+$66E0.w,PC),FP3
-            fmove.d  (InstallFPSP+$66E8.w,PC),FP2
+            fmove.d  (TANQ4.w,PC),FP3
+            fmove.d  (TANP3.w,PC),FP2
             fmul.x  FP1,FP3
             fmul.x  FP1,FP2
-            fadd.d  (InstallFPSP+$66F0.w,PC),FP3
-            fadd.x  (InstallFPSP+$6700.w,PC),FP2
+            fadd.d  (TANQ3.w,PC),FP3
+            fadd.x  (TANP2.w,PC),FP2
             fmul.x  FP1,FP3
             fmul.x  FP1,FP2
-            fadd.x  (InstallFPSP+$6710.w,PC),FP3
-            fadd.x  (InstallFPSP+$6720.w,PC),FP2
+            fadd.x  (TANQ2.w,PC),FP3
+            fadd.x  (TANP1.w,PC),FP2
             fmul.x  FP1,FP3
             fmul.x  FP1,FP2
-            fadd.x  (InstallFPSP+$6730.w,PC),FP3
+            fadd.x  (TANQ1.w,PC),FP3
             fmul.x  FP0,FP2
             fmul.x  FP3,FP1
             fadd.x  FP2,FP0
             fadd.s  #"$3F800000",FP1
             fmove.l D1,FPCR
             fdiv.x  FP1,FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
 .a_52EA:
             fmove.x  FP0,FP1
             fmul.x  FP0,FP0
-            fmove.d  (InstallFPSP+$66E0.w,PC),FP3
-            fmove.d  (InstallFPSP+$66E8.w,PC),FP2
+            fmove.d  (TANQ4.w,PC),FP3
+            fmove.d  (TANP3.w,PC),FP2
             fmul.x  FP0,FP3
             fmul.x  FP0,FP2
-            fadd.d  (InstallFPSP+$66F0.w,PC),FP3
-            fadd.x  (InstallFPSP+$6700.w,PC),FP2
+            fadd.d  (TANQ3.w,PC),FP3
+            fadd.x  (TANP2.w,PC),FP2
             fmul.x  FP0,FP3
             fmul.x  FP0,FP2
-            fadd.x  (InstallFPSP+$6710.w,PC),FP3
-            fadd.x  (InstallFPSP+$6720.w,PC),FP2
+            fadd.x  (TANQ2.w,PC),FP3
+            fadd.x  (TANP1.w,PC),FP2
             fmul.x  FP0,FP3
             fmul.x  FP0,FP2
-            fadd.x  (InstallFPSP+$6730.w,PC),FP3
+            fadd.x  (TANQ1.w,PC),FP3
             fmul.x  FP1,FP2
             fmul.x  FP3,FP0
             fadd.x  FP2,FP1
@@ -351,12 +360,12 @@
             eori.l  #$80000000,(SP)
             fmove.l D1,FPCR
             fdiv.x  (SP)+,FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
 .a_535E:
             fmove.x FP0,-(SP)
             fmove.l D1,FPCR
             fmove.x  (SP)+,FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
 .a_536E:
             fmovem.x FP2-FP5,-(SP)
             move.l  D2,-(SP)

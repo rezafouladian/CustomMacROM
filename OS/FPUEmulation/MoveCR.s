@@ -1,4 +1,4 @@
-.L11:
+smovcr:
             bfextu  (-$E4,A6){9:7},D0
             bfextu  (-$80,A6){26:2},D1
             tst.b   D0
@@ -19,13 +19,13 @@
             beq.b   .L14
             cmpi.b  #3,D1
             beq.b   .L15
-            lea     sub_408934EA.L2,A0
+            lea     PIRZRM,A0
             bra.w   .L22
 .L14:
-            lea     sub_408934EA.L1,A0
+            lea     PIRN,A0
             bra.w   .L22
 .L15:
-            lea     sub_408934EA.L3,A0
+            lea     PIRP,A0
             bra.b   .L22
 .L16:
             subi.l  #$B,D0
@@ -33,17 +33,17 @@
             beq.b   .L17
             cmpi.b  #3,D1
             beq.b   .L18
-            lea     sub_408934EA.L5,A0
+            lea     SMALRZRM,A0
             cmpi.b  #2,D0
             ble.b   .L22
             bra.b   .L23
 .L17:
-            lea     sub_408934EA.L4,A0
+            lea     SMALRN,A0
             cmpi.b  #2,D0
             ble.b   .L22
             bra.b   .L23
 .L18:
-            lea     sub_408934EA.L6,A0
+            lea     SMALRP,A0
             cmpi.b  #2,D0
             ble.b   .L22
             bra.b   .L23
@@ -53,21 +53,21 @@
             beq.b   .L20
             cmpi.b  #3,D1
             beq.b   .L21
-            lea     sub_408934EA.L9,A0
+            lea     BIGRZRM,A0
             cmpi.b  #1,D0
             ble.b   .L22
             cmpi.b  #7,D0
             ble.b   .L23
             bra.b   .L22
 .L20:
-            lea     sub_408934EA.L7,A0
+            lea     BIGRN,A0
             cmpi.b  #1,D0
             ble.b   .L22
             cmpi.b  #7,D0
             ble.b   .L23
             bra.b   .L22
 .L21:
-            lea     sub_408934EA.L11,A0
+            lea     BIGRP,A0
             cmpi.b  #1,D0
             ble.b   .L22
             cmpi.b  #7,D0

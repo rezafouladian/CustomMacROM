@@ -377,16 +377,36 @@ BLITCASE:
             adda.l  (0,A0,D5.w*4),A0
             move.l  A0,(-$228,A6)
             bra.w   ONEBITPROC.L3
-            dc.w    $6000,$0908,0
+StNoMode:   ; mode table entries that do nothing jump here
+            bra.w   DONESTRETCH
+            CNOP    0,16
 STCOLORTAB:
-            dc.w    $FFFF,$FFFA,0,$2790,0,$2A30,0,$2390
-            dc.w    0,$2C50,0,$2B00,$FFFF,$FFFA,0,$24A0
+            dc.l    StNoMode-STCOLORTAB
+            dc.l    SCALE32TOINDEXED-STCOLORTAB
+            dc.l    SCALE32TO16-STCOLORTAB
+            dc.l    DITHER32TOINDEXED-STCOLORTAB
+            dc.l    SCALE16TO32-STCOLORTAB
+            dc.l    SCALE16TOINDEXED-STCOLORTAB
+            dc.l    StNoMode-STCOLORTAB
+            dc.l    DITHER16TOINDEXED-STCOLORTAB
 STGRAYTAB:
-            dc.w    0,$2830,0,$27D0,$FFFF,$FFDA,0,$2590
-            dc.w    0,$28F0,0,$2880,$FFFF,$FFDA,0,$2670
+            dc.l    SCALE32TOBITMAP-STGRAYTAB
+            dc.l    SCALE32TOGRAY-STGRAYTAB
+            dc.l    StNoMode-STGRAYTAB
+            dc.l    DITHER32TOGRAY-STGRAYTAB
+            dc.l    SCALE16TOBITMAP-STGRAYTAB
+            dc.l    SCALE16TOGRAY-STGRAYTAB
+            dc.l    StNoMode-STGRAYTAB
+            dc.l    DITHER16TOGRAY-STGRAYTAB
 STSEARCHTAB:
-            dc.w    $FFFF,$FFBA,0,$2940,0,$2A20,$FFFF,$FFBA
-            dc.w    0,$2CB0,0,$2B30,$FFFF,$FFBA,$FFFF,$FFBA
+            dc.l    StNoMode-STSEARCHTAB
+            dc.l    SEARCH32TOINDEXED-STSEARCHTAB
+            dc.l    SEARCH32TO16-STSEARCHTAB
+            dc.l    StNoMode-STSEARCHTAB
+            dc.l    SEARCH16TO32-STSEARCHTAB
+            dc.l    SEARCH16TOINDEXED-STSEARCHTAB
+            dc.l    StNoMode-STSEARCHTAB
+            dc.l    StNoMode-STSEARCHTAB
 .L1:
             movea.l (-$13E,A6),A0
             movea.l (A0),A0
@@ -465,7 +485,7 @@ STSEARCHTAB:
             movea.l ($1CAC).w,A0
             move.l  A0,(-$228,A6)
             bra.b   ONEBITPROC.L3
-            dc.w    0
+            CNOP    0,16
 ONEBITPROC:
             st      ($C,SP)
             movea.l (8,SP),A0
@@ -872,7 +892,7 @@ STSCANLOOP:
             move.l  (-$234,A6),D6
             move.l  (-$1C8,A6),D7
             bra.w   .L32
-            ds.b    10
+            CNOP    0,16
 .L13:
             moveq   #0,D1
             tst.l   ($2C,A6)
@@ -988,7 +1008,7 @@ STSCANLOOP:
             move.l  (-$234,A6),D6
             move.l  (-$1C8,A6),D7
             bra.b   .L32
-            dc.w    0
+            CNOP    0,16
 .L28:
             tst.w   (-$22A,A6)
             ble.b   .L32
@@ -1179,7 +1199,7 @@ DONESTRETCH:
             movem.l (SP)+,D0-D7/A1-A5
             unlk    A6
             rtd     #$2C
-            dc.w    0
+            CNOP    0,16
 STNOSTACK:
             tst.l   (-$84,A6)
             bpl.b   DONESTRETCH.L2
@@ -1211,7 +1231,7 @@ STNOSTACK:
 .L1:
             move.w  #$FF6B,QDErr
             bra.w   DONESTRETCH.L2
-            ds.b    14
+            CNOP    0,16
 stMASK0:
             bfextu  (A3){D6:0},D0
             addq.w  #4,A3
@@ -1229,7 +1249,7 @@ stMASK0:
             move.l  D0,(A4)+
             dbra    D2,stMASK0
             bra.w   STSCANLOOP.L43
-            ds.b    10
+            CNOP    0,16
 stMASK1:
             bfextu  (A3){D6:0},D0
             addq.w  #4,A3
@@ -1252,7 +1272,7 @@ stMASK2:
             eor.l   D0,(A4)+
             dbra    D2,stMASK2
             bra.w   STSCANLOOP.L43
-            ds.b    12
+            CNOP    0,16
 stMASK3:
             bfextu  (A3){D6:0},D0
             addq.w  #4,A3
@@ -1291,7 +1311,7 @@ stAddOver:
             add.l   D7,D3
             dbra    D2,stAddOver
             bra.w   STSCANLOOP.L43
-            ds.b    14
+            CNOP    0,16
 stAddPin:
             add.l   D7,D6
             bfextu  (A2){D3:D7},D0
@@ -1334,7 +1354,7 @@ stAddPin:
             add.l   D7,D3
             dbra    D2,stAddPin
             bra.w   STSCANLOOP.L43
-            ds.b    10
+            CNOP    0,16
 stSubOver:
             add.l   D7,D6
             bfextu  (A2){D3:D7},D0
@@ -1359,7 +1379,7 @@ stSubOver:
             add.l   D7,D3
             dbra    D2,stSubOver
             bra.w   STSCANLOOP.L43
-            ds.b    14
+            CNOP    0,16
 stSubPin:
             add.l   D7,D6
             bfextu  (A2){D3:D7},D0
@@ -1402,7 +1422,7 @@ stSubPin:
             add.l   D7,D3
             dbra    D2,stSubPin
             bra.w   STSCANLOOP.L43
-            ds.b    10
+            CNOP    0,16
 stMax:
             add.l   D7,D6
             bfextu  (A2){D3:D7},D0
@@ -1438,7 +1458,7 @@ stMax:
             add.l   D7,D3
             dbra    D2,stMax
             bra.w   STSCANLOOP.L43
-            ds.b    14
+            CNOP    0,16
 stMin:
             add.l   D7,D6
             bfextu  (A2){D3:D7},D0
@@ -1474,7 +1494,7 @@ stMin:
             add.l   D7,D3
             dbra    D2,stMin
             bra.w   STSCANLOOP.L43
-            ds.b    14
+            CNOP    0,16
 stAvg:
             add.l   D7,D6
             bfextu  (A2){D3:D7},D0
@@ -1530,7 +1550,7 @@ stTransparent:
             bge.b   .L1
             move.l  (-$A4,A6),D4
             bra.w   STSCANLOOP.L43
-            ds.b    8
+            CNOP    0,16
 stHilite:
             bfextu  D4{0:D7},D4
             bfextu  (-$118,A6){0:D7},D5
@@ -1553,13 +1573,14 @@ stHilite:
             add.l   D7,D3
             dbra    D2,.L1
             bra.w   STSCANLOOP.L43
-            ds.b    8
-            bsr.w   .L62
+            CNOP    0,16
+stAddOver32:
+            bsr.w   arithSetup32
             move.l  #$7F7F7F,D0
             movea.l #$808080,A0
-.L5:
+.blit:
             tst.l   (A2)+
-            beq.b   .L4
+            beq.b   .skip
             move.l  (0,A3,D6.w),D1
             move.l  A0,D7
             and.l   D1,D7
@@ -1572,18 +1593,19 @@ stHilite:
             eor.l   D7,D3
             eor.l   D3,D5
             move.l  D5,(A1)
-.L4:
+.skip:
             addq.l  #4,A1
             addq.l  #4,D6
-            dbra    D2,.L5
+            dbra    D2,.blit
             bra.w   STSCANLOOP.L43
-            ds.b    6
-.L62:
+            CNOP    0,16
+arithSetup32:
             movea.l A4,A1
             moveq   #0,D6
             rts
-            ds.b    10
-            bsr.b   .L62
+            CNOP    0,16
+stAddPin32:
+            bsr.b   arithSetup32
             moveq   #0,D3
             move.b  (-$F6,A6),D3
             swap    D3
@@ -1630,8 +1652,9 @@ stHilite:
             addq.l  #4,D6
             dbra    D2,.L42
             bra.w   STSCANLOOP.L43
-            dc.w    0
-            bsr.b   .L62
+            CNOP    0,16
+stSubOver32:
+            bsr.b   arithSetup32
             move.l  #$7F7F7F,D0
             move.l  #$808080,D1
 .L44:
@@ -1656,8 +1679,9 @@ stHilite:
             addq.l  #4,D6
             dbra    D2,.L44
             bra.w   STSCANLOOP.L43
-            ds.b    4
-            bsr.w   .L62
+            CNOP    0,16
+stSubPin32:
+            bsr.w   arithSetup32
             moveq   #0,D3
             move.b  (-$F6,A6),D3
             swap    D3
@@ -1704,7 +1728,8 @@ stHilite:
             addq.l  #4,D6
             dbra    D2,.L12
             bra.w   STSCANLOOP.L43
-            bsr.w   .L62
+stMax32:
+            bsr.w   arithSetup32
 .L17:
             tst.l   (A2)+
             beq.b   .L13
@@ -1733,8 +1758,9 @@ stHilite:
             addq.l  #4,D6
             dbra    D2,.L17
             bra.w   STSCANLOOP.L43
-            ds.b    8
-            bsr.w   .L62
+            CNOP    0,16
+stMin32:
+            bsr.w   arithSetup32
 .L22:
             tst.l   (A2)+
             beq.b   .L18
@@ -1763,7 +1789,8 @@ stHilite:
             addq.l  #4,D6
             dbra    D2,.L22
             bra.w   STSCANLOOP.L43
-            ds.b    8
+            CNOP    0,16
+stAvg32:
             lea     .L23,A0
             move.l  A0,(-$218,A6)
             lea     (-$FA,A6),A0
@@ -1780,7 +1807,7 @@ stHilite:
             move.l  A0,(-$218,A6)
             bra.w   .L24
 .L23:
-            bsr.w   .L62
+            bsr.w   arithSetup32
             lea     (-$FA,A6),A0
             move.l  (A0)+,D1
             move.w  (A0),D0
@@ -1845,9 +1872,9 @@ stHilite:
             addq.l  #4,D6
             dbra    D2,.L63
             bra.w   STSCANLOOP.L43
-            ds.b    14
+            CNOP    0,16
 .L24:
-            bsr.w   .L62
+            bsr.w   arithSetup32
             move.l  #$7F7F7F,D0
             movea.l #$10101,A0
 .L27:
@@ -1870,8 +1897,9 @@ stHilite:
             addq.l  #4,D6
             dbra    D2,.L27
             bra.w   STSCANLOOP.L43
-            ds.b    6
-            bsr.w   .L62
+            CNOP    0,16
+stTransparent32:
+            bsr.w   arithSetup32
             move.l  (-$114,A6),D5
 .L29:
             tst.l   (A2)+
@@ -1885,7 +1913,8 @@ stHilite:
             addq.l  #4,D6
             dbra    D2,.L29
             bra.w   STSCANLOOP.L43
-            ds.b    14
+            CNOP    0,16
+stAddOver16:
             bsr.b   .L46
             move.w  #$3DEF,D0
             movea.w #$4210,A0
@@ -1909,7 +1938,7 @@ stHilite:
             addq.l  #2,D6
             dbra    D2,.L31
             bra.w   STSCANLOOP.L43
-            ds.b    12
+            CNOP    0,16
 .L46:
             movea.l A4,A1
             moveq   #0,D6
@@ -1918,8 +1947,9 @@ stHilite:
             subq.w  #2,A3
 .L45:
             rts
-            dc.w    0
-            bsr.b   .L46
+            CNOP    0,16
+stAddPin16:
+            bsr.b   stAddOver16.L46
             moveq   #0,D3
             move.b  (-$F6,A6),D3
             lsr.b   #3,D3
@@ -1968,8 +1998,9 @@ stHilite:
             addq.l  #2,D6
             dbra    D2,.L51
             bra.w   STSCANLOOP.L43
-            ds.b    12
-            bsr.w   .L46
+            CNOP    0,16
+stSubOver16:
+            bsr.w   stAddOver16.L46
             move.w  #$3DEF,D0
             move.w  #$4210,D1
 .L33:
@@ -1994,8 +2025,9 @@ stHilite:
             addq.l  #2,D6
             dbra    D2,.L33
             bra.w   STSCANLOOP.L43
-            ds.b    6
-            bsr.w   .L46
+            CNOP    0,16
+stSubPin16:
+            bsr.w   stAddOver16.L46
             moveq   #0,D3
             move.b  (-$F6,A6),D3
             lsr.b   #3,D3
@@ -2047,7 +2079,8 @@ stHilite:
             addq.l  #2,D6
             dbra    D2,.L56
             bra.w   STSCANLOOP.L43
-            bsr.w   .L46
+stMax16:
+            bsr.w   stAddOver16.L46
 .L61:
             tst.w   (A2)+
             beq.b   .L57
@@ -2087,8 +2120,9 @@ stHilite:
             addq.l  #2,D6
             dbra    D2,.L61
             bra.w   STSCANLOOP.L43
-            dc.w    0
-            bsr.w   .L46
+            CNOP    0,16
+stMin16:
+            bsr.w   stAddOver16.L46
 .L68:
             tst.w   (A2)+
             beq.b   .L64
@@ -2128,7 +2162,8 @@ stHilite:
             addq.l  #2,D6
             dbra    D2,.L68
             bra.w   STSCANLOOP.L43
-            dc.w    0
+            CNOP    0,16
+stAvg16:
             lea     .L69,A0
             move.l  A0,(-$218,A6)
             lea     (-$FA,A6),A0
@@ -2145,7 +2180,7 @@ stHilite:
             move.l  A0,(-$218,A6)
             bra.w   .L70
 .L69:
-            bsr.w   .L46
+            bsr.w   stAddOver16.L46
             lea     (-$FA,A6),A0
             move.l  (A0)+,D1
             move.w  (A0),D0
@@ -2228,9 +2263,9 @@ stHilite:
             addq.l  #2,D6
             dbra    D2,.L74
             bra.w   STSCANLOOP.L43
-            ds.b    8
+            CNOP    0,16
 .L70:
-            bsr.w   .L46
+            bsr.w   stAddOver16.L46
             move.w  #$3DEF,D0
             movea.w #$421,A0
 .L35:
@@ -2253,19 +2288,44 @@ stHilite:
             addq.l  #2,D6
             dbra    D2,.L35
             bra.w   STSCANLOOP.L43
-            ds.b    10
-            dc.w    $6100,$FD0E,$2A2E,$FEEC,$4A5A,$670A,$3233,$6000
-            dc.w    $BA41,$6702,$3281,$5489,$5486,$51CA,$FFEC,$6000
-            dc.w    $F4E6,0
+            CNOP    0,16
+stTransparent16:
+            bsr.w   stAddOver16.L46
+            move.l  (-$114,A6),D5
+.t_loop:
+            tst.w   (A2)+
+            beq.b   .t_skip
+            move.w  (0,A3,D6.w),D1
+            cmp.w   D1,D5
+            beq.b   .t_skip
+            move.w  D1,(A1)
+.t_skip:
+            addq.l  #2,A1
+            addq.l  #2,D6
+            dbra    D2,.t_loop
+            bra.w   STSCANLOOP.L43
+            CNOP    0,4
 STARITH16TAB:
-            dc.w    $FFFF,$FEBC,$FFFF,$FCFC,$FFFF,$FCAC,$FFFF,$FDAC
-            dc.w    $FFFF,$FFDC,$FFFF,$FE1C,$FFFF,$FD6C,$FFFF,$FE6C
-            dc.w    $FFFF,$F96C
+            dc.l    stAvg16-STARITH16TAB
+            dc.l    stAddPin16-STARITH16TAB
+            dc.l    stAddOver16-STARITH16TAB
+            dc.l    stSubPin16-STARITH16TAB
+            dc.l    stTransparent16-STARITH16TAB
+            dc.l    stMax16-STARITH16TAB
+            dc.l    stSubOver16-STARITH16TAB
+            dc.l    stMin16-STARITH16TAB
+            dc.l    stHilite-STARITH16TAB
 STARITH32TAB:
-            dc.w    $FFFF,$FB58,$FFFF,$F9D8,$FFFF,$F988,$FFFF,$FA78
-            dc.w    $FFFF,$FC58,$FFFF,$FAD8,$FFFF,$FA38,$FFFF,$FB18
-            dc.w    $FFFF,$F948
-            ds.b    4
+            dc.l    stAvg32-STARITH32TAB
+            dc.l    stAddPin32-STARITH32TAB
+            dc.l    stAddOver32-STARITH32TAB
+            dc.l    stSubPin32-STARITH32TAB
+            dc.l    stTransparent32-STARITH32TAB
+            dc.l    stMax32-STARITH32TAB
+            dc.l    stSubOver32-STARITH32TAB
+            dc.l    stMin32-STARITH32TAB
+            dc.l    stHilite-STARITH32TAB
+            CNOP    0,16
 SETUPSTRETCH:
             move.w  D3,-(SP)
             lea     DONESTRETCH,A0
@@ -2273,7 +2333,7 @@ SETUPSTRETCH:
             ble.w   .L2
             tst.w   D1
             ble.w   .L2
-            lea     PATEXTBL.L1,A0
+            lea     ONE,A0
             cmp.w   D1,D0
             beq.w   .L2
             blt.w   .L3
@@ -2287,22 +2347,22 @@ SETUPSTRETCH:
             lea     PIXSTR,A0
             tst.w   (SP)
             bne.b   .L2
-            lea     PATEXTBL.L10,A0
+            lea     DOUBLE_Stretch,A0
             cmpi.w  #$8000,D0
             beq.b   .L2
-            lea     TABLE2.L2,A0
+            lea     QUAD_Stretch,A0
             cmpi.w  #$4000,D0
             beq.b   .L2
-            lea     TABLE8.L1,A0
+            lea     EIGHT_Stretch,A0
             cmpi.w  #$2000,D0
             beq.b   .L2
-            lea     TABLE8.L2,A0
+            lea     SIXTEEN_Stretch,A0
             cmpi.w  #$1000,D0
             beq.b   .L2
-            lea     sub_40839140,A0
+            lea     THRTWO_Stretch,A0
             cmpi.w  #$800,D0
             beq.b   .L2
-            lea     PATEXTBL.L9,A0
+            lea     ONE1.L9,A0
             cmpi.w  #$AAAA,D0
             beq.b   .L2
             lea     TABLE2.L1,A0
@@ -2317,7 +2377,7 @@ SETUPSTRETCH:
             andi.l  #$FFFF0007,D3
             bne.b   .L1
             move.w  D1,D0
-            lea     sub_40839140.L2,A0
+            lea     BWtoD24.L2,A0
             bra.b   .L2
 .L1:
             lea     SHRINK.L4,A0
@@ -2333,30 +2393,38 @@ SETUPSTRETCH:
             lea     PIXSHRNK,A0
             tst.w   (SP)
             bne.b   .L2
-            lea     PATEXTBL.L8,A0
+            lea     ONE1.L8,A0
             cmpi.w  #$2000,D0
             beq.b   .L2
-            lea     PATEXTBL.L7,A0
+            lea     ONE1.L7,A0
             cmpi.w  #$4000,D0
             beq.b   .L2
-            lea     PATEXTBL.L6,A0
+            lea     ONE1.L6,A0
             cmpi.w  #$8000,D0
             beq.b   .L2
-            lea     PATEXTBL.L5,A0
+            lea     ONE1.L5,A0
             cmpi.w  #$C000,D0
             beq.b   .L2
             lea     SHRINK,A0
             bra.b   .L2
 EXTBL:
-            ori.b   #$44,D0
-            dc.w    0,$0304,0,$0574,0,$0B14,0,$0B34
-            dc.w    0,$0C14,0,$0C34,0,$0C74
+            dc.l    ONE-EXTBL
+            dc.l    DOUBLE_Stretch-EXTBL
+            dc.l    QUAD_Stretch-EXTBL
+            dc.l    EIGHT_Stretch-EXTBL
+            dc.l    SIXTEEN_Stretch-EXTBL
+            dc.l    THRTWO_Stretch-EXTBL
+            dc.l    BWtoD15-EXTBL
+            dc.l    BWtoD24-EXTBL
 PATEXTBL:
-            ori.b   #$34,D0
-            dc.w    0,$02A4,0,$0568,0,$0A14,0,$0B34
-            dc.w    0,$0B94
-            ds.b    12
-.L1:
+            dc.l    ONE1-PATEXTBL
+            dc.l    DOUBLE1-PATEXTBL
+            dc.l    QUAD1-PATEXTBL
+            dc.l    EIGHT1-PATEXTBL
+            dc.l    SXTN1-PATEXTBL
+            dc.l    THRTWO1-PATEXTBL
+            CNOP    0,16
+ONE:
             suba.l  A1,A2
             move.l  A2,D0
             lsr.l   #2,D0
@@ -2365,6 +2433,7 @@ PATEXTBL:
             move.l  (A0)+,(A1)+
             dbra    D0,.L11
             rts
+ONE1:
             clr.w   (A1)+
             clr.l   (A1)+
             movea.l (A1),A1
@@ -2394,7 +2463,7 @@ PATEXTBL:
             move.l  D1,($1C,A1)
             dbra    D6,.L2
             rts
-            ds.b    8
+            CNOP    0,16
 .L5:
             moveq   #3,D3
             ror.l   #2,D3
@@ -2414,7 +2483,7 @@ PATEXTBL:
             cmpa.l  A2,A1
             bcs.b   .L13
             rts
-            ds.b    12
+            CNOP    0,16
 .L6:
             move.l  A2,D3
             sub.l   A1,D3
@@ -2489,7 +2558,7 @@ PATEXTBL:
             cmpa.l  A2,A1
             bcs.b   .L15
             rts
-            ds.b    4
+            CNOP    0,16
 .L8:
             move.l  #$FF000000,D3
 .L18:
@@ -2511,7 +2580,7 @@ PATEXTBL:
             cmpa.l  A2,A1
             bcs.b   .L18
             rts
-            ds.b    6
+            CNOP    0,16
 .L9:
             move.b  (A0)+,D0
             move.w  D0,D1
@@ -2541,6 +2610,7 @@ PATEXTBL:
             rts
 .L25:
             dc.w    $000C,$101C,$606C,$707C,$808C,$909C,$E0EC,$F0FC
+DOUBLE1:
             clr.w   (A1)+
             clr.l   (A1)+
             movea.l (A1),A1
@@ -2571,8 +2641,8 @@ PATEXTBL:
             move.l  D1,(A1)+
             dbra    D6,.L23
             rts
-            ds.b    4
-.L10:
+            CNOP    0,16
+DOUBLE_Stretch:
             clr.w   D0
             move.l  A2,D3
             sub.l   A1,D3
@@ -2620,15 +2690,15 @@ TABLE2:
             dc.b    $C0,$FC,$C3,$FC,$CC,$FC,$CF,$FC,$F0,$FC,$F3,$FC,$FC,$FC,$FF,$FF
             dc.b    $00,$FF,$03,$FF,$0C,$FF,$0F,$FF,$30,$FF,$33,$FF,$3C,$FF,$3F,$FF
             dc.b    $C0,$FF,$C3,$FF,$CC,$FF,$CF,$FF,$F0,$FF,$F3,$FF,$FC,$FF,$FF
-            ds.b    10
+            CNOP    0,16
 .L1:
             dc.w    $1018,$3200,$3400,$EA0A,$12FB,$201A,$E409,$0241
             dc.w    $000F,$12FB,$1018,$0240,$0007,$12FB,$0020,$B3CA
             dc.w    $65DE,$4E75,$0003,$1C1F,$E0E3,$FCFF,$0001,$0E0F
             dc.w    $7071,$7E7F,$8081,$8E8F,$F0F1,$FEFF,$0007,$383F
             dc.w    $C0C7,$F8FF
-            ds.b    12
-.L2:
+            CNOP    0,16
+QUAD_Stretch:
             suba.l  A1,A2
             move.l  A2,D1
             lsr.l   #2,D1
@@ -2638,6 +2708,7 @@ TABLE2:
             move.l  TABLE4(PC,D0.w*4),(A1)+
             dbra    D1,.L6
             rts
+QUAD1:
             clr.w   (A1)+
             clr.l   (A1)+
             movea.l (A1),A1
@@ -2665,7 +2736,7 @@ TABLE2:
             dbra    D6,.L3
             rts
 TABLE4:
-            ds.b    7
+            dc.b    $00,$00,$00,$00,$00,$00,$00
             dc.b    $0F,$00,$00,$00,$F0,$00,$00,$00,$FF,$00,$00,$0F,$00,$00,$00,$0F
             dc.b    $0F,$00,$00,$0F,$F0,$00,$00,$0F,$FF,$00,$00,$F0,$00,$00,$00,$F0
             dc.b    $0F,$00,$00,$F0,$F0,$00,$00,$F0,$FF,$00,$00,$FF,$00,$00,$00,$FF
@@ -2730,7 +2801,7 @@ TABLE4:
             dc.b    $0F,$FF,$FF,$0F,$F0,$FF,$FF,$0F,$FF,$FF,$FF,$F0,$00,$FF,$FF,$F0
             dc.b    $0F,$FF,$FF,$F0,$F0,$FF,$FF,$F0,$FF,$FF,$FF,$FF,$00,$FF,$FF,$FF
             dc.b    $0F,$FF,$FF,$FF,$F0,$FF,$FF,$FF,$FF
-            ds.b    8
+            CNOP    0,16
 .L1:
             dc.w    $1018,$3200,$0241,$00E0,$E809,$32FB,$1020,$3200
             dc.w    $0241,$003C,$E209,$32FB,$1024,$3200,$0241,$0007
@@ -2739,7 +2810,8 @@ TABLE4:
             dc.w    $00FC,$00FF,$3F00,$3F03,$3FFC,$3FFF,$C000,$C003
             dc.w    $C0FC,$C0FF,$FF00,$FF03,$FFFC,$FFFF,0,$003F
             dc.w    $0FC0,$0FFF,$F000,$F03F,$FFC0,$FFFF
-            ds.b    4
+            CNOP    0,16
+EIGHT1:
             move.w  #8,(A1)+
             move.w  #4,(A1)+
             move.w  #$3F,(A1)+
@@ -2808,13 +2880,13 @@ TABLE4:
             dbra    D6,.L2
             rts
 TABLE8:
-            ds.b    7
+            dc.b    $00,$00,$00,$00,$00,$00,$00
             dc.b    $FF,$00,$00,$FF,$00,$00,$00,$FF,$FF,$00,$FF,$00,$00,$00,$FF,$00
             dc.b    $FF,$00,$FF,$FF,$00,$00,$FF,$FF,$FF,$FF,$00,$00,$00,$FF,$00,$00
             dc.b    $FF,$FF,$00,$FF,$00,$FF,$00,$FF,$FF,$FF,$FF,$00,$00,$FF,$FF,$00
             dc.b    $FF,$FF,$FF,$FF,$00,$FF,$FF,$FF,$FF
-            ds.b    12
-.L1:
+            CNOP    0,16
+EIGHT_Stretch:
             move.b  (A0)+,D0
             move.w  D0,D1
             andi.w  #$F0,D1
@@ -2823,10 +2895,10 @@ TABLE8:
             andi.w  #$F,D0
             move.l  TABLE8(PC,D0.w*4),(A1)+
             cmpa.l  A2,A1
-            bcs.b   .L1
+            bcs.b   EIGHT_Stretch
             rts
-            ds.b    4
-.L2:
+            CNOP    0,16
+SIXTEEN_Stretch:
             moveq   #$F,D2
             move.l  (A0)+,D0
 .L6:
@@ -2837,9 +2909,10 @@ TABLE8:
             move.l  D1,(A1)+
             cmpa.l  A2,A1
             dbcc    D2,.L6
-            bcs.b   .L2
+            bcs.b   SIXTEEN_Stretch
             rts
-            ds.b    8
+            CNOP    0,16
+SXTN1:
             move.w  #$10,(A1)+
             move.w  #$C,(A1)+
             move.w  #$7F,(A1)+
@@ -2880,9 +2953,10 @@ FORE16:
             move.w  D3,($1E,A1)
             subq.w  #3,D1
 .L1:
-            dbra    D1,TABLE8.L4
-            dbra    D6,TABLE8.L3
+            dbra    D1,SXTN1.L4
+            dbra    D6,SXTN1.L3
             rts
+THRTWO1:
             move.w  #$20,(A1)+
             move.w  #$1C,(A1)+
             move.w  #$FF,(A1)+
@@ -2927,7 +3001,7 @@ FORE16:
             dbra    D1,.L7
             dbra    D6,.L6
             rts
-sub_40839140:
+THRTWO_Stretch:
             moveq   #$1F,D2
             move.l  (A0)+,D0
 .L1:
@@ -2936,9 +3010,10 @@ sub_40839140:
             move.l  D1,(A1)+
             cmpa.l  A2,A1
             dbcc    D2,.L1
-            bcs.b   sub_40839140
+            bcs.b   THRTWO_Stretch
             rts
-            ds.b    12
+            CNOP    0,16
+BWtoD15:
             move.w  #$7FFF,D2
             move.l  A2,D3
             sub.l   A1,D3
@@ -2969,7 +3044,8 @@ sub_40839140:
 .L6:
             dbra    D3,.L7
             rts
-            ds.b    6
+            CNOP    0,16
+BWtoD24:
             move.l  Lo3Bytes,D2
             move.l  A2,D3
             sub.l   A1,D3
@@ -3000,7 +3076,7 @@ sub_40839140:
 .L11:
             dbra    D3,.L12
             rts
-            ds.b    6
+            CNOP    0,16
 .L2:
             lsr.w   #3,D4
             subq.w  #1,D4
@@ -3044,7 +3120,7 @@ SHRINK:
             cmpa.l  A2,A1
             bcs.b   .L1
             rts
-            ds.b    4
+            CNOP    0,16
 .L4:
             clr.w   D1
             move.w  #$8000,D0
@@ -3188,7 +3264,7 @@ PIXSHRNK:
             bcs.b   .L1
             movem.l (SP)+,D6-D7
             rts
-            dc.w    0
+            CNOP    0,16
 PIXSTR:
             movem.l D6-D7,-(SP)
             movea.w D4,A3
@@ -3220,7 +3296,7 @@ PIXSTR:
 .L5:
             movem.l (SP)+,D6-D7
             rts
-            ds.b    6
+            CNOP    0,16
 SCALEINDEXEDTOINDEXED:
             movem.l D6-D7,-(SP)
             moveq   #0,D1
@@ -3245,7 +3321,7 @@ SCALEINDEXEDTOINDEXED:
             bcs.b   .L1
             movem.l (SP)+,D6-D7
             rts
-            ds.b    14
+            CNOP    0,16
 DITHER32TOINDEXED:
             movem.l D6-D7/A3/A5,-(SP)
             movea.l (-$2A4,A6),A4
@@ -3360,7 +3436,7 @@ sub_40839432:
             move.b  D0,D3
             sub.w   D3,D7
             rts
-            ds.b    14
+            CNOP    0,16
 DITHER16TOINDEXED:
             movem.l D6-D7/A3/A5,-(SP)
             movea.l (-$2A4,A6),A4
@@ -3479,7 +3555,7 @@ DitherCore_Stretch:
             move.b  D0,D3
             sub.w   D3,D7
             rts
-            ds.b    6
+            CNOP    0,16
 DITHER32TOGRAY:
             movem.l D6-D7/A3/A5,-(SP)
             movea.l (-$290,A6),A3
@@ -3573,7 +3649,7 @@ DITHER32TOGRAY:
 .L4:
             movem.l (SP)+,D6-D7/A3/A5
             rts
-            ds.b    14
+            CNOP    0,16
 DITHER16TOGRAY:
             movem.l D6-D7/A3/A5,-(SP)
             moveq   #0,D3
@@ -3728,7 +3804,7 @@ SCALE32TOINDEXED:
             bcs.b   .L1
             movem.l (SP)+,D6-D7/A3/A5
             rts
-            ds.b    14
+            CNOP    0,16
 SCALE32TOGRAY:
             movem.l D6/A3/A5,-(SP)
             moveq   #0,D5
@@ -3768,7 +3844,7 @@ SCALE32TOGRAY:
             bcs.b   .L1
             movem.l (SP)+,D6/A3/A5
             rts
-            ds.b    14
+            CNOP    0,16
 SCALE32TOBITMAP:
             movem.l D6/A3/A5,-(SP)
             moveq   #0,D5
@@ -3808,7 +3884,7 @@ SCALE32TOBITMAP:
             bcs.b   .L1
             movem.l (SP)+,D6/A3/A5
             rts
-            dc.w    0
+            CNOP    0,16
 SCALE16TOGRAY:
             movem.l D6/A3/A5,-(SP)
             moveq   #0,D5
@@ -3859,7 +3935,7 @@ SCALE16TOGRAY:
             bcs.b   .L1
             movem.l (SP)+,D6/A3/A5
             rts
-            ds.b    8
+            CNOP    0,16
 SCALE16TOBITMAP:
             movem.l D6/A3/A5,-(SP)
             moveq   #0,D5
@@ -3910,7 +3986,7 @@ SCALE16TOBITMAP:
             bcs.b   .L1
             movem.l (SP)+,D6/A3/A5
             rts
-            ds.b    12
+            CNOP    0,16
 SEARCH32TOINDEXED:
             movem.l D6-D7/A3-A5,-(SP)
             movea.l A0,A4
@@ -3974,7 +4050,7 @@ SEARCH32TOINDEXED:
             lea     ($A,SP),SP
             movem.l (SP)+,D6-D7/A3-A5
             rts
-            dc.w    0
+            CNOP    0,16
 SCALE32TO16:
             move.l  A2,D2
             sub.l   A1,D2
@@ -3998,7 +4074,7 @@ SCALE32TO16:
             move.l  D0,(A1)+
             dbra    D2,.L1
             rts
-            ds.b    4
+            CNOP    0,16
 SEARCH32TO16:
             movem.l D7/A3-A5,-(SP)
             movea.l A0,A4
@@ -4058,7 +4134,7 @@ sub_40839AB0:
             lea     ($A,SP),SP
             movem.l (SP)+,D7/A3-A5
             rts
-            ds.b    12
+            CNOP    0,16
 SCALE16TOINDEXED:
             movem.l D6-D7/A3/A5,-(SP)
             moveq   #0,D2
@@ -4100,7 +4176,7 @@ SCALE16TOINDEXED:
             bcs.b   .L1
             movem.l (SP)+,D6-D7/A3/A5
             rts
-            ds.b    8
+            CNOP    0,16
 SEARCH16TOINDEXED:
             movem.l D6-D7/A3-A5,-(SP)
             movea.l A0,A4
@@ -4186,7 +4262,7 @@ SEARCH16TOINDEXED:
             lea     ($A,SP),SP
             movem.l (SP)+,D6-D7/A3-A5
             rts
-            ds.b    8
+            CNOP    0,16
 SCALE16TO32:
             move.l  A2,D4
             sub.l   A1,D4
@@ -4268,7 +4344,7 @@ sub_40839CF0:
             lsr.l   #5,D2
             move.l  D2,(A1)
             rts
-            ds.b    6
+            CNOP    0,16
 SEARCH16TO32:
             movem.l D7/A3-A5,-(SP)
             movea.l A0,A4
@@ -4337,7 +4413,7 @@ SEARCH16TO32:
             lea     ($A,SP),SP
             movem.l (SP)+,D7/A3-A5
             rts
-            ds.b    14
+            CNOP    0,16
 
             include "QuickDraw/ScaleBlt.s"
 
@@ -5295,4 +5371,4 @@ Map8to1:
             dbra    D7,.L2
             moveq   #-1,D6
             rts
-            ds.b    12
+            CNOP    0,16

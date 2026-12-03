@@ -1,6 +1,6 @@
             include "Include/ROMHeader.s"
 
-            EXPORT  abs,Glue_DisposPtr,Glue_NewPtrSysClear,Glue_VInstall,Glue_VRemove
+            EXPORT  abs,Glue_DisposPtr,Glue_NewPtrSysClear,Glue_VInstall,Glue_VRemove,RsrcDRVR_m16511_End
 
             SECTION "BacklightLibraries",CODE,ALIGN[2]                ; module of a linked resource: no gap
 
@@ -52,4 +52,5 @@ Glue_VRemove:
             jmp     (A1)
             dc.w    $4154
 
+RsrcDRVR_m16511_End:
             EVEN

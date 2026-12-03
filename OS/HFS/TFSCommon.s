@@ -90,7 +90,7 @@ sub_4080F4FA:
             movem.l D1/A1,-(SP)
             moveq   #0,D1
             move.w  D0,D1
-            bsr.w   sub_40810604
+            bsr.w   CkWDRefNum
             bne.b   .L1
             subi.w  #$8001,D1
             adda.w  D1,A3

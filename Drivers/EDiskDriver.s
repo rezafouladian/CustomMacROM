@@ -5,6 +5,7 @@
             IMPORT  BaseOfROM,RsrcEntryDRVR_m16511
 
             SECTION "EDiskDriver",CODE,ALIGN[16]
+RsrcBase:
 
 RsrcEntryDRVR_51:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'DRVR' 51 ".EDisk" (2500 bytes) - Combo mask
@@ -14,8 +15,8 @@ RsrcEntryDRVR_51:
             dc.w    51                              ; ID
             dc.b    $58                             ; Attributes
             dc.b    6,'.EDisk'                      ; Name
-            dc.b    't Appl'
-            dc.l    $C0A00000,$000009D0,$00000204   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(EDiskDRVR_End-EDiskDRVR+27)&-16,$000001D4   ; Block header
 EDiskDRVR:
             dc.w    $4F00                           ; drvrFlags
             dc.w    0                               ; drvrDelay
@@ -931,5 +932,6 @@ HeaderTemplate:
             dc.w    $FFFF,$FFFF,$FFFF,$FFFF,$FFFF,$FFFF,$FFFF,$FFFF
             dc.w    $FFFF,$FFFF,$FFFF,$FFFF,$FFFF,$FFFF,$FFFF,$FFFF
             dc.w    $FFFF,$FFFF,$FFFF,$FFFF,$FFFF,$FFFF,$FFFF,$FFFE
+EDiskDRVR_End:
 
             EVEN

@@ -110,7 +110,7 @@ Mod3Test:
             dc.w    $B6DB,$6DB6,$DB6D,$B6DB,$6DB6,$DB6D,$B6DB,$6DB6
             dc.w    $DB6D,$B6DB,0
 RevMod3Test:
-            movem.l sub_40847486(PC),D0-D5
+            movem.l RevMod3Pat(PC),D0-D5
             movea.l A1,A2
             lea     ($78,A0),A0
             bra.b   .L2
@@ -200,7 +200,7 @@ RevMod3Test:
             bra.b   .L5
 .L11:
             movem.l (A0),D0-D2
-            movem.l sub_40847486(PC,D4.w),D3-D5
+            movem.l RevMod3Pat(PC,D4.w),D3-D5
             eor.l   D3,D0
             eor.l   D4,D1
             eor.l   D5,D2
@@ -210,20 +210,17 @@ RevMod3Test:
             btst    #$12,D7
             beq.b   .L12
             move.w  #$15,D7
-            movem.l sub_40847486.L1+2(PC),D0-D5
+            movem.l RevMod3Pat+4(PC),D0-D5
             bra.w   .L5
 .L12:
             RTS6
-sub_40847486:
-            blt.b   RevMod3Test.L7
-.L1:
-            add.w   D5,(-$4925,A5)
-            blt.b   RevMod3Test.L8+2
-            add.w   D5,(-$4925,A5)
-            blt.b   RevMod3Test.L9
-            add.w   D5,(-$4925,A5)
-            blt.b   RevMod3Test.L10+2
-            add.w   D5,(-$4925,A5)
+RevMod3Pat:
+            dc.l    $6DB6DB6D                      ; case 2, offset = 0
+            dc.l    $B6DB6DB6                      ; case 0, offset = 4
+            dc.l    $DB6DB6DB                      ; case 1, offset = 8
+            dc.l    $6DB6DB6D
+            dc.l    $B6DB6DB6
+            dc.l    $DB6DB6DB
 RomTest:
             BigLea  BaseOfROM,A0
             lea     ($30,A0),A1

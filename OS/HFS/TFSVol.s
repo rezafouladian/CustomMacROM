@@ -127,7 +127,7 @@ sub_4080F65E:
             and.b   ($1E,A0),D0
             move.b  D0,($13,A2)
             bsr.w   TFSVCBTst
-            bne.w   sub_40810604.L4
+            bne.w   SetupDef.L4
             lea     ($40,A5),A0
             lea     ($5E,A2),A1
             moveq   #$42,D0
@@ -206,7 +206,7 @@ vCheckRemount:
             move.l  (A4),D0
             bra.b   .L1
 .L4:
-            bsr.w   sub_408108C6
+            bsr.w   Gt1stFCB
 .L5:
             cmpa.l  ($14,A1,D1.w),A4
             bne.w   .L11
@@ -256,7 +256,7 @@ vCheckRemount:
             cmp.l   (8,A1,D1.w),D0
             bne.w   .L3
 .L11:
-            bsr.w   sub_408108CE
+            bsr.w   GtNxtFCB
             bcs.w   .L5
             clr.b   ($34A).w
             move.w  ($4E,A4),D1
@@ -559,7 +559,7 @@ DsposVBlks:
             movea.l (SP)+,A1
             rts
 FindFCB:
-            bsr.w   sub_408108C6
+            bsr.w   Gt1stFCB
             bra.b   .L2
 .L1:
             tst.l   (0,A1,D1.w)
@@ -569,7 +569,7 @@ FindFCB:
             moveq   #0,D0
             bra.b   .L3
 .L2:
-            bsr.w   sub_408108CE
+            bsr.w   GtNxtFCB
             bcs.b   .L1
             moveq   #-$2A,D0
 .L3:
@@ -785,7 +785,7 @@ UnmountVol:
 sub_4080FE80:
             move.l  (SP)+,-(A6)
             movem.l D1-D7/A0-A5,-(A6)
-            bsr.w   sub_408108C6
+            bsr.w   Gt1stFCB
 .L1:
             tst.l   (0,A1,D1.w)
             beq.b   .L3
@@ -799,7 +799,7 @@ sub_4080FE80:
             bsr.w   sub_40811AA2
             bne.b   .L4
 .L3:
-            bsr.w   sub_408108CE
+            bsr.w   GtNxtFCB
             bcs.b   .L1
             moveq   #0,D0
 .L4:
@@ -1044,6 +1044,7 @@ vDtrmV2:
 .L9:
             moveq   #-$23,D0
             bra.b   .L4
+SetPMSP:
             bsr.w   FSQueue
             move.l  ($1C,A0),D0
             bmi.b   .L10
@@ -1053,9 +1054,9 @@ vDtrmV2:
             move.w  ($1A,A0),D0
             bclr    #6,($376).w
             btst    #0,D0
-            bne.b   .L11
+            bne.b   SetPMSPOK
             bset    #6,($376).w
-.L11:
+SetPMSPOK:
             moveq   #0,D0
             bra.w   CmdDone
 GetVolInfo:
@@ -1088,7 +1089,7 @@ GetVolInfo:
             subq.w  #2,D0
             bpl.b   .L6
             bset    #6,($27,A0)
-            bsr.w   sub_408108C6
+            bsr.w   Gt1stFCB
 .L7:
             cmpa.l  ($14,A1,D1.w),A2
             bne.b   .L8
@@ -1098,7 +1099,7 @@ GetVolInfo:
             cmpi.l  #$10,D0
             bcc.b   .L9
 .L8:
-            bsr.w   sub_408108CE
+            bsr.w   GtNxtFCB
             bcs.b   .L7
             bclr    #6,($27,A0)
 .L9:
@@ -1348,7 +1349,7 @@ SetDir:
             bra.w   CmdDone
 GetDir:
             bsr.w   FSQueue
-            bsr.w   sub_40810CA8
+            bsr.w   Gt1stWDCB
             moveq   #-$23,D0
             tst.l   (0,A1,D1.w)
             beq.b   .L1
@@ -1397,10 +1398,10 @@ FillWDCB:
 sub_40810498:
             move.l  ($1C,A0),D3
             moveq   #0,D2
-            bsr.w   sub_40810CA8
-            bsr.w   sub_40810CB0
+            bsr.w   Gt1stWDCB
+            bsr.w   GtNxtWDCB
 .L1:
-            bsr.w   sub_40810CB0
+            bsr.w   GtNxtWDCB
             bcc.b   .L3
             tst.l   (0,A1,D1.w)
             bne.b   .L2
@@ -1432,7 +1433,7 @@ CloseWD:
             bsr.w   FSQueue
             moveq   #0,D1
             move.w  ($16,A0),D1
-            bsr.w   sub_40810604
+            bsr.w   CkWDRefNum
             beq.b   .L1
             cmpi.w  #$F000,D1
             bhi.b   .L3
@@ -1466,71 +1467,72 @@ GetWDInfo:
             bra.w   CmdDone
 GetWDCBInfo:
             tst.w   ($1A,A0)
-            bgt.b   .L2
+            bgt.b   IndxWDInfo
             moveq   #0,D1
             move.w  ($16,A0),D1
-            bsr.w   sub_40810604
-            beq.b   .L1
+            bsr.w   CkWDRefNum
+            beq.b   getWD_1
             bsr.w   DtrmV1
-            bne.b   .L9
+            bne.b   GetWDIExit
             clr.l   ($1C,A0)
             moveq   #2,D0
             move.l  D0,($30,A0)
             move.w  ($4E,A2),($20,A0)
             move.w  ($4E,A2),($16,A0)
             moveq   #0,D1
-            bra.b   .L8
-.L1:
+            bra.b   XferVN
+getWD_1:
             moveq   #-$23,D0
             subi.w  #$8001,D1
             tst.l   (0,A1,D1.w)
-            beq.b   .L9
-            bra.b   .L7
-.L2:
+            beq.b   GetWDIExit
+            bra.b   XferWDInfo
+IndxWDInfo:
             moveq   #-$23,D0
             moveq   #0,D2
             tst.w   ($16,A0)
             beq.b   .L3
             bsr.w   DtrmV3
-            bne.b   .L9
+            bne.b   GetWDIExit
             move.l  A2,D2
 .L3:
             move.w  ($1A,A0),D4
             move.l  ($1C,A0),D3
             moveq   #-$23,D0
-            bsr.w   sub_40810CA8
-            bsr.w   sub_40810CB0
-.L4:
-            bsr.w   sub_40810CB0
-            bcc.b   .L9
+            bsr.w   Gt1stWDCB
+            bsr.w   GtNxtWDCB
+getWDLoop:
+            bsr.w   GtNxtWDCB
+            bcc.b   GetWDIExit
             tst.l   (0,A1,D1.w)
-            beq.b   .L4
+            beq.b   getWDLoop
             tst.l   D3
             beq.b   .L5
             cmp.l   ($C,A1,D1.w),D3
-            bne.b   .L4
+            bne.b   getWDLoop
 .L5:
             tst.l   D2
             beq.b   .L6
             cmp.l   (0,A1,D1.w),D2
-            bne.b   .L4
+            bne.b   getWDLoop
 .L6:
             subq.w  #1,D4
-            bgt.b   .L4
-.L7:
-            bsr.b   sub_408105E2
-.L8:
+            bgt.b   getWDLoop
+XferWDInfo:
+            bsr.b   RetWDInfo
+XferVN:
             bsr.w   XferVName
-.L9:
+GetWDIExit:
             tst.w   D0
             rts
+ReadWDCB:
             movem.l D3-D7/A1-A6,-(SP)
             movea.l ($36A).w,A6
             bsr.w   GetWDCBInfo
             movem.l (SP)+,D3-D7/A1-A6
             move.w  D0,($10,A0)
             rts
-sub_408105E2:
+RetWDInfo:
             move.l  ($C,A1,D1.w),($1C,A0)
 RetDefInfo:
             movea.l (0,A1,D1.w),A2
@@ -1540,27 +1542,28 @@ RetDefInfo:
             addi.w  #$8001,D0
             move.w  D0,($16,A0)
             rts
-sub_40810604:
+CkWDRefNum:
             move.l  D1,-(SP)
             moveq   #-$33,D0
             subi.w  #$8001,D1
             movea.l ($372).w,A1
             cmp.w   (A1),D1
-            bcc.b   .L1
+            bcc.b   WDRfnCkExit
             subq.w  #2,D1
             divu.w  #$10,D1
             swap    D1
             tst.w   D1
-            bne.b   .L1
+            bne.b   WDRfnCkExit
             move.l  (SP),D1
             subi.w  #$8001,D1
             tst.l   (0,A1,D1.w)
-            beq.b   .L1
+            beq.b   WDRfnCkExit
             moveq   #0,D0
-.L1:
+WDRfnCkExit:
             move.l  (SP)+,D1
             tst.w   D0
             rts
+SetUpWDCB:
             movem.l D3-D7/A1-A6,-(SP)
             movea.l ($36A).w,A6
             bsr.w   DtrmV1
@@ -1576,12 +1579,13 @@ sub_40810604:
             movem.l (SP)+,D3-D7/A1-A6
             move.w  D0,($10,A0)
             rts
+SetupDef:
             movem.l D3-D7/A1-A6,-(SP)
             movea.l ($36A).w,A6
             bsr.w   DtrmV1
-            bne.b   .L3
+            bne.b   SetUpWDCB.L3
             move.w  ($4E,A2),($384).w
             move.l  ($30,A0),D6
             moveq   #0,D7
             bsr.w   sub_40810474
-            bra.b   .L2
+            bra.b   SetUpWDCB.L2

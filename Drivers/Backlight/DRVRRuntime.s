@@ -2,10 +2,11 @@
 
             EXPORT  RsrcEntryDRVR_m16511
 
-            IMPORT  BaseOfROM,DRVRClose,DRVRControl,DRVROpen,DRVRPrime,DRVRStatus
+            IMPORT  BaseOfROM,DRVRClose,DRVRControl,DRVROpen,DRVRPrime,DRVRStatus,RsrcDRVR_m16511_End
             IMPORT  RsrcEntryDRVR_3
 
             SECTION "BacklightDRVRRuntime",CODE,ALIGN[16]
+RsrcBase:
 
 RsrcEntryDRVR_m16511:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'DRVR' -16511 ".Backlight" (4372 bytes) - Combo mask
@@ -15,7 +16,8 @@ RsrcEntryDRVR_m16511:
             dc.w    -16511                          ; ID
             dc.b    $58                             ; Attributes
             dc.b    10,'.Backlight'                 ; Name
-            dc.l    $C0A00000,$00001120,$0000020C   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(RsrcDRVR_m16511_End-RsrcDRVR_m16511+27)&-16,$000001DC   ; Block header
 RsrcDRVR_m16511:
             dc.w    $4C00                           ; drvrFlags
             dc.w    0                               ; drvrDelay

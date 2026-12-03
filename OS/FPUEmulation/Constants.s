@@ -1,32 +1,32 @@
-.L1:
+PIRN:
             dc.l    $40000000,$C90FDAA2,$2168C235  ; pi
-.L2:
+PIRZRM:
             dc.l    $40000000,$C90FDAA2,$2168C234  ; pi
-.L3:
+PIRP:
             dc.l    $40000000,$C90FDAA2,$2168C235  ; pi
-.L4:
+SMALRN:
             dc.l    $3FFD0000,$9A209A84,$FBCFF798  ; log10(2)
             dc.l    $40000000,$ADF85458,$A2BB4A9A  ; e
             dc.l    $3FFF0000,$B8AA3B29,$5C17F0BC  ; log2(e)
             dc.l    $3FFD0000,$DE5BD8A9,$37287195  ; log10(e)
             dc.l    $00000000,$00000000,$00000000  ; 0.0
-.L5:
+SMALRZRM:
             dc.l    $3FFD0000,$9A209A84,$FBCFF798  ; log10(2)
             dc.l    $40000000,$ADF85458,$A2BB4A9A  ; e
             dc.l    $3FFF0000,$B8AA3B29,$5C17F0BB  ; log2(e)
             dc.l    $3FFD0000,$DE5BD8A9,$37287195  ; log10(e)
             dc.l    $00000000,$00000000,$00000000  ; 0.0
-.L6:
+SMALRP:
             dc.l    $3FFD0000,$9A209A84,$FBCFF799  ; log10(2)
             dc.l    $40000000,$ADF85458,$A2BB4A9B  ; e
             dc.l    $3FFF0000,$B8AA3B29,$5C17F0BC  ; log2(e)
             dc.l    $3FFD0000,$DE5BD8A9,$37287195  ; log10(e)
             dc.l    $00000000,$00000000,$00000000  ; 0.0
-.L7:
+BIGRN:
             dc.l    $3FFE0000,$B17217F7,$D1CF79AC  ; ln(2)
             dc.l    $40000000,$935D8DDD,$AAA8AC17  ; ln(10)
             dc.l    $3FFF0000,$80000000,$00000000  ; 10 ^ 0
-.L8:
+PTENRN:
             dc.l    $40020000,$A0000000,$00000000  ; 10 ^ 1
             dc.l    $40050000,$C8000000,$00000000  ; 10 ^ 2
             dc.l    $400C0000,$9C400000,$00000000  ; 10 ^ 4
@@ -40,11 +40,11 @@
             dc.l    $4D480000,$C9767586,$81750C17  ; 10 ^ 1024
             dc.l    $5A920000,$9E8B3B5D,$C53D5DE5  ; 10 ^ 2048
             dc.l    $75250000,$C4605202,$8A20979B  ; 10 ^ 4096
-.L9:
+BIGRZRM:
             dc.l    $3FFE0000,$B17217F7,$D1CF79AB  ; ln(2)
             dc.l    $40000000,$935D8DDD,$AAA8AC16  ; ln(10)
             dc.l    $3FFF0000,$80000000,$00000000  ; 10 ^ 0
-.L10:
+PTENRM:
             dc.l    $40020000,$A0000000,$00000000  ; 10 ^ 1
             dc.l    $40050000,$C8000000,$00000000  ; 10 ^ 2
             dc.l    $400C0000,$9C400000,$00000000  ; 10 ^ 4
@@ -58,11 +58,11 @@
             dc.l    $4D480000,$C9767586,$81750C17  ; 10 ^ 1024
             dc.l    $5A920000,$9E8B3B5D,$C53D5DE5  ; 10 ^ 2048
             dc.l    $75250000,$C4605202,$8A20979A  ; 10 ^ 4096
-.L11:
+BIGRP:
             dc.l    $3FFE0000,$B17217F7,$D1CF79AC  ; ln(2)
             dc.l    $40000000,$935D8DDD,$AAA8AC17  ; ln(10)
             dc.l    $3FFF0000,$80000000,$00000000  ; 10 ^ 0
-.L12:
+PTENRP:
             dc.l    $40020000
             dc.l    $A0000000
             dc.l    $00000000
@@ -104,34 +104,59 @@
             dc.l    $8A20979B
             dc.l    $00000000
             dc.l    $00000000
-.L13:
+T1:
             dc.l    $40C62D38,$D3D64634            ; 16381 LOG2 LEAD
-.L14:
+T2:
             dc.l    $3D6F90AE,$B1E75CC7            ; 16381 LOG2 TRAIL
+TWO16380:
             dc.l    $7FFB0000,$80000000,$00000000,$00000000
+SINA7:
             dc.l    $BD6AAA77,$CCC994F5
+SINA6:
             dc.l    $3DE61209,$7AAE8DA1
+SINA5:
             dc.l    $BE5AE645,$2A118AE4
+SINA4:
             dc.l    $3EC71DE3,$A5341531
+SINA3:
             dc.l    $BF2A01A0,$1A018B59,$00000000,$00000000
+SINA2:
             dc.l    $3FF80000,$88888888,$888859AF,$00000000
+SINA1:
             dc.l    $BFFC0000,$AAAAAAAA,$AAAAAA99,$00000000
+COSB8:
             dc.l    $3D2AC4D0,$D6011EE3
+COSB7:
             dc.l    $BDA9396F,$9F45AC19
+COSB6:
             dc.l    $3E21EED9,$0612C972
+COSB5:
             dc.l    $BE927E4F,$B79D9FCF
+COSB4:
             dc.l    $3EFA01A0,$1A01D423
+TWOBYPI:
             dc.l    $3FE45F30,$6DC9C883
+COSB3:
             dc.l    $BFF50000,$B60B60B6,$0B61D438,$00000000
+COSB2:
             dc.l    $3FFA0000,$AAAAAAAA,$AAAAAB5E
+COSB1:
             dc.l    $BF000000
+TANQ4:
             dc.l    $3EA0B759,$F50F8688
+TANP3:
             dc.l    $BEF2BAA5,$A8924F04
+TANQ3:
             dc.l    $BF346F59,$B39BA65F,$00000000,$00000000
+TANP2:
             dc.l    $3FF60000,$E073D3FC,$199C4A00,$00000000
+TANQ2:
             dc.l    $3FF90000,$D23CD684,$15D95FA1,$00000000
+TANP1:
             dc.l    $BFFC0000,$8895A6C5,$FB423BCA,$00000000
+TANQ1:
             dc.l    $BFFD0000,$EEF57E0D,$A84BC8CE,$00000000
+PITBL:
             dc.l    $C0040000,$C90FDAA2,$2168C235,$21800000
             dc.l    $C0040000,$C2C75BCD,$105D7C23,$A0D00000
             dc.l    $C0040000,$BC7EDCF7,$FF523611,$A1E80000
@@ -197,38 +222,38 @@
             dc.l    $40040000,$BC7EDCF7,$FF523611,$21E80000
             dc.l    $40040000,$C2C75BCD,$105D7C23,$20D00000
             dc.l    $40040000,$C90FDAA2,$2168C235,$A1800000
-.L15:
+L2:
             dc.l    $3FDC0000,$82E30865,$4361C4C6,$00000000
-.L16:
+EXPA3:
             dc.l    $3FA55555,$55554431
-.L17:
+EXPA2:
             dc.l    $3FC55555,$55554018
-.L18:
+EM1A4:
             dc.l    $3F811111,$11174385
-.L19:
+EM1A3:
             dc.l    $3FA55555,$55554F5A
-.L20:
+EM1A2:
             dc.l    $3FC55555,$55555555,$00000000,$00000000
-.L21:
+EM1B8:
             dc.l    $3EC71DE3,$A5774682
-.L22:
+EM1B7:
             dc.l    $3EFA01A0,$19D7CB68
-.L23:
+EM1B6:
             dc.l    $3F2A01A0,$1A019DF3
-.L24:
+EM1B5:
             dc.l    $3F56C16C,$16C170E2
-.L25:
+EM1B4:
             dc.l    $3F811111,$11111111
-.L26:
+EM1B3:
             dc.l    $3FA55555,$55555555
-.L27:
+EM1B2:
             dc.l    $3FFC0000,$AAAAAAAA,$AAAAAAAB
             dc.l    $00000000
-.L28:
+TWO140:
             dc.l    $48B00000,$00000000
-.L29:
+TWON140:
             dc.l    $37300000,$00000000
-.L30:
+EXPTBL:
             dc.l    $3FFF0000,$80000000,$00000000,$00000000
             dc.l    $3FFF0000,$8164D1F3,$BC030774,$9F841A9B
             dc.l    $3FFF0000,$82CD8698,$AC2BA1D8,$9FC1D5B9
@@ -293,27 +318,27 @@
             dc.l    $3FFF0000,$F7D0DF73,$0AD13BB8,$1FFE90D5
             dc.l    $3FFF0000,$FA83B2DB,$722A033C,$A041ED22
             dc.l    $3FFF0000,$FD3E0C0C,$F486C174,$1F853F3A
-.L31:
+L2TEN64:
             dc.l    $406A934F,$0979A371            ; 64LOG10/LOG2
-.L32:
+L10TWO1:
             dc.l    $3F734413,$509F8000            ; LOG2/64LOG10
-.L33:
+L10TWO2:
             dc.l    $BFCD0000,$C0219DC1,$DA994FD2,$00000000
-.L34:
+LOG10:
             dc.l    $40000000,$935D8DDD,$AAA8AC17,$00000000
-.L35:
+LOG2:
             dc.l    $3FFE0000,$B17217F7,$D1CF79AC,$00000000
-.L36:
+EXPT5:
             dc.l    $3F56C16D,$6F7BD0B2            ; <1/7/91, JPO>
-.L37:
+EXPT4:
             dc.l    $3F811112,$302C712C            ; <1/7/91, JPO>
-.L38:
+EXPT3:
             dc.l    $3FA55555,$55554CC1            ; <1/7/91, JPO>
-.L39:
+EXPT2:
             dc.l    $3FC55555,$55554A54            ; <1/7/91, JPO>
-.L40:
+EXPT1:
             dc.l    $3FE00000,$00000000,$00000000,$00000000 ; <1/7/91, JPO>
-.L41:
+EXP2TBL:
             dc.l    $3FFF0000,$80000000,$00000000,$3F738000
             dc.l    $3FFF0000,$8164D1F3,$BC030773,$3FBEF7CA
             dc.l    $3FFF0000,$82CD8698,$AC2BA1D7,$3FBDF8A9
@@ -378,41 +403,41 @@
             dc.l    $3FFF0000,$F7D0DF73,$0AD13BB9,$BFB8B795
             dc.l    $3FFF0000,$FA83B2DB,$722A033A,$3FBEF84B
             dc.l    $3FFF0000,$FD3E0C0C,$F486C175,$BFBEF581
-.L42:
+PI:
             dc.l    $40000000,$C90FDAA2,$2168C235,$00000000
-.L43:
+PIBY2:
             dc.l    $3FFF0000,$C90FDAA2,$2168C235,$00000000
-.L44:
+ATANA3:
             dc.l    $BFF6687E,$314987D8
-.L45:
+ATANA2:
             dc.l    $4002AC69,$34A26DB3
-.L46:
+ATANA1:
             dc.l    $BFC2476F,$4E1DA28E
-.L47:
+ATANB6:
             dc.l    $3FB34444,$7F876989
-.L48:
+ATANB5:
             dc.l    $BFB744EE,$7FAF45DB
-.L49:
+ATANB4:
             dc.l    $3FBC71C6,$46940220
-.L50:
+ATANB3:
             dc.l    $BFC24924,$921872F9
-.L51:
+ATANB2:
             dc.l    $3FC99999,$99998FA9
-.L52:
+ATANB1:
             dc.l    $BFD55555,$55555555
-.L53:
+ATANC5:
             dc.l    $BFB70BF3,$98539E6A
-.L54:
+ATANC4:
             dc.l    $3FBC7187,$962D1D7D
-.L55:
+ATANC3:
             dc.l    $BFC24924,$827107B8
-.L56:
+ATANC2:
             dc.l    $3FC99999,$9996263E
-.L57:
+ATANC1:
             dc.l    $BFD55555,$55555536
-.L58:
+PTINY:
             dc.l    $00010000,$80000000,$00000000,$00000000
-.L59:
+ATANTBL:
             dc.l    $3FFB0000,$83D152C5,$060B7A51,$00000000
             dc.l    $3FFB0000,$8BC85445,$65498B8B,$00000000
             dc.l    $3FFB0000,$93BE4060,$17626B0D,$00000000
@@ -541,37 +566,54 @@
             dc.l    $3FFF0000,$C065B066,$CFBF6439,$00000000
             dc.l    $3FFF0000,$C0AE345F,$56340AE6,$00000000
             dc.l    $3FFF0000,$C0F22291,$9CB9E6A7,$00000000
-.L60:
+INV_L10:
             dc.l    $3FFD0000,$DE5BD8A9,$37287195  ; log10(e)
             dc.l    $00000000                      ; 0.0
-.L61:
+INV_L2:
             dc.l    $3FFF0000,$B8AA3B29,$5C17F0BC,$00000000
+BND1LOG:
             dc.l    $3FFEF07D,$3FFF8841
+BND2LOG:
             dc.l    $3FFE8000,$3FFFC000
+LOGOF2:
             dc.l    $3FFE0000,$B17217F7,$D1CF79AC,$00000000
-.L62:
+one:
             dc.w    $3F80
             dc.b    $00
             dc.b    $00
-.L63:
+zero:
             dc.l    $00000000
+infty:
             dc.l    $7F800000
-.L64:
+negone:
             dc.l    $BF800000
+LOGA6:
             dc.l    $3FC2499A,$B5E4040B
+LOGA5:
             dc.l    $BFC555B5,$848CB7DB
+LOGA4:
             dc.l    $3FC99999,$987D8730
+LOGA3:
             dc.l    $BFCFFFFF,$FF6F7E97
+LOGA2:
             dc.l    $3FD55555,$555555A4
+LOGA1:
             dc.l    $BFE00000,$00000008
+LOGB5:
             dc.l    $3F175496,$ADD7DAD6
+LOGB4:
             dc.l    $3F3C71C2,$FE80C7E0
+LOGB3:
             dc.l    $3F624924,$928BCCFF
+LOGB2:
             dc.l    $3F899999,$999995EC
+LOGB1:
             dc.l    $3FB55555,$55555555
+TWO:
             dc.l    $40000000,$00000000
-.L65:
+LTHOLD:
             dc.l    $3F990000,$80000000,$00000000,$00000000
+LOGTBL:
             dc.l    $3FFE0000,$FE03F80F,$E03F80FE,$00000000
             dc.l    $3FF70000,$FF015358,$833C47E2,$00000000
             dc.l    $3FFE0000,$FA232CF2,$52138AC0,$00000000

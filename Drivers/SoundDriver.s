@@ -4,7 +4,8 @@
 
             IMPORT  BaseOfROM,RsrcEntryDRVR_9
 
-            SECTION "SoundDriver",CODE
+            SECTION "SoundDriver",CODE,ALIGN[16]
+RsrcBase:
 
 vblSndEnbState  EQU         $E                      ; SndEnb watcher VBL task: last vBufB bit 7
 sqPhase         EQU         0                           ; Software square wave (dCtlStorage block)
@@ -21,8 +22,8 @@ RsrcEntryDRVR_3:
             dc.w    3                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    6,'.Sound'                      ; Name
-            dc.b    'BMGGDC'
-            dc.l    $C0A00000,$000009B0,$00000214   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(SoundDrvr_End-SoundDrvr+27)&-16,$000001E4   ; Block header
 SoundDrvr:
             dc.w    $4E00                           ; drvrFlags
             dc.w    0                               ; drvrDelay
@@ -878,6 +879,6 @@ FreeFormBuffer:
             movea.l SoundBase,A2
             moveq   #$1F,D2
             bra.b   .L3
-            ds.b    4
+SoundDrvr_End:
 
             EVEN

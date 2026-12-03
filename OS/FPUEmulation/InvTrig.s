@@ -1,6 +1,8 @@
+sacosd:
             fmove.l D1,FPCR
-            fmove.x sub_408934EA.L43,FP0
-            bra.w   sub_40890B12
+            fmove.x PIBY2,FP0
+            bra.w   t_frcinx
+sacos:
             fmove.x (A0),FP0
             move.l  (A0),D0
             move.w  (4,A0),D0
@@ -16,33 +18,35 @@
             fmovem.x FP0,(A0)
             move.l  D1,-(SP)
             moveq   #0,D1
-            bsr.w   sub_40892F1E
+            bsr.w   satan
             fmove.l (SP)+,FPCR
             fadd.x  FP0,FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
 .L6:
             fabs.x  FP0,FP0
             fcmp.s  #"$3F800000",FP0
-            fbgt.w  sub_408909B6
+            fbgt.w  t_operr
             move.l  (A0),D0
             move.w  (4,A0),D0
             cmpi.l  #0,D0
             bgt.b   .L7
-            fmove.x sub_408934EA.L42,FP0
+            fmove.x PI,FP0
             fmove.l D1,FPCR
             fadd.s  #"$00800000",FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
 .L7:
             fmove.l D1,FPCR
             fmove.s #"$00000000",FP0
             rts
-            bra.w   sub_40890B12.L16
+sasind:
+            bra.w   t_extdnrm
+sasin:
             fmove.x  (A0),FP0
             move.l  (A0),D0
             move.w  ($4,A0),D0
             andi.l  #$7FFFFFFF,D0
             cmpi.l  #$3FFF8000,D0
-            bge.b   .a_5CE8
+            bge.b   asinbig
             fmove.s  #"$3F800000",FP1
             fsub.x  FP0,FP1
             fmovem.x FP2,-(SP)
@@ -53,35 +57,36 @@
             fsqrt.x  FP1
             fdiv.x  FP1,FP0
             fmovem.x FP0,(A0)
-            bsr.b   sub_40892F1E
-            bra.w   sub_40890B12
-.a_5CE8:
+            bsr.b   satan
+            bra.w   t_frcinx
+asinbig:
             fabs.x  FP0
             fcmp.s  #"$3F800000",FP0
-            fbgt.w  sub_408909B6
-            fmove.x  (sub_408934EA.L43.w,PC),FP0
+            fbgt.w  t_operr
+            fmove.x  (PIBY2.w,PC),FP0
             move.l  (A0),D0
             andi.l  #$80000000,D0
             ori.l   #$3F800000,D0
             move.l  D0,-(SP)
             fmove.l D1,FPCR
             fmul.s  (SP)+,FP0
-            bra.w   sub_40890B12
-            bra.w   sub_40890B12.L16
-sub_40892F1E:
+            bra.w   t_frcinx
+satand:
+            bra.w   t_extdnrm
+satan:
             fmove.x (A0),FP0
             move.l  (A0),D0
             move.w  (4,A0),D0
             fmove.x FP0,(-$74,A6)
             andi.l  #$7FFFFFFF,D0
             cmpi.l  #$3FFB8000,D0
-            bge.b   .L1
-            bra.w   .L3
-.L1:
+            bge.b   ATANOK1
+            bra.w   ATANSM
+ATANOK1:
             cmpi.l  #$4002FFFF,D0
-            ble.b   .L2
-            bra.w   .L5
-.L2:
+            ble.b   ATANMAIN
+            bra.w   ATANBIG
+ATANMAIN:
             clr.w   (-$72,A6)
             andi.l  #$F8000000,(-$70,A6)
             ori.l   #$4000000,(-$70,A6)
@@ -99,7 +104,7 @@ sub_40892F1E:
             asr.l   #1,D2
             add.l   D2,D0
             asr.l   #7,D0
-            lea     sub_408934EA.L59,A1
+            lea     ATANTBL,A1
             adda.l  D0,A1
             move.l  (A1)+,(-$64,A6)
             move.l  (A1)+,(-$60,A6)
@@ -110,51 +115,51 @@ sub_40892F1E:
             move.l  (SP)+,D2
             fmove.x FP0,FP1
             fmul.x  FP1,FP1
-            fmove.d sub_408934EA.L44,FP2
+            fmove.d ATANA3,FP2
             fadd.x  FP1,FP2
             fmul.x  FP1,FP2
             fmul.x  FP0,FP1
-            fadd.d  sub_408934EA.L45,FP2
-            fmul.d  sub_408934EA.L46,FP1
+            fadd.d  ATANA2,FP2
+            fmul.d  ATANA1,FP1
             fmul.x  FP2,FP1
             fadd.x  FP1,FP0
             fmove.l D1,FPCR
             fadd.x  (-$64,A6),FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
             cmpi.l  #$3FFF8000,D0
-            bgt.w   .L5
-.L3:
+            bgt.w   ATANBIG
+ATANSM:
             cmpi.l  #$3FD78000,D0
-            blt.b   .L4
+            blt.b   ATANTINY
             fmul.x  FP0,FP0
             clr.w   (-$72,A6)
             fmove.x FP0,FP1
             fmul.x  FP1,FP1
-            fmove.d sub_408934EA.L47,FP2
-            fmove.d sub_408934EA.L48,FP3
+            fmove.d ATANB6,FP2
+            fmove.d ATANB5,FP3
             fmul.x  FP1,FP2
             fmul.x  FP1,FP3
-            fadd.d  sub_408934EA.L49,FP2
-            fadd.d  sub_408934EA.L50,FP3
+            fadd.d  ATANB4,FP2
+            fadd.d  ATANB3,FP3
             fmul.x  FP1,FP2
             fmul.x  FP3,FP1
-            fadd.d  sub_408934EA.L51,FP2
-            fadd.d  sub_408934EA.L52,FP1
+            fadd.d  ATANB2,FP2
+            fadd.d  ATANB1,FP1
             fmul.x  FP0,FP2
             fmul.x  (-$74,A6),FP0
             fadd.x  FP2,FP1
             fmul.x  FP1,FP0
             fmove.l D1,FPCR
             fadd.x  (-$74,A6),FP0
-            bra.w   sub_40890B12
-.L4:
+            bra.w   t_frcinx
+ATANTINY:
             clr.w   (-$72,A6)
             fmove.l D1,FPCR
             fmove.x (-$74,A6),FP0
-            bra.w   sub_40890B12
-.L5:
+            bra.w   t_frcinx
+ATANBIG:
             cmpi.l  #$40638000,D0
-            bgt.w   .L7
+            bgt.w   ATANHUGE
             fmove.s #"$BF800000",FP1
             fdiv.x  FP0,FP1
             fmove.x FP1,FP0
@@ -162,36 +167,36 @@ sub_40892F1E:
             fmove.x FP1,(-$74,A6)
             fmove.x FP0,FP1
             fmul.x  FP1,FP1
-            fmove.d sub_408934EA.L53,FP3
-            fmove.d sub_408934EA.L54,FP2
+            fmove.d ATANC5,FP3
+            fmove.d ATANC4,FP2
             fmul.x  FP1,FP3
             fmul.x  FP1,FP2
-            fadd.d  sub_408934EA.L55,FP3
-            fadd.d  sub_408934EA.L56,FP2
+            fadd.d  ATANC3,FP3
+            fadd.d  ATANC2,FP2
             fmul.x  FP3,FP1
             fmul.x  FP0,FP2
-            fadd.d  sub_408934EA.L57,FP1
+            fadd.d  ATANC1,FP1
             fmul.x  (-$74,A6),FP0
             fadd.x  FP2,FP1
             fmul.x  FP1,FP0
             fadd.x  (-$74,A6),FP0
             fmove.l D1,FPCR
             btst    #7,(A0)
-            beq.b   .L6
-            fadd.x  sub_40890C9C.L8,FP0
-            bra.w   sub_40890B12
-.L6:
-            fadd.x  sub_408934EA.L43,FP0
-            bra.w   sub_40890B12
-.L7:
+            beq.b   pos_big
+            fadd.x  MPIBY2,FP0
+            bra.w   t_frcinx
+pos_big:
+            fadd.x  PIBY2,FP0
+            bra.w   t_frcinx
+ATANHUGE:
             btst    #7,(A0)
-            beq.b   .L8
-            fmove.x sub_40890C9C.L8,FP0
+            beq.b   pos_huge
+            fmove.x MPIBY2,FP0
             fmove.l D1,FPCR
-            fadd.x  sub_408934EA.L58,FP0
-            bra.w   sub_40890B12
-.L8:
-            fmove.x sub_408934EA.L43,FP0
+            fadd.x  PTINY,FP0
+            bra.w   t_frcinx
+pos_huge:
+            fmove.x PIBY2,FP0
             fmove.l D1,FPCR
-            fsub.x  sub_408934EA.L58,FP0
-            bra.w   sub_40890B12
+            fsub.x  PTINY,FP0
+            bra.w   t_frcinx

@@ -5,6 +5,7 @@
             IMPORT  BaseOfROM,RsrcEntryPACK_7
 
             SECTION "ROMFonts_snd",CODE,ALIGN[16]
+RsrcBase:
 
 RsrcEntrysnd_1:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'snd ' 1 "Brass Horn" (2772 bytes) - Combo mask
@@ -14,7 +15,8 @@ RsrcEntrysnd_1:
             dc.w    1                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    10,'Brass Horn'                 ; Name
-            dc.l    $C0A00000,$00000AE0,$000000DC   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(Rsrcsnd_1_End-Rsrcsnd_1+27)&-16,$000000DC   ; Block header
 Rsrcsnd_1:
             dc.b    $00,$01,$00,$01,$00,$05,$00,$00,$00,$00,$00,$01,$80,$51,$00,$00
             dc.b    $00,$00,$00,$14,$00,$00,$00,$00,$00,$00,$0A,$A0,$56,$EE,$00,$00
@@ -190,4 +192,5 @@ Rsrcsnd_1:
             dc.b    $81,$81,$81,$81,$81,$81,$81,$81,$81,$81,$81,$81,$81,$81,$81,$81
             dc.b    $81,$81,$81,$81,$81,$81,$81,$81,$81,$81,$00,$00,$00,$00,$00,$00
 
+Rsrcsnd_1_End:
             EVEN

@@ -64,7 +64,7 @@
             IMPORT  GetResource,GetScrap,GetSeek,GetString,GetSubTable,GetTrapAddress
             IMPORT  GetVideoDefault,GetVol,GetVolInfo,GetWindowPic,GetWMgrPort,GetWRefCon
             IMPORT  GetWTitle,GetWVariant,GetZone,GlobalToLocal,GoToSleep,GrafDevice
-            IMPORT  GrowWindow,GSEXPTBL,GSRUNTBL,gsSeekTbl,HandAndHand,HandleZone
+            IMPORT  GrowWindow,gsExpTbl,gsRunTbl,gsSeekTbl,HandAndHand,HandleZone
             IMPORT  HandToHand,HGetFlags,HideControl,HideCursor,HideDItem,HidePen
             IMPORT  HideWindow,HiliteColor,HiliteControl,HiliteMenu,HiliteWindow,HiWord
             IMPORT  HLock,HNoPurge,HNoRSRC,HomeResFile,HPurge,HRSRC
@@ -102,7 +102,7 @@
             IMPORT  PtInRgn,PtrAndHand,PtrToHand,PtrToXHand,PtrZone,PtToAngle
             IMPORT  PurgeMem,PurgeSpace,PUSHVERB,PutIcon,PutLine,PutOval
             IMPORT  PutRgn,PutScrap,QDError,QDEXTDISPATCHER,QStuff,rAddOver
-            IMPORT  rAddPin,Random,RARITH16TAB,RARITH32TAB,rAvg,rcMask0
+            IMPORT  rAddPin,Random,rArith16Tab,RARITH32TAB,rAvg,rcMask0
             IMPORT  rcMask1,rcMask3,Read,ReadDateTime,ReadParam,ReadXPRam
             IMPORT  RealColor,RealFont,ReAllocHandle,RecoverHandle,RectInRgn,RectRgn
             IMPORT  ReleaseResource,RelStringTrap,ReName,ResError,ReserveEntry,ResrvMem
@@ -111,7 +111,7 @@
             IMPORT  rMASK2,rMASK3,rMASK8,rMASK9,rMax,rMin
             IMPORT  RmveReference,RmveResource,RSECT,rslowHilite,RSRCMAPENTRY,RsrcZoneInit
             IMPORT  RstFilLock,rSubOver,rSubPin,rTransparent,rXMASK10,rXMASK11
-            IMPORT  rXMASK8,rXMASK9,SaveEntries,SaveOld,SCALEBLT,SCALEINDEXEDTOINDEXED
+            IMPORT  rXMASK8,rXMASK9,SaveEntries,SaveOld,scaleBlt,SCALEINDEXEDTOINDEXED
             IMPORT  ScalePt,SCDIRTAB1,SCDIRTAB16,SCDIRTAB2,SCDIRTAB32,SCDIRTAB4
             IMPORT  SCDIRTAB8,SCINDTAB1,SCINDTAB16,SCINDTAB2,SCINDTAB32,SCINDTAB4
             IMPORT  SCINDTAB8,ScrnBitMap,ScrollRect,SCSIMgr,SectRect,SectRgn
@@ -172,602 +172,602 @@
             IMPORT  XFINDWORD,XMunger,XorRgn,XorSlab,XSCRIPTUTIL,XTrimMeasure
             IMPORT  ZeroScrap,ZoomWindow
 
-            SECTION "DispTable",CODE
+            SECTION "DispTable",CODE,ALIGN[16]
 
 DispTable:
             DispBad                                 ; $A800 _SoundDispatch
             DispAbs SndDisposeChannel               ; $A801 _SndDisposeChannel
-            DispFar SndAddModifier,SndDisposeChannel ; $A802 _SndAddModifier
-            DispFar SndDoCommand,SndAddModifier     ; $A803 _SndDoCommand
-            DispNear SndDoImmediate,SndDoCommand    ; $A804 _SndDoImmediate
-            DispFar SndPlay,SndDoImmediate          ; $A805 _SndPlay
-            DispFar SndControl,SndPlay              ; $A806 _SndControl
-            DispFar SndNewChannel,SndControl        ; $A807 _SndNewChannel
+            DispAbs SndAddModifier                  ; $A802 _SndAddModifier
+            DispAbs SndDoCommand                    ; $A803 _SndDoCommand
+            DispAbs SndDoImmediate                  ; $A804 _SndDoImmediate
+            DispAbs SndPlay                         ; $A805 _SndPlay
+            DispAbs SndControl                      ; $A806 _SndControl
+            DispAbs SndNewChannel                   ; $A807 _SndNewChannel
             DispAbs InitProcMenu                    ; $A808 _InitProcMenu
-            DispFar GetCVariant,InitProcMenu        ; $A809 _GetCVariant
-            DispFar GetWVariant,GetCVariant         ; $A80A _GetWVariant
-            DispFar PopUpMenuSelect,GetWVariant     ; $A80B _PopUpMenuSelect
-            DispFar RGETRESOURCE,PopUpMenuSelect    ; $A80C _RGetResource
-            DispFar Count1Resources,RGETRESOURCE    ; $A80D _Count1Resources
-            DispNear Get1IndResource,Count1Resources ; $A80E _Get1IxResource
-            DispNear Get1IndType,Get1IndResource    ; $A80F _Get1IxType
-            DispNear Unique1ID,Get1IndType          ; $A810 _Unique1ID
+            DispAbs GetCVariant                     ; $A809 _GetCVariant
+            DispAbs GetWVariant                     ; $A80A _GetWVariant
+            DispAbs PopUpMenuSelect                 ; $A80B _PopUpMenuSelect
+            DispAbs RGETRESOURCE                    ; $A80C _RGetResource
+            DispAbs Count1Resources                 ; $A80D _Count1Resources
+            DispAbs Get1IndResource                 ; $A80E _Get1IxResource
+            DispAbs Get1IndType                     ; $A80F _Get1IxType
+            DispAbs Unique1ID                       ; $A810 _Unique1ID
             DispAbs TESelView                       ; $A811 _TESelView
-            DispFar TEPinScroll,TESelView           ; $A812 _TEPinScroll
-            DispFar TEAutoView,TEPinScroll          ; $A813 _TEAutoView
-            DispFar SetFractEnable,TEAutoView       ; $A814 _SetFractEnable
+            DispAbs TEPinScroll                     ; $A812 _TEPinScroll
+            DispAbs TEAutoView                      ; $A813 _TEAutoView
+            DispAbs SetFractEnable                  ; $A814 _SetFractEnable
             DispAbs SCSIMgr                         ; $A815 _SCSIDispatch
             DispAbs Pack8                           ; $A816 _Pack8
             DispAbs CopyMask                        ; $A817 _CopyMask
             DispAbs FixATan2                        ; $A818 _FixATan2
-            DispFar XMunger,FixATan2                ; $A819 _XMunger
+            DispAbs XMunger                         ; $A819 _XMunger
             DispBad                                 ; $A81A _HOpenResFile
             DispBad                                 ; $A81B _HCreateResFile
-            DispFar Count1Types,XMunger             ; $A81C _Count1Types
+            DispAbs Count1Types                     ; $A81C _Count1Types
             DispBad                                 ; $A81D _InvalMenuBar
             DispBad                                 ; $A81E
-            DispNear Get1Resource,Count1Types       ; $A81F _Get1Resource
-            DispNear Get1NamedResource,Get1Resource ; $A820 _Get1NamedResource
-            DispFar MaxSizeRsrc,Get1NamedResource   ; $A821 _MaxSizeRsrc
+            DispAbs Get1Resource                    ; $A81F _Get1Resource
+            DispAbs Get1NamedResource               ; $A820 _Get1NamedResource
+            DispAbs MaxSizeRsrc                     ; $A821 _MaxSizeRsrc
             DispBad                                 ; $A822 _ResourceDispatch
             DispBad                                 ; $A823 _AliasDispatch
             DispBad                                 ; $A824
             DispBad                                 ; $A825
-            DispFar InsMenuItem,MaxSizeRsrc         ; $A826 _InsMenuItem
-            DispFar HideDItem,InsMenuItem           ; $A827 _HideDItem
-            DispNear ShowDItem,HideDItem            ; $A828 _ShowDItem
+            DispAbs InsMenuItem                     ; $A826 _InsMenuItem
+            DispAbs HideDItem                       ; $A827 _HideDItem
+            DispAbs ShowDItem                       ; $A828 _ShowDItem
             DispBad                                 ; $A829 _LayerDispatch
             DispBad                                 ; $A82A _ComponentDispatch
             DispAbs Pack9                           ; $A82B _Pack9
-            DispNear Pack10,Pack9                   ; $A82C _Pack10
-            DispNear Pack11,Pack10                  ; $A82D _Pack11
-            DispNear Pack12,Pack11                  ; $A82E _Pack12
-            DispNear Pack13,Pack12                  ; $A82F _Pack13
-            DispNear Pack14,Pack13                  ; $A830 _Pack14
-            DispNear Pack15,Pack14                  ; $A831 _Pack15
+            DispAbs Pack10                          ; $A82C _Pack10
+            DispAbs Pack11                          ; $A82D _Pack11
+            DispAbs Pack12                          ; $A82E _Pack12
+            DispAbs Pack13                          ; $A82F _Pack13
+            DispAbs Pack14                          ; $A830 _Pack14
+            DispAbs Pack15                          ; $A831 _Pack15
             DispBad                                 ; $A832
             DispAbs ScrnBitMap                      ; $A833 _ScrnBitMap
-            DispFar SetFScaleDisable,ScrnBitMap     ; $A834 _SetFScaleDisable
-            DispNear FontMetrics,SetFScaleDisable   ; $A835 _FontMetrics
-            DispFar GetMaskTab,FontMetrics          ; $A836 _GetMaskTable
-            DispFar MeasureText,GetMaskTab          ; $A837 _MeasureText
+            DispAbs SetFScaleDisable                ; $A834 _SetFScaleDisable
+            DispAbs FontMetrics                     ; $A835 _FontMetrics
+            DispAbs GetMaskTab                      ; $A836 _GetMaskTable
+            DispAbs MeasureText                     ; $A837 _MeasureText
             DispAbs CalcMask                        ; $A838 _CalcMask
-            DispFar SeedFill,CalcMask               ; $A839 _SeedFill
+            DispAbs SeedFill                        ; $A839 _SeedFill
             DispAbs ZoomWindow                      ; $A83A _ZoomWindow
-            DispNear TrackBox,ZoomWindow            ; $A83B _TrackBox
+            DispAbs TrackBox                        ; $A83B _TrackBox
             DispAbs TEGetOffset                     ; $A83C _TEGetOffset
-            DispFar TEDispatch,TEGetOffset          ; $A83D _TEDispatch
-            DispFar TESTYLNEW,TEDispatch            ; $A83E _TEStyleNew
-            DispFar Long2Fix,TESTYLNEW              ; $A83F _Long2Fix
-            DispFar Fix2Long,Long2Fix               ; $A840 _Fix2Long
-            DispNear Fix2Frac,Fix2Long              ; $A841 _Fix2Frac
-            DispFar Frac2Fix,Fix2Frac               ; $A842 _Frac2Fix
-            DispFar Fix2X,Frac2Fix                  ; $A843 _Fix2X
-            DispNear X2Fix,Fix2X                    ; $A844 _X2Fix
-            DispFar Frac2X,X2Fix                    ; $A845 _Frac2X
-            DispNear X2Frac,Frac2X                  ; $A846 _X2Frac
-            DispFar FracCos,X2Frac                  ; $A847
-            DispNear FracSin,FracCos                ; $A848
-            DispFar FracSqrt,FracSin                ; $A849
-            DispFar FracMul,FracSqrt                ; $A84A
-            DispNear FracDiv,FracMul                ; $A84B
+            DispAbs TEDispatch                      ; $A83D _TEDispatch
+            DispAbs TESTYLNEW                       ; $A83E _TEStyleNew
+            DispAbs Long2Fix                        ; $A83F _Long2Fix
+            DispAbs Fix2Long                        ; $A840 _Fix2Long
+            DispAbs Fix2Frac                        ; $A841 _Fix2Frac
+            DispAbs Frac2Fix                        ; $A842 _Frac2Fix
+            DispAbs Fix2X                           ; $A843 _Fix2X
+            DispAbs X2Fix                           ; $A844 _X2Fix
+            DispAbs Frac2X                          ; $A845 _Frac2X
+            DispAbs X2Frac                          ; $A846 _X2Frac
+            DispAbs FracCos                         ; $A847
+            DispAbs FracSin                         ; $A848
+            DispAbs FracSqrt                        ; $A849
+            DispAbs FracMul                         ; $A84A
+            DispAbs FracDiv                         ; $A84B
             DispBad                                 ; $A84C _UserDelay
-            DispNear FixDiv,FracDiv                 ; $A84D
-            DispFar GETITEMCMD,FixDiv               ; $A84E _GetItemCmd
-            DispNear SETITEMCMD,GETITEMCMD          ; $A84F _SetItemCmd
+            DispAbs FixDiv                          ; $A84D
+            DispAbs GETITEMCMD                      ; $A84E _GetItemCmd
+            DispAbs SETITEMCMD                      ; $A84F _SetItemCmd
             DispAbs InitCursor                      ; $A850 _InitCursor
-            DispNear SetCursor,InitCursor           ; $A851 _SetCursor
-            DispNear HideCursor,SetCursor           ; $A852 _HideCursor
-            DispNear ShowCursor,HideCursor          ; $A853 _ShowCursor
+            DispAbs SetCursor                       ; $A851 _SetCursor
+            DispAbs HideCursor                      ; $A852 _HideCursor
+            DispAbs ShowCursor                      ; $A853 _ShowCursor
             DispBad                                 ; $A854 _FontDispatch
-            DispNear ShieldCursor,ShowCursor        ; $A855 _ShieldCursor
-            DispNear ObscureCursor,ShieldCursor     ; $A856 _ObscureCursor
+            DispAbs ShieldCursor                    ; $A855 _ShieldCursor
+            DispAbs ObscureCursor                   ; $A856 _ObscureCursor
             DispBad                                 ; $A857
-            DispFar BitAnd,ObscureCursor            ; $A858 _BitAnd
-            DispNear BitXOr,BitAnd                  ; $A859 _BitXOr
-            DispFar BitNot,BitXOr                   ; $A85A _BitNot
-            DispNear BitOr,BitNot                   ; $A85B _BitOr
-            DispNear BitShift,BitOr                 ; $A85C _BitShift
-            DispNear BitTst,BitShift                ; $A85D _BitTst
-            DispNear BitSet,BitTst                  ; $A85E _BitSet
-            DispNear BitClr,BitSet                  ; $A85F _BitClr
+            DispAbs BitAnd                          ; $A858 _BitAnd
+            DispAbs BitXOr                          ; $A859 _BitXOr
+            DispAbs BitNot                          ; $A85A _BitNot
+            DispAbs BitOr                           ; $A85B _BitOr
+            DispAbs BitShift                        ; $A85C _BitShift
+            DispAbs BitTst                          ; $A85D _BitTst
+            DispAbs BitSet                          ; $A85E _BitSet
+            DispAbs BitClr                          ; $A85F _BitClr
             DispAbs WaitNextEvent                   ; $A860 _WaitNextEvent
             DispAbs Random                          ; $A861 _Random
-            DispNear ForeColor,Random               ; $A862 _ForeColor
-            DispNear BackColor,ForeColor            ; $A863 _BackColor
-            DispNear ColorBit,BackColor             ; $A864 _ColorBit
-            DispFar GetPixel,ColorBit               ; $A865 _GetPixel
-            DispFar StuffHex,GetPixel               ; $A866 _StuffHex
+            DispAbs ForeColor                       ; $A862 _ForeColor
+            DispAbs BackColor                       ; $A863 _BackColor
+            DispAbs ColorBit                        ; $A864 _ColorBit
+            DispAbs GetPixel                        ; $A865 _GetPixel
+            DispAbs StuffHex                        ; $A866 _StuffHex
             DispAbs LongMul                         ; $A867 _LongMul
-            DispNear FixMul,LongMul                 ; $A868 _FixMul
-            DispFar FixRatio,FixMul                 ; $A869 _FixRatio
-            DispNear HiWord,FixRatio                ; $A86A _HiWord
-            DispFar LoWord,HiWord                   ; $A86B _LoWord
-            DispNear FixRound,LoWord                ; $A86C _FixRound
+            DispAbs FixMul                          ; $A868 _FixMul
+            DispAbs FixRatio                        ; $A869 _FixRatio
+            DispAbs HiWord                          ; $A86A _HiWord
+            DispAbs LoWord                          ; $A86B _LoWord
+            DispAbs FixRound                        ; $A86C _FixRound
             DispAbs InitPort                        ; $A86D _InitPort
-            DispFar InitGraf,InitPort               ; $A86E _InitGraf
-            DispFar OpenPort,InitGraf               ; $A86F _OpenPort
-            DispFar LocalToGlobal,OpenPort          ; $A870 _LocalToGlobal
-            DispNear GlobalToLocal,LocalToGlobal    ; $A871 _GlobalToLocal
-            DispNear GrafDevice,GlobalToLocal       ; $A872 _GrafDevice
-            DispFar SetPort,GrafDevice              ; $A873 _SetPort
-            DispNear GetPort,SetPort                ; $A874 _GetPort
-            DispNear SetPortBits,GetPort            ; $A875 _SetPBits
-            DispNear PortSize,SetPortBits           ; $A876 _PortSize
-            DispNear MovePortTo,PortSize            ; $A877 _MovePortTo
-            DispNear SetOrigin,MovePortTo           ; $A878 _SetOrigin
-            DispNear SetClip,SetOrigin              ; $A879 _SetClip
-            DispNear GetClip,SetClip                ; $A87A _GetClip
-            DispFar ClipRect,GetClip                ; $A87B _ClipRect
-            DispFar BackPat,ClipRect                ; $A87C _BackPat
-            DispFar CloseCPort,BackPat              ; $A87D _CloseCPort
-            DispFar AddPt,CloseCPort                ; $A87E _AddPt
-            DispNear SubPt,AddPt                    ; $A87F _SubPt
-            DispFar SetPt,SubPt                     ; $A880 _SetPt
-            DispNear EqualPt,SetPt                  ; $A881 _EqualPt
+            DispAbs InitGraf                        ; $A86E _InitGraf
+            DispAbs OpenPort                        ; $A86F _OpenPort
+            DispAbs LocalToGlobal                   ; $A870 _LocalToGlobal
+            DispAbs GlobalToLocal                   ; $A871 _GlobalToLocal
+            DispAbs GrafDevice                      ; $A872 _GrafDevice
+            DispAbs SetPort                         ; $A873 _SetPort
+            DispAbs GetPort                         ; $A874 _GetPort
+            DispAbs SetPortBits                     ; $A875 _SetPBits
+            DispAbs PortSize                        ; $A876 _PortSize
+            DispAbs MovePortTo                      ; $A877 _MovePortTo
+            DispAbs SetOrigin                       ; $A878 _SetOrigin
+            DispAbs SetClip                         ; $A879 _SetClip
+            DispAbs GetClip                         ; $A87A _GetClip
+            DispAbs ClipRect                        ; $A87B _ClipRect
+            DispAbs BackPat                         ; $A87C _BackPat
+            DispAbs CloseCPort                      ; $A87D _CloseCPort
+            DispAbs AddPt                           ; $A87E _AddPt
+            DispAbs SubPt                           ; $A87F _SubPt
+            DispAbs SetPt                           ; $A880 _SetPt
+            DispAbs EqualPt                         ; $A881 _EqualPt
             DispAbs StdText                         ; $A882 _StdText
-            DispFar DrawChar,StdText                ; $A883 _DrawChar
-            DispNear DrawString,DrawChar            ; $A884 _DrawString
-            DispNear DrawText2,DrawString           ; $A885 _DrawText
-            DispNear TextWidth,DrawText2            ; $A886 _TextWidth
-            DispFar TextFont,TextWidth              ; $A887 _TextFont
-            DispFar TextFace,TextFont               ; $A888 _TextFace
-            DispNear TextMode,TextFace              ; $A889 _TextMode
-            DispNear TextSize,TextMode              ; $A88A _TextSize
-            DispFar GetFontInfo,TextSize            ; $A88B _GetFontInfo
-            DispFar StringWidth,GetFontInfo         ; $A88C _StringWidth
-            DispFar CharWidth,StringWidth           ; $A88D _CharWidth
-            DispNear SpaceExtra,CharWidth           ; $A88E _SpaceExtra
+            DispAbs DrawChar                        ; $A883 _DrawChar
+            DispAbs DrawString                      ; $A884 _DrawString
+            DispAbs DrawText2                       ; $A885 _DrawText
+            DispAbs TextWidth                       ; $A886 _TextWidth
+            DispAbs TextFont                        ; $A887 _TextFont
+            DispAbs TextFace                        ; $A888 _TextFace
+            DispAbs TextMode                        ; $A889 _TextMode
+            DispAbs TextSize                        ; $A88A _TextSize
+            DispAbs GetFontInfo                     ; $A88B _GetFontInfo
+            DispAbs StringWidth                     ; $A88C _StringWidth
+            DispAbs CharWidth                       ; $A88D _CharWidth
+            DispAbs SpaceExtra                      ; $A88E _SpaceExtra
             DispBad                                 ; $A88F _OSDispatch
-            DispFar StdLine,SpaceExtra              ; $A890 _StdLine
-            DispNear LineTo,StdLine                 ; $A891 _LineTo
-            DispNear Line,LineTo                    ; $A892 _Line
-            DispNear MoveTo,Line                    ; $A893 _MoveTo
-            DispNear Move_,MoveTo                   ; $A894 _Move
+            DispAbs StdLine                         ; $A890 _StdLine
+            DispAbs LineTo                          ; $A891 _LineTo
+            DispAbs Line                            ; $A892 _Line
+            DispAbs MoveTo                          ; $A893 _MoveTo
+            DispAbs Move_                           ; $A894 _Move
             DispAbs ShutDownDisp                    ; $A895 _ShutDown
             DispAbs HidePen                         ; $A896 _HidePen
-            DispNear ShowPen,HidePen                ; $A897 _ShowPen
-            DispNear GetPenState,ShowPen            ; $A898 _GetPenState
-            DispNear SetPenState,GetPenState        ; $A899 _SetPenState
-            DispNear GetPen,SetPenState             ; $A89A _GetPen
-            DispNear PenSize,GetPen                 ; $A89B _PenSize
-            DispNear PenMode,PenSize                ; $A89C _PenMode
-            DispNear PenPat,PenMode                 ; $A89D _PenPat
-            DispNear PenNormal,PenPat               ; $A89E _PenNormal
+            DispAbs ShowPen                         ; $A897 _ShowPen
+            DispAbs GetPenState                     ; $A898 _GetPenState
+            DispAbs SetPenState                     ; $A899 _SetPenState
+            DispAbs GetPen                          ; $A89A _GetPen
+            DispAbs PenSize                         ; $A89B _PenSize
+            DispAbs PenMode                         ; $A89C _PenMode
+            DispAbs PenPat                          ; $A89D _PenPat
+            DispAbs PenNormal                       ; $A89E _PenNormal
             DispBad                                 ; $A89F _DisableDogCow
-            DispFar StdRect,PenNormal               ; $A8A0 _StdRect
-            DispFar FrameRect,StdRect               ; $A8A1 _FrameRect
-            DispNear PaintRect,FrameRect            ; $A8A2 _PaintRect
-            DispNear EraseRect,PaintRect            ; $A8A3 _EraseRect
-            DispNear InvertRect,EraseRect           ; $A8A4 _InverRect
-            DispFar FillRect,InvertRect             ; $A8A5 _FillRect
-            DispFar EqualRect,FillRect              ; $A8A6 _EqualRect
-            DispFar SetRect,EqualRect               ; $A8A7 _SetRect
-            DispNear OffsetRect,SetRect             ; $A8A8 _OffsetRect
-            DispNear InsetRect,OffsetRect           ; $A8A9 _InsetRect
-            DispNear SectRect,InsetRect             ; $A8AA _SectRect
-            DispNear UnionRect,SectRect             ; $A8AB _UnionRect
-            DispNear Pt2Rect,UnionRect              ; $A8AC _Pt2Rect
-            DispNear PtInRect,Pt2Rect               ; $A8AD _PtInRect
-            DispFar EmptyRect,PtInRect              ; $A8AE _EmptyRect
-            DispFar StdRRect,EmptyRect              ; $A8AF _StdRRect
-            DispNear FrameRoundRect,StdRRect        ; $A8B0 _FrameRoundRect
-            DispNear PaintRoundRect,FrameRoundRect  ; $A8B1 _PaintRoundRect
-            DispNear EraseRoundRect,PaintRoundRect  ; $A8B2 _EraseRoundRect
-            DispNear InvertRoundRect,EraseRoundRect ; $A8B3 _InverRoundRect
-            DispNear FillRoundRect,InvertRoundRect  ; $A8B4 _FillRoundRect
+            DispAbs StdRect                         ; $A8A0 _StdRect
+            DispAbs FrameRect                       ; $A8A1 _FrameRect
+            DispAbs PaintRect                       ; $A8A2 _PaintRect
+            DispAbs EraseRect                       ; $A8A3 _EraseRect
+            DispAbs InvertRect                      ; $A8A4 _InverRect
+            DispAbs FillRect                        ; $A8A5 _FillRect
+            DispAbs EqualRect                       ; $A8A6 _EqualRect
+            DispAbs SetRect                         ; $A8A7 _SetRect
+            DispAbs OffsetRect                      ; $A8A8 _OffsetRect
+            DispAbs InsetRect                       ; $A8A9 _InsetRect
+            DispAbs SectRect                        ; $A8AA _SectRect
+            DispAbs UnionRect                       ; $A8AB _UnionRect
+            DispAbs Pt2Rect                         ; $A8AC _Pt2Rect
+            DispAbs PtInRect                        ; $A8AD _PtInRect
+            DispAbs EmptyRect                       ; $A8AE _EmptyRect
+            DispAbs StdRRect                        ; $A8AF _StdRRect
+            DispAbs FrameRoundRect                  ; $A8B0 _FrameRoundRect
+            DispAbs PaintRoundRect                  ; $A8B1 _PaintRoundRect
+            DispAbs EraseRoundRect                  ; $A8B2 _EraseRoundRect
+            DispAbs InvertRoundRect                 ; $A8B3 _InverRoundRect
+            DispAbs FillRoundRect                   ; $A8B4 _FillRoundRect
             DispAbs XSCRIPTUTIL                     ; $A8B5 _ScriptUtil
             DispAbs StdOval                         ; $A8B6 _StdOval
-            DispNear FrameOval,StdOval              ; $A8B7 _FrameOval
-            DispNear PaintOval,FrameOval            ; $A8B8 _PaintOval
-            DispNear EraseOval,PaintOval            ; $A8B9 _EraseOval
-            DispNear InvertOval,EraseOval           ; $A8BA _InvertOval
-            DispNear FillOval,InvertOval            ; $A8BB _FillOval
-            DispFar SlopeFromAngle,FillOval         ; $A8BC _SlopeFromAngle
-            DispFar StdArc,SlopeFromAngle           ; $A8BD _StdArc
-            DispNear FrameArc,StdArc                ; $A8BE _FrameArc
-            DispNear PaintArc,FrameArc              ; $A8BF _PaintArc
-            DispNear EraseArc,PaintArc              ; $A8C0 _EraseArc
-            DispNear InvertArc,EraseArc             ; $A8C1 _InvertArc
-            DispNear FillArc,InvertArc              ; $A8C2 _FillArc
-            DispFar PtToAngle,FillArc               ; $A8C3 _PtToAngle
-            DispFar AngleFromSlope,PtToAngle        ; $A8C4 _AngleFromSlope
+            DispAbs FrameOval                       ; $A8B7 _FrameOval
+            DispAbs PaintOval                       ; $A8B8 _PaintOval
+            DispAbs EraseOval                       ; $A8B9 _EraseOval
+            DispAbs InvertOval                      ; $A8BA _InvertOval
+            DispAbs FillOval                        ; $A8BB _FillOval
+            DispAbs SlopeFromAngle                  ; $A8BC _SlopeFromAngle
+            DispAbs StdArc                          ; $A8BD _StdArc
+            DispAbs FrameArc                        ; $A8BE _FrameArc
+            DispAbs PaintArc                        ; $A8BF _PaintArc
+            DispAbs EraseArc                        ; $A8C0 _EraseArc
+            DispAbs InvertArc                       ; $A8C1 _InvertArc
+            DispAbs FillArc                         ; $A8C2 _FillArc
+            DispAbs PtToAngle                       ; $A8C3 _PtToAngle
+            DispAbs AngleFromSlope                  ; $A8C4 _AngleFromSlope
             DispAbs StdPoly                         ; $A8C5 _StdPoly
-            DispNear FramePoly,StdPoly              ; $A8C6 _FramePoly
-            DispNear PaintPoly,FramePoly            ; $A8C7 _PaintPoly
-            DispNear ErasePoly,PaintPoly            ; $A8C8 _ErasePoly
-            DispNear InvertPoly,ErasePoly           ; $A8C9 _InvertPoly
-            DispNear FillPoly,InvertPoly            ; $A8CA _FillPoly
-            DispNear OpenPoly,FillPoly              ; $A8CB _OpenPoly
-            DispNear ClosePoly,OpenPoly             ; $A8CC _ClosePgon
-            DispNear KillPoly,ClosePoly             ; $A8CD _KillPoly
-            DispNear OffsetPoly,KillPoly            ; $A8CE _OffsetPoly
-            DispFar PackBits,OffsetPoly             ; $A8CF _PackBits
-            DispNear UnpackBits,PackBits            ; $A8D0 _UnpackBits
-            DispFar StdRgn,UnpackBits               ; $A8D1 _StdRgn
-            DispNear FrameRgn,StdRgn                ; $A8D2 _FrameRgn
-            DispNear PaintRgn,FrameRgn              ; $A8D3 _PaintRgn
-            DispNear EraseRgn,PaintRgn              ; $A8D4 _EraseRgn
-            DispNear InvertRgn,EraseRgn             ; $A8D5 _InverRgn
-            DispNear FillRgn,InvertRgn              ; $A8D6 _FillRgn
-            DispFar BITMAPRGN,FillRgn               ; $A8D7 _BitMapRgn
-            DispFar NewRgn,BITMAPRGN                ; $A8D8 _NewRgn
-            DispNear DisposeRgn,NewRgn              ; $A8D9 _DisposRgn
-            DispNear OpenRgn,DisposeRgn             ; $A8DA _OpenRgn
-            DispNear CloseRgn,OpenRgn               ; $A8DB _CloseRgn
-            DispNear CopyRgn,CloseRgn               ; $A8DC _CopyRgn
-            DispNear SetEmptyRgn,CopyRgn            ; $A8DD _SetEmptyRgn
-            DispNear SetRectRgn,SetEmptyRgn         ; $A8DE _SetRecRgn
-            DispNear RectRgn,SetRectRgn             ; $A8DF _RectRgn
-            DispNear OffsetRgn,RectRgn              ; $A8E0 _OffsetRgn
-            DispNear InsetRgn,OffsetRgn             ; $A8E1 _InsetRgn
-            DispNear EmptyRgn,InsetRgn              ; $A8E2 _EmptyRgn
-            DispNear EqualRgn,EmptyRgn              ; $A8E3 _EqualRgn
-            DispNear SectRgn,EqualRgn               ; $A8E4 _SectRgn
-            DispNear UnionRgn,SectRgn               ; $A8E5 _UnionRgn
-            DispNear DiffRgn,UnionRgn               ; $A8E6 _DiffRgn
-            DispNear XorRgn,DiffRgn                 ; $A8E7 _XOrRgn
-            DispNear PtInRgn,XorRgn                 ; $A8E8 _PtInRgn
-            DispNear RectInRgn,PtInRgn              ; $A8E9 _RectInRgn
-            DispFar SetStdProcs,RectInRgn           ; $A8EA _SetStdProcs
-            DispFar StdBits,SetStdProcs             ; $A8EB _StdBits
-            DispFar CopyBits,StdBits                ; $A8EC _CopyBits
+            DispAbs FramePoly                       ; $A8C6 _FramePoly
+            DispAbs PaintPoly                       ; $A8C7 _PaintPoly
+            DispAbs ErasePoly                       ; $A8C8 _ErasePoly
+            DispAbs InvertPoly                      ; $A8C9 _InvertPoly
+            DispAbs FillPoly                        ; $A8CA _FillPoly
+            DispAbs OpenPoly                        ; $A8CB _OpenPoly
+            DispAbs ClosePoly                       ; $A8CC _ClosePgon
+            DispAbs KillPoly                        ; $A8CD _KillPoly
+            DispAbs OffsetPoly                      ; $A8CE _OffsetPoly
+            DispAbs PackBits                        ; $A8CF _PackBits
+            DispAbs UnpackBits                      ; $A8D0 _UnpackBits
+            DispAbs StdRgn                          ; $A8D1 _StdRgn
+            DispAbs FrameRgn                        ; $A8D2 _FrameRgn
+            DispAbs PaintRgn                        ; $A8D3 _PaintRgn
+            DispAbs EraseRgn                        ; $A8D4 _EraseRgn
+            DispAbs InvertRgn                       ; $A8D5 _InverRgn
+            DispAbs FillRgn                         ; $A8D6 _FillRgn
+            DispAbs BITMAPRGN                       ; $A8D7 _BitMapRgn
+            DispAbs NewRgn                          ; $A8D8 _NewRgn
+            DispAbs DisposeRgn                      ; $A8D9 _DisposRgn
+            DispAbs OpenRgn                         ; $A8DA _OpenRgn
+            DispAbs CloseRgn                        ; $A8DB _CloseRgn
+            DispAbs CopyRgn                         ; $A8DC _CopyRgn
+            DispAbs SetEmptyRgn                     ; $A8DD _SetEmptyRgn
+            DispAbs SetRectRgn                      ; $A8DE _SetRecRgn
+            DispAbs RectRgn                         ; $A8DF _RectRgn
+            DispAbs OffsetRgn                       ; $A8E0 _OffsetRgn
+            DispAbs InsetRgn                        ; $A8E1 _InsetRgn
+            DispAbs EmptyRgn                        ; $A8E2 _EmptyRgn
+            DispAbs EqualRgn                        ; $A8E3 _EqualRgn
+            DispAbs SectRgn                         ; $A8E4 _SectRgn
+            DispAbs UnionRgn                        ; $A8E5 _UnionRgn
+            DispAbs DiffRgn                         ; $A8E6 _DiffRgn
+            DispAbs XorRgn                          ; $A8E7 _XOrRgn
+            DispAbs PtInRgn                         ; $A8E8 _PtInRgn
+            DispAbs RectInRgn                       ; $A8E9 _RectInRgn
+            DispAbs SetStdProcs                     ; $A8EA _SetStdProcs
+            DispAbs StdBits                         ; $A8EB _StdBits
+            DispAbs CopyBits                        ; $A8EC _CopyBits
             DispAbs StdTxMeas                       ; $A8ED _StdTxMeas
             DispAbs StdGetPic                       ; $A8EE _StdGetPic
-            DispFar ScrollRect,StdGetPic            ; $A8EF _ScrollRect
-            DispFar StdPutPic,ScrollRect            ; $A8F0 _StdPutPic
-            DispFar StdComment,StdPutPic            ; $A8F1 _StdComment
-            DispFar PicComment,StdComment           ; $A8F2 _PicComment
-            DispNear OpenPicture,PicComment         ; $A8F3 _OpenPicture
-            DispFar ClosePicture,OpenPicture        ; $A8F4 _ClosePicture
-            DispNear KillPicture,ClosePicture       ; $A8F5 _KillPicture
-            DispNear DrawPicture,KillPicture        ; $A8F6 _DrawPicture
+            DispAbs ScrollRect                      ; $A8EF _ScrollRect
+            DispAbs StdPutPic                       ; $A8F0 _StdPutPic
+            DispAbs StdComment                      ; $A8F1 _StdComment
+            DispAbs PicComment                      ; $A8F2 _PicComment
+            DispAbs OpenPicture                     ; $A8F3 _OpenPicture
+            DispAbs ClosePicture                    ; $A8F4 _ClosePicture
+            DispAbs KillPicture                     ; $A8F5 _KillPicture
+            DispAbs DrawPicture                     ; $A8F6 _DrawPicture
             DispBad                                 ; $A8F7 _Layout
-            DispFar ScalePt,DrawPicture             ; $A8F8 _ScalePt
-            DispNear MapPt,ScalePt                  ; $A8F9 _MapPt
-            DispNear MapRect,MapPt                  ; $A8FA _MapRect
-            DispFar MapRgn,MapRect                  ; $A8FB _MapRgn
-            DispFar MapPoly,MapRgn                  ; $A8FC _MapPoly
+            DispAbs ScalePt                         ; $A8F8 _ScalePt
+            DispAbs MapPt                           ; $A8F9 _MapPt
+            DispAbs MapRect                         ; $A8FA _MapRect
+            DispAbs MapRgn                          ; $A8FB _MapRgn
+            DispAbs MapPoly                         ; $A8FC _MapPoly
             DispAbs PrGlue                          ; $A8FD _PrGlue
-            DispFar FontManager,PrGlue              ; $A8FE _InitFonts
-            DispFar GetFontName,FontManager         ; $A8FF _GetFName
-            DispNear GetFNum,GetFontName            ; $A900 _GetFNum
-            DispFar FMSwapFont,GetFNum              ; $A901 _FMSwapFont
-            DispFar RealFont,FMSwapFont             ; $A902 _RealFont
-            DispNear SetFontLock,RealFont           ; $A903 _SetFontLock
+            DispAbs FontManager                     ; $A8FE _InitFonts
+            DispAbs GetFontName                     ; $A8FF _GetFName
+            DispAbs GetFNum                         ; $A900 _GetFNum
+            DispAbs FMSwapFont                      ; $A901 _FMSwapFont
+            DispAbs RealFont                        ; $A902 _RealFont
+            DispAbs SetFontLock                     ; $A903 _SetFontLock
             DispAbs DrawGrowIcon                    ; $A904 _DrawGrowIcon
-            DispFar DragGrayRgn,DrawGrowIcon        ; $A905 _DragGrayRgn
-            DispFar NewString,DragGrayRgn           ; $A906 _NewString
-            DispNear SetString,NewString            ; $A907 _SetString
-            DispFar ShowHide,SetString              ; $A908 _ShowHide
-            DispFar CalcVis,ShowHide                ; $A909 _CalcVis
-            DispNear CALCVISBEHIND,CalcVis          ; $A90A _CalcVBehind
-            DispNear ClipAbove,CALCVISBEHIND        ; $A90B _ClipAbove
-            DispNear PaintOne,ClipAbove             ; $A90C _PaintOne
-            DispFar PaintBehind,PaintOne            ; $A90D _PaintBehind
-            DispNear SaveOld,PaintBehind            ; $A90E _SaveOld
-            DispNear DrawNew,SaveOld                ; $A90F _DrawNew
-            DispNear GetWMgrPort,DrawNew            ; $A910 _GetWMgrPort
-            DispNear CheckUpdate,GetWMgrPort        ; $A911 _CheckUpDate
-            DispNear InitWindows,CheckUpdate        ; $A912 _InitWindows
-            DispFar NewWindow,InitWindows           ; $A913 _NewWindow
-            DispFar DisposeWindow,NewWindow         ; $A914 _DisposWindow
-            DispNear ShowWindow,DisposeWindow       ; $A915 _ShowWindow
-            DispNear HideWindow,ShowWindow          ; $A916 _HideWindow
-            DispNear GetWRefCon,HideWindow          ; $A917 _GetWRefCon
-            DispNear SetWRefCon,GetWRefCon          ; $A918 _SetWRefCon
-            DispNear GetWTitle,SetWRefCon           ; $A919 _GetWTitle
-            DispNear SetWTitle,GetWTitle            ; $A91A _SetWTitle
-            DispNear MoveWindow,SetWTitle           ; $A91B _MoveWindow
-            DispFar HiliteWindow,MoveWindow         ; $A91C _HiliteWindow
-            DispNear SizeWindow,HiliteWindow        ; $A91D _SizeWindow
-            DispNear TrackGoAway,SizeWindow         ; $A91E _TrackGoAway
-            DispNear SelectWindow,TrackGoAway       ; $A91F _SelectWindow
-            DispNear BringToFront,SelectWindow      ; $A920 _BringToFront
-            DispNear SendBehind,BringToFront        ; $A921 _SendBehind
-            DispNear BeginUpdate,SendBehind         ; $A922 _BeginUpDate
-            DispNear EndUpdate,BeginUpdate          ; $A923 _EndUpDate
-            DispNear FrontWindow,EndUpdate          ; $A924 _FrontWindow
-            DispNear DragWindow,FrontWindow         ; $A925 _DragWindow
-            DispNear DragTheRgn,DragWindow          ; $A926 _DragTheRgn
-            DispFar InvalRgn,DragTheRgn             ; $A927 _InvalRgn
-            DispNear InvalRect,InvalRgn             ; $A928 _InvalRect
-            DispNear ValidRgn,InvalRect             ; $A929 _ValidRgn
-            DispNear ValidRect,ValidRgn             ; $A92A _ValidRect
-            DispNear GrowWindow,ValidRect           ; $A92B _GrowWindow
-            DispFar FindWindow,GrowWindow           ; $A92C _FindWindow
-            DispFar CloseWindow,FindWindow          ; $A92D _CloseWindow
-            DispFar SetWindowPic,CloseWindow        ; $A92E _SetWindowPic
-            DispNear GetWindowPic,SetWindowPic      ; $A92F _GetWindowPic
-            DispFar InitMenus,GetWindowPic          ; $A930 _InitMenus
-            DispFar NewMenu,InitMenus               ; $A931 _NewMenu
-            DispFar DisposeMenu,NewMenu             ; $A932 _DisposMenu
-            DispFar AppendMenu,DisposeMenu          ; $A933 _AppendMenu
-            DispFar ClearMenuBar,AppendMenu         ; $A934 _ClearMenuBar
-            DispNear InsertMenu,ClearMenuBar        ; $A935 _InsertMenu
-            DispNear DeleteMenu,InsertMenu          ; $A936 _DeleteMenu
-            DispNear DrawMenuBar,DeleteMenu         ; $A937 _DrawMenuBar
-            DispNear HiliteMenu,DrawMenuBar         ; $A938 _HiliteMenu
-            DispNear EnableItem,HiliteMenu          ; $A939 _EnableItem
-            DispNear DisableItem,EnableItem         ; $A93A _DisableItem
-            DispFar GetMenuBar,DisableItem          ; $A93B _GetMenuBar
-            DispNear SetMenuBar,GetMenuBar          ; $A93C _SetMenuBar
-            DispFar MenuSelect,SetMenuBar           ; $A93D _MenuSelect
-            DispFar MenuKey,MenuSelect              ; $A93E _MenuKey
-            DispFar GetItemIcon,MenuKey             ; $A93F _GetItmIcon
-            DispNear SetItemIcon,GetItemIcon        ; $A940 _SetItmIcon
-            DispNear GetItemStyle,SetItemIcon       ; $A941 _GetItmStyle
-            DispNear SetItemStyle,GetItemStyle      ; $A942 _SetItmStyle
-            DispNear GetItemMark,SetItemStyle       ; $A943 _GetItmMark
-            DispNear SetItemMark,GetItemMark        ; $A944 _SetItmMark
-            DispNear CheckItem,SetItemMark          ; $A945 _CheckItem
-            DispFar GetItem,CheckItem               ; $A946 _GetItem
-            DispFar SetItem,GetItem                 ; $A947 _SetItem
-            DispFar CalcMenuSize,SetItem            ; $A948 _CalcMenuSize
-            DispFar GetMHandle,CalcMenuSize         ; $A949 _GetMHandle
-            DispNear SetMenuFlash,GetMHandle        ; $A94A _SetMFlash
-            DispFar PlotIcon,SetMenuFlash           ; $A94B _PlotIcon
-            DispFar FlashMenuBar,PlotIcon           ; $A94C _FlashMenuBar
-            DispFar AddResMenu,FlashMenuBar         ; $A94D _AddResMenu
+            DispAbs DragGrayRgn                     ; $A905 _DragGrayRgn
+            DispAbs NewString                       ; $A906 _NewString
+            DispAbs SetString                       ; $A907 _SetString
+            DispAbs ShowHide                        ; $A908 _ShowHide
+            DispAbs CalcVis                         ; $A909 _CalcVis
+            DispAbs CALCVISBEHIND                   ; $A90A _CalcVBehind
+            DispAbs ClipAbove                       ; $A90B _ClipAbove
+            DispAbs PaintOne                        ; $A90C _PaintOne
+            DispAbs PaintBehind                     ; $A90D _PaintBehind
+            DispAbs SaveOld                         ; $A90E _SaveOld
+            DispAbs DrawNew                         ; $A90F _DrawNew
+            DispAbs GetWMgrPort                     ; $A910 _GetWMgrPort
+            DispAbs CheckUpdate                     ; $A911 _CheckUpDate
+            DispAbs InitWindows                     ; $A912 _InitWindows
+            DispAbs NewWindow                       ; $A913 _NewWindow
+            DispAbs DisposeWindow                   ; $A914 _DisposWindow
+            DispAbs ShowWindow                      ; $A915 _ShowWindow
+            DispAbs HideWindow                      ; $A916 _HideWindow
+            DispAbs GetWRefCon                      ; $A917 _GetWRefCon
+            DispAbs SetWRefCon                      ; $A918 _SetWRefCon
+            DispAbs GetWTitle                       ; $A919 _GetWTitle
+            DispAbs SetWTitle                       ; $A91A _SetWTitle
+            DispAbs MoveWindow                      ; $A91B _MoveWindow
+            DispAbs HiliteWindow                    ; $A91C _HiliteWindow
+            DispAbs SizeWindow                      ; $A91D _SizeWindow
+            DispAbs TrackGoAway                     ; $A91E _TrackGoAway
+            DispAbs SelectWindow                    ; $A91F _SelectWindow
+            DispAbs BringToFront                    ; $A920 _BringToFront
+            DispAbs SendBehind                      ; $A921 _SendBehind
+            DispAbs BeginUpdate                     ; $A922 _BeginUpDate
+            DispAbs EndUpdate                       ; $A923 _EndUpDate
+            DispAbs FrontWindow                     ; $A924 _FrontWindow
+            DispAbs DragWindow                      ; $A925 _DragWindow
+            DispAbs DragTheRgn                      ; $A926 _DragTheRgn
+            DispAbs InvalRgn                        ; $A927 _InvalRgn
+            DispAbs InvalRect                       ; $A928 _InvalRect
+            DispAbs ValidRgn                        ; $A929 _ValidRgn
+            DispAbs ValidRect                       ; $A92A _ValidRect
+            DispAbs GrowWindow                      ; $A92B _GrowWindow
+            DispAbs FindWindow                      ; $A92C _FindWindow
+            DispAbs CloseWindow                     ; $A92D _CloseWindow
+            DispAbs SetWindowPic                    ; $A92E _SetWindowPic
+            DispAbs GetWindowPic                    ; $A92F _GetWindowPic
+            DispAbs InitMenus                       ; $A930 _InitMenus
+            DispAbs NewMenu                         ; $A931 _NewMenu
+            DispAbs DisposeMenu                     ; $A932 _DisposMenu
+            DispAbs AppendMenu                      ; $A933 _AppendMenu
+            DispAbs ClearMenuBar                    ; $A934 _ClearMenuBar
+            DispAbs InsertMenu                      ; $A935 _InsertMenu
+            DispAbs DeleteMenu                      ; $A936 _DeleteMenu
+            DispAbs DrawMenuBar                     ; $A937 _DrawMenuBar
+            DispAbs HiliteMenu                      ; $A938 _HiliteMenu
+            DispAbs EnableItem                      ; $A939 _EnableItem
+            DispAbs DisableItem                     ; $A93A _DisableItem
+            DispAbs GetMenuBar                      ; $A93B _GetMenuBar
+            DispAbs SetMenuBar                      ; $A93C _SetMenuBar
+            DispAbs MenuSelect                      ; $A93D _MenuSelect
+            DispAbs MenuKey                         ; $A93E _MenuKey
+            DispAbs GetItemIcon                     ; $A93F _GetItmIcon
+            DispAbs SetItemIcon                     ; $A940 _SetItmIcon
+            DispAbs GetItemStyle                    ; $A941 _GetItmStyle
+            DispAbs SetItemStyle                    ; $A942 _SetItmStyle
+            DispAbs GetItemMark                     ; $A943 _GetItmMark
+            DispAbs SetItemMark                     ; $A944 _SetItmMark
+            DispAbs CheckItem                       ; $A945 _CheckItem
+            DispAbs GetItem                         ; $A946 _GetItem
+            DispAbs SetItem                         ; $A947 _SetItem
+            DispAbs CalcMenuSize                    ; $A948 _CalcMenuSize
+            DispAbs GetMHandle                      ; $A949 _GetMHandle
+            DispAbs SetMenuFlash                    ; $A94A _SetMFlash
+            DispAbs PlotIcon                        ; $A94B _PlotIcon
+            DispAbs FlashMenuBar                    ; $A94C _FlashMenuBar
+            DispAbs AddResMenu                      ; $A94D _AddResMenu
             DispAbs PinRect                         ; $A94E _PinRect
             DispAbs DeltaPoint                      ; $A94F _DeltaPoint
-            DispFar CountMItems,DeltaPoint          ; $A950 _CountMItems
-            DispFar InsrtResMenu,CountMItems        ; $A951 _InsertResMenu
-            DispFar DelMenuItem,InsrtResMenu        ; $A952 _DelMenuItem
-            DispFar UpdtControls,DelMenuItem        ; $A953 _UpdtControl
-            DispFar NewControl,UpdtControls         ; $A954 _NewControl
-            DispFar DisposeControl,NewControl       ; $A955 _DisposControl
-            DispNear KillControls,DisposeControl    ; $A956 _KillControls
-            DispNear ShowControl,KillControls       ; $A957 _ShowControl
-            DispNear HideControl,ShowControl        ; $A958 _HideControl
-            DispNear MoveControl,HideControl        ; $A959 _MoveControl
-            DispNear GetCRefCon,MoveControl         ; $A95A _GetCRefCon
-            DispNear SetCRefCon,GetCRefCon          ; $A95B _SetCRefCon
-            DispNear SizeControl,SetCRefCon         ; $A95C _SizeControl
-            DispNear HiliteControl,SizeControl      ; $A95D _HiliteControl
-            DispNear GetCTitle,HiliteControl        ; $A95E _GetCTitle
-            DispNear SetCTitle,GetCTitle            ; $A95F _SetCTitle
-            DispNear GetCtlValue,SetCTitle          ; $A960 _GetCtlValue
-            DispNear GetCtlMin,GetCtlValue          ; $A961 _GetMinCtl
-            DispNear GetCtlMax,GetCtlMin            ; $A962 _GetMaxCtl
-            DispNear SetCtlValue,GetCtlMax          ; $A963 _SetCtlValue
-            DispNear SetCtlMin,SetCtlValue          ; $A964 _SetMinCtl
-            DispNear SetCtlMax,SetCtlMin            ; $A965 _SetMaxCtl
-            DispNear TestControl,SetCtlMax          ; $A966 _TestControl
-            DispNear DragControl,TestControl        ; $A967 _DragControl
-            DispNear TrackControl,DragControl       ; $A968 _TrackControl
-            DispFar DrawControls,TrackControl       ; $A969 _DrawControls
-            DispFar GetCtlAction,DrawControls       ; $A96A _GetCtlAction
-            DispNear SetCtlAction,GetCtlAction      ; $A96B _SetCtlAction
-            DispFar FindControl,SetCtlAction        ; $A96C _FindControl
-            DispFar DrawOneControl,FindControl      ; $A96D _Draw1Control
+            DispAbs CountMItems                     ; $A950 _CountMItems
+            DispAbs InsrtResMenu                    ; $A951 _InsertResMenu
+            DispAbs DelMenuItem                     ; $A952 _DelMenuItem
+            DispAbs UpdtControls                    ; $A953 _UpdtControl
+            DispAbs NewControl                      ; $A954 _NewControl
+            DispAbs DisposeControl                  ; $A955 _DisposControl
+            DispAbs KillControls                    ; $A956 _KillControls
+            DispAbs ShowControl                     ; $A957 _ShowControl
+            DispAbs HideControl                     ; $A958 _HideControl
+            DispAbs MoveControl                     ; $A959 _MoveControl
+            DispAbs GetCRefCon                      ; $A95A _GetCRefCon
+            DispAbs SetCRefCon                      ; $A95B _SetCRefCon
+            DispAbs SizeControl                     ; $A95C _SizeControl
+            DispAbs HiliteControl                   ; $A95D _HiliteControl
+            DispAbs GetCTitle                       ; $A95E _GetCTitle
+            DispAbs SetCTitle                       ; $A95F _SetCTitle
+            DispAbs GetCtlValue                     ; $A960 _GetCtlValue
+            DispAbs GetCtlMin                       ; $A961 _GetMinCtl
+            DispAbs GetCtlMax                       ; $A962 _GetMaxCtl
+            DispAbs SetCtlValue                     ; $A963 _SetCtlValue
+            DispAbs SetCtlMin                       ; $A964 _SetMinCtl
+            DispAbs SetCtlMax                       ; $A965 _SetMaxCtl
+            DispAbs TestControl                     ; $A966 _TestControl
+            DispAbs DragControl                     ; $A967 _DragControl
+            DispAbs TrackControl                    ; $A968 _TrackControl
+            DispAbs DrawControls                    ; $A969 _DrawControls
+            DispAbs GetCtlAction                    ; $A96A _GetCtlAction
+            DispAbs SetCtlAction                    ; $A96B _SetCtlAction
+            DispAbs FindControl                     ; $A96C _FindControl
+            DispAbs DrawOneControl                  ; $A96D _Draw1Control
             DispAbs DequeueTrap                     ; $A96E _Dequeue
-            DispFar QStuff,DequeueTrap              ; $A96F _Enqueue
+            DispAbs QStuff                          ; $A96F _Enqueue
             DispAbs GetNextEvent                    ; $A970 _GetNextEvent
-            DispFar EventAvail,GetNextEvent         ; $A971 _EventAvail
-            DispFar GetMouse,EventAvail             ; $A972 _GetMouse
-            DispNear StillDown,GetMouse             ; $A973 _StillDown
-            DispFar Button,StillDown                ; $A974 _Button
-            DispNear TickCount,Button               ; $A975 _TickCount
-            DispFar GetKeys,TickCount               ; $A976 _GetKeys
-            DispNear WaitMouseUp,GetKeys            ; $A977 _WaitMouseUp
-            DispFar UpdtDialog,WaitMouseUp          ; $A978 _UpdtDialog
-            DispFar CouldDialog,UpdtDialog          ; $A979 _CouldDialog
-            DispNear FreeDialog,CouldDialog         ; $A97A _FreeDialog
-            DispFar InitDialogs,FreeDialog          ; $A97B _InitDialogs
-            DispFar GetNewDialog,InitDialogs        ; $A97C _GetNewDialog
-            DispNear NewDialog,GetNewDialog         ; $A97D _NewDialog
-            DispFar SelIText,NewDialog              ; $A97E _SelIText
-            DispFar IsDialogEvent,SelIText          ; $A97F _IsDialogEvent
-            DispNear DialogSelect,IsDialogEvent     ; $A980 _DialogSelect
-            DispNear DrawDialog,DialogSelect        ; $A981 _DrawDialog
-            DispNear CloseDialog,DrawDialog         ; $A982 _CloseDialog
-            DispNear DisposDialog,CloseDialog       ; $A983 _DisposDialog
-            DispFar FindDItem,DisposDialog          ; $A984 _FindDItem
-            DispFar Alert,FindDItem                 ; $A985 _Alert
-            DispFar StopAlert,Alert                 ; $A986 _StopAlert
-            DispNear NoteAlert,StopAlert            ; $A987 _NoteAlert
-            DispNear CautionAlert,NoteAlert         ; $A988 _CautionAlert
-            DispFar CouldAlert,CautionAlert         ; $A989 _CouldAlert
-            DispNear FreeAlert,CouldAlert           ; $A98A _FreeAlert
-            DispNear ParamText,FreeAlert            ; $A98B _ParamText
-            DispNear ErrorSound,ParamText           ; $A98C _ErrorSound
-            DispNear GetDItem,ErrorSound            ; $A98D _GetDItem
-            DispNear SetDItem,GetDItem              ; $A98E _SetDItem
-            DispNear SetIText,SetDItem              ; $A98F _SetIText
-            DispFar GetIText,SetIText               ; $A990 _GetIText
-            DispFar ModalDialog,GetIText            ; $A991 _ModalDialog
-            DispFar DetachResource,ModalDialog      ; $A992 _DetachResource
-            DispNear SetResPurge,DetachResource     ; $A993 _SetResPurge
-            DispNear CurResFile,SetResPurge         ; $A994 _CurResFile
-            DispFar InitResources,CurResFile        ; $A995 _InitResources
-            DispFar RsrcZoneInit,InitResources      ; $A996 _RsrcZoneInit
-            DispNear OpenResFile,RsrcZoneInit       ; $A997 _OpenResFile
-            DispNear UseResFile,OpenResFile         ; $A998 _UseResFile
-            DispNear UpdateResFile,UseResFile       ; $A999 _UpdateResFile
-            DispFar CloseResFile,UpdateResFile      ; $A99A _CloseResFile
-            DispFar SetResLoad,CloseResFile         ; $A99B _SetResLoad
-            DispFar CountResources,SetResLoad       ; $A99C _CountResources
-            DispNear GetIndResource,CountResources  ; $A99D _GetIndResource
-            DispNear CountTypes,GetIndResource      ; $A99E _CountTypes
-            DispNear GetIndType,CountTypes          ; $A99F _GetIndType
-            DispNear GetResource,GetIndType         ; $A9A0 _GetResource
-            DispNear GetNamedResource,GetResource   ; $A9A1 _GetNamedResource
-            DispFar LoadResource,GetNamedResource   ; $A9A2 _LoadResource
-            DispNear ReleaseResource,LoadResource   ; $A9A3 _ReleaseResource
-            DispNear HomeResFile,ReleaseResource    ; $A9A4 _HomeResFile
-            DispFar SizeResource,HomeResFile        ; $A9A5 _SizeRsrc
-            DispFar GetResAttrs,SizeResource        ; $A9A6 _GetResAttrs
-            DispNear SetResAttrs,GetResAttrs        ; $A9A7 _SetResAttrs
-            DispNear GetResInfo,SetResAttrs         ; $A9A8 _GetResInfo
-            DispNear SetResInfo,GetResInfo          ; $A9A9 _SetResInfo
-            DispFar ChangedResource,SetResInfo      ; $A9AA _ChangedResource
-            DispFar AddResource,ChangedResource     ; $A9AB _AddResource
-            DispFar AddReference,AddResource        ; $A9AC _AddReference
-            DispFar RmveResource,AddReference       ; $A9AD _RmveResource
-            DispFar RmveReference,RmveResource      ; $A9AE _RmveReference
-            DispFar ResError,RmveReference          ; $A9AF _ResError
-            DispFar WriteResource,ResError          ; $A9B0 _WriteResource
-            DispFar CreateResFile,WriteResource     ; $A9B1 _CreateResFile
-            DispFar DeskMgr,CreateResFile           ; $A9B2 _SystemEvent
-            DispNear SystemClick,DeskMgr            ; $A9B3 _SystemClick
-            DispNear SystemTask,SystemClick         ; $A9B4 _SystemTask
-            DispNear SystemMenu,SystemTask          ; $A9B5 _SystemMenu
-            DispNear OpenDeskAcc,SystemMenu         ; $A9B6 _OpenDeskAcc
-            DispNear CloseDeskAcc,OpenDeskAcc       ; $A9B7 _CloseDeskAcc
-            DispFar GetPattern,CloseDeskAcc         ; $A9B8 _GetPattern
-            DispNear GetCursor,GetPattern           ; $A9B9 _GetCursor
-            DispNear GetString,GetCursor            ; $A9BA _GetString
-            DispNear GetIcon,GetString              ; $A9BB _GetIcon
-            DispNear GetPicture,GetIcon             ; $A9BC _GetPicture
-            DispNear GetNewWindow,GetPicture        ; $A9BD _GetNewWindow
-            DispNear GetNewControl,GetNewWindow     ; $A9BE _GetNewControl
-            DispNear GetMenu,GetNewControl          ; $A9BF _GetRMenu
-            DispNear GetNewMBar,GetMenu             ; $A9C0 _GetNewMBar
-            DispFar UniqueID,GetNewMBar             ; $A9C1 _UniqueID
-            DispFar SystemEdit,UniqueID             ; $A9C2 _SysEdit
+            DispAbs EventAvail                      ; $A971 _EventAvail
+            DispAbs GetMouse                        ; $A972 _GetMouse
+            DispAbs StillDown                       ; $A973 _StillDown
+            DispAbs Button                          ; $A974 _Button
+            DispAbs TickCount                       ; $A975 _TickCount
+            DispAbs GetKeys                         ; $A976 _GetKeys
+            DispAbs WaitMouseUp                     ; $A977 _WaitMouseUp
+            DispAbs UpdtDialog                      ; $A978 _UpdtDialog
+            DispAbs CouldDialog                     ; $A979 _CouldDialog
+            DispAbs FreeDialog                      ; $A97A _FreeDialog
+            DispAbs InitDialogs                     ; $A97B _InitDialogs
+            DispAbs GetNewDialog                    ; $A97C _GetNewDialog
+            DispAbs NewDialog                       ; $A97D _NewDialog
+            DispAbs SelIText                        ; $A97E _SelIText
+            DispAbs IsDialogEvent                   ; $A97F _IsDialogEvent
+            DispAbs DialogSelect                    ; $A980 _DialogSelect
+            DispAbs DrawDialog                      ; $A981 _DrawDialog
+            DispAbs CloseDialog                     ; $A982 _CloseDialog
+            DispAbs DisposDialog                    ; $A983 _DisposDialog
+            DispAbs FindDItem                       ; $A984 _FindDItem
+            DispAbs Alert                           ; $A985 _Alert
+            DispAbs StopAlert                       ; $A986 _StopAlert
+            DispAbs NoteAlert                       ; $A987 _NoteAlert
+            DispAbs CautionAlert                    ; $A988 _CautionAlert
+            DispAbs CouldAlert                      ; $A989 _CouldAlert
+            DispAbs FreeAlert                       ; $A98A _FreeAlert
+            DispAbs ParamText                       ; $A98B _ParamText
+            DispAbs ErrorSound                      ; $A98C _ErrorSound
+            DispAbs GetDItem                        ; $A98D _GetDItem
+            DispAbs SetDItem                        ; $A98E _SetDItem
+            DispAbs SetIText                        ; $A98F _SetIText
+            DispAbs GetIText                        ; $A990 _GetIText
+            DispAbs ModalDialog                     ; $A991 _ModalDialog
+            DispAbs DetachResource                  ; $A992 _DetachResource
+            DispAbs SetResPurge                     ; $A993 _SetResPurge
+            DispAbs CurResFile                      ; $A994 _CurResFile
+            DispAbs InitResources                   ; $A995 _InitResources
+            DispAbs RsrcZoneInit                    ; $A996 _RsrcZoneInit
+            DispAbs OpenResFile                     ; $A997 _OpenResFile
+            DispAbs UseResFile                      ; $A998 _UseResFile
+            DispAbs UpdateResFile                   ; $A999 _UpdateResFile
+            DispAbs CloseResFile                    ; $A99A _CloseResFile
+            DispAbs SetResLoad                      ; $A99B _SetResLoad
+            DispAbs CountResources                  ; $A99C _CountResources
+            DispAbs GetIndResource                  ; $A99D _GetIndResource
+            DispAbs CountTypes                      ; $A99E _CountTypes
+            DispAbs GetIndType                      ; $A99F _GetIndType
+            DispAbs GetResource                     ; $A9A0 _GetResource
+            DispAbs GetNamedResource                ; $A9A1 _GetNamedResource
+            DispAbs LoadResource                    ; $A9A2 _LoadResource
+            DispAbs ReleaseResource                 ; $A9A3 _ReleaseResource
+            DispAbs HomeResFile                     ; $A9A4 _HomeResFile
+            DispAbs SizeResource                    ; $A9A5 _SizeRsrc
+            DispAbs GetResAttrs                     ; $A9A6 _GetResAttrs
+            DispAbs SetResAttrs                     ; $A9A7 _SetResAttrs
+            DispAbs GetResInfo                      ; $A9A8 _GetResInfo
+            DispAbs SetResInfo                      ; $A9A9 _SetResInfo
+            DispAbs ChangedResource                 ; $A9AA _ChangedResource
+            DispAbs AddResource                     ; $A9AB _AddResource
+            DispAbs AddReference                    ; $A9AC _AddReference
+            DispAbs RmveResource                    ; $A9AD _RmveResource
+            DispAbs RmveReference                   ; $A9AE _RmveReference
+            DispAbs ResError                        ; $A9AF _ResError
+            DispAbs WriteResource                   ; $A9B0 _WriteResource
+            DispAbs CreateResFile                   ; $A9B1 _CreateResFile
+            DispAbs DeskMgr                         ; $A9B2 _SystemEvent
+            DispAbs SystemClick                     ; $A9B3 _SystemClick
+            DispAbs SystemTask                      ; $A9B4 _SystemTask
+            DispAbs SystemMenu                      ; $A9B5 _SystemMenu
+            DispAbs OpenDeskAcc                     ; $A9B6 _OpenDeskAcc
+            DispAbs CloseDeskAcc                    ; $A9B7 _CloseDeskAcc
+            DispAbs GetPattern                      ; $A9B8 _GetPattern
+            DispAbs GetCursor                       ; $A9B9 _GetCursor
+            DispAbs GetString                       ; $A9BA _GetString
+            DispAbs GetIcon                         ; $A9BB _GetIcon
+            DispAbs GetPicture                      ; $A9BC _GetPicture
+            DispAbs GetNewWindow                    ; $A9BD _GetNewWindow
+            DispAbs GetNewControl                   ; $A9BE _GetNewControl
+            DispAbs GetMenu                         ; $A9BF _GetRMenu
+            DispAbs GetNewMBar                      ; $A9C0 _GetNewMBar
+            DispAbs UniqueID                        ; $A9C1 _UniqueID
+            DispAbs SystemEdit                      ; $A9C2 _SysEdit
             DispAbs KeyTrans                        ; $A9C3 _KeyTrans
             DispAbs OpenRFPerm                      ; $A9C4 _OpenRFPerm
-            DispFar RSRCMAPENTRY,OpenRFPerm         ; $A9C5 _RsrcMapEntry
+            DispAbs RSRCMAPENTRY                    ; $A9C5 _RsrcMapEntry
             DispAbs SexyDate                        ; $A9C6 _SecondsToDate
-            DispNear Date2Secs,SexyDate             ; $A9C7 _Date2Secs
+            DispAbs Date2Secs                       ; $A9C7 _Date2Secs
             DispAbs SystemBeep                      ; $A9C8 _SysBeep
-            DispFar SystemError,SystemBeep          ; $A9C9 _SysError
-            DispFar PutIcon,SystemError             ; $A9CA _PutIcon
+            DispAbs SystemError                     ; $A9C9 _SysError
+            DispAbs PutIcon                         ; $A9CA _PutIcon
             DispAbs TEGetText                       ; $A9CB _TEGetText
-            DispFar TEInit,TEGetText                ; $A9CC _TEInit
-            DispNear TEDispose,TEInit               ; $A9CD _TEDispose
-            DispNear TextBox,TEDispose              ; $A9CE _TETextBox
-            DispNear TESetText,TextBox              ; $A9CF _TESetText
-            DispFar TECalText,TESetText             ; $A9D0 _TECalText
-            DispNear TESetSelect,TECalText          ; $A9D1 _TESetSelect
-            DispNear TENew,TESetSelect              ; $A9D2 _TENew
-            DispFar TEUpdate,TENew                  ; $A9D3 _TEUpdate
-            DispNear TEClick,TEUpdate               ; $A9D4 _TEClick
-            DispFar TECopy,TEClick                  ; $A9D5 _TECopy
-            DispNear TECut,TECopy                   ; $A9D6 _TECut
-            DispNear TEDelete,TECut                 ; $A9D7 _TEDelete
-            DispFar TEActivate,TEDelete             ; $A9D8 _TEActivate
-            DispNear TEDeactivate,TEActivate        ; $A9D9 _TEDeactivate
-            DispNear TEIdle,TEDeactivate            ; $A9DA _TEIdle
-            DispNear TEPaste,TEIdle                 ; $A9DB _TEPaste
-            DispFar TEKey,TEPaste                   ; $A9DC _TEKey
-            DispFar TEScroll,TEKey                  ; $A9DD _TEScroll
-            DispFar TEInsert,TEScroll               ; $A9DE _TEInsert
-            DispFar TESetJust,TEInsert              ; $A9DF _TESetAlignment
+            DispAbs TEInit                          ; $A9CC _TEInit
+            DispAbs TEDispose                       ; $A9CD _TEDispose
+            DispAbs TextBox                         ; $A9CE _TETextBox
+            DispAbs TESetText                       ; $A9CF _TESetText
+            DispAbs TECalText                       ; $A9D0 _TECalText
+            DispAbs TESetSelect                     ; $A9D1 _TESetSelect
+            DispAbs TENew                           ; $A9D2 _TENew
+            DispAbs TEUpdate                        ; $A9D3 _TEUpdate
+            DispAbs TEClick                         ; $A9D4 _TEClick
+            DispAbs TECopy                          ; $A9D5 _TECopy
+            DispAbs TECut                           ; $A9D6 _TECut
+            DispAbs TEDelete                        ; $A9D7 _TEDelete
+            DispAbs TEActivate                      ; $A9D8 _TEActivate
+            DispAbs TEDeactivate                    ; $A9D9 _TEDeactivate
+            DispAbs TEIdle                          ; $A9DA _TEIdle
+            DispAbs TEPaste                         ; $A9DB _TEPaste
+            DispAbs TEKey                           ; $A9DC _TEKey
+            DispAbs TEScroll                        ; $A9DD _TEScroll
+            DispAbs TEInsert                        ; $A9DE _TEInsert
+            DispAbs TESetJust                       ; $A9DF _TESetAlignment
             DispAbs Munger                          ; $A9E0 _Munger
-            DispFar HandToHand,Munger               ; $A9E1 _HandToHand
-            DispNear PtrToXHand,HandToHand          ; $A9E2 _PtrToXHand
-            DispNear PtrToHand,PtrToXHand           ; $A9E3 _PtrToHand
-            DispNear HandAndHand,PtrToHand          ; $A9E4 _HandAndHand
+            DispAbs HandToHand                      ; $A9E1 _HandToHand
+            DispAbs PtrToXHand                      ; $A9E2 _PtrToXHand
+            DispAbs PtrToHand                       ; $A9E3 _PtrToHand
+            DispAbs HandAndHand                     ; $A9E4 _HandAndHand
             DispAbs PackDispatcher                  ; $A9E5 _InitPack
-            DispNear InitAllPacks,PackDispatcher    ; $A9E6 _InitAllPacks
-            DispNear Pack0,InitAllPacks             ; $A9E7 _Pack0
-            DispNear Pack1,Pack0                    ; $A9E8 _Pack1
-            DispNear Pack2,Pack1                    ; $A9E9 _Pack2
-            DispNear Pack3,Pack2                    ; $A9EA _Pack3
-            DispFar Pack4,Pack3                     ; $A9EB _FP68K
-            DispNear Pack5,Pack4                    ; $A9EC _Elems68K
-            DispNear Pack6,Pack5                    ; $A9ED _Pack6
-            DispNear Pack7,Pack6                    ; $A9EE _DECSTR68K
+            DispAbs InitAllPacks                    ; $A9E6 _InitAllPacks
+            DispAbs Pack0                           ; $A9E7 _Pack0
+            DispAbs Pack1                           ; $A9E8 _Pack1
+            DispAbs Pack2                           ; $A9E9 _Pack2
+            DispAbs Pack3                           ; $A9EA _Pack3
+            DispAbs Pack4                           ; $A9EB _FP68K
+            DispAbs Pack5                           ; $A9EC _Elems68K
+            DispAbs Pack6                           ; $A9ED _Pack6
+            DispAbs Pack7                           ; $A9EE _DECSTR68K
             DispAbs PtrAndHand                      ; $A9EF _PtrAndHand
             DispAbs Loader                          ; $A9F0 _LoadSeg
-            DispNear UnloadSeg,Loader               ; $A9F1 _UnLoadSeg
-            DispNear Launch,UnloadSeg               ; $A9F2 _Launch
-            DispFar Chain,Launch                    ; $A9F3 _Chain
-            DispFar ExitToShell,Chain               ; $A9F4 _ExitToShell
-            DispNear GetAppParms,ExitToShell        ; $A9F5 _GetAppParms
+            DispAbs UnloadSeg                       ; $A9F1 _UnLoadSeg
+            DispAbs Launch                          ; $A9F2 _Launch
+            DispAbs Chain                           ; $A9F3 _Chain
+            DispAbs ExitToShell                     ; $A9F4 _ExitToShell
+            DispAbs GetAppParms                     ; $A9F5 _GetAppParms
             DispAbs GetResFileAttrs                 ; $A9F6 _GetResFileAttrs
-            DispNear SetResFileAttrs,GetResFileAttrs ; $A9F7 _SetResFileAttrs
-            DispFar MethodDispatch,SetResFileAttrs  ; $A9F8 _MethodDispatch
+            DispAbs SetResFileAttrs                 ; $A9F7 _SetResFileAttrs
+            DispAbs MethodDispatch                  ; $A9F8 _MethodDispatch
             DispAbs InfoScrap                       ; $A9F9 _InfoScrap
-            DispNear UnloadScrap,InfoScrap          ; $A9FA _UnloadScrap
-            DispNear LoadScrap,UnloadScrap          ; $A9FB _LoadScrap
-            DispNear ZeroScrap,LoadScrap            ; $A9FC _ZeroScrap
-            DispNear GetScrap,ZeroScrap             ; $A9FD _GetScrap
-            DispNear PutScrap,GetScrap              ; $A9FE _PutScrap
+            DispAbs UnloadScrap                     ; $A9FA _UnloadScrap
+            DispAbs LoadScrap                       ; $A9FB _LoadScrap
+            DispAbs ZeroScrap                       ; $A9FC _ZeroScrap
+            DispAbs GetScrap                        ; $A9FD _GetScrap
+            DispAbs PutScrap                        ; $A9FE _PutScrap
             DispBad                                 ; $A9FF _Debugger
             DispAbs OpenCPort                       ; $AA00 _OpenCPort
-            DispNear InitCPort,OpenCPort            ; $AA01 _InitCPort
-            DispNear CloseCPort,InitCPort           ; $AA02
-            DispFar NewPixMap,CloseCPort            ; $AA03 _NewPixMap
-            DispNear DisposPixMap,NewPixMap         ; $AA04 _DisposPixMap
-            DispNear CopyPixMap,DisposPixMap        ; $AA05 _CopyPixMap
-            DispFar SETCPORTPIX,CopyPixMap          ; $AA06 _SetPortPix
-            DispFar NewPixPat,SETCPORTPIX           ; $AA07 _NewPixPat
-            DispNear DisposCCursor,NewPixPat        ; $AA08 _DisposPixPat
-            DispFar CopyPixPat,DisposCCursor        ; $AA09 _CopyPixPat
-            DispFar PenPixPat,CopyPixPat            ; $AA0A _PenPixPat
-            DispNear BackPixPat,PenPixPat           ; $AA0B _BackPixPat
-            DispFar GETPIXPAT,BackPixPat            ; $AA0C _GetPixPat
-            DispFar MAKERGBPAT,GETPIXPAT            ; $AA0D _MakeRGBPat
-            DispFar FillCRect,MAKERGBPAT            ; $AA0E _FillCRect
+            DispAbs InitCPort                       ; $AA01 _InitCPort
+            DispAbs CloseCPort                      ; $AA02
+            DispAbs NewPixMap                       ; $AA03 _NewPixMap
+            DispAbs DisposPixMap                    ; $AA04 _DisposPixMap
+            DispAbs CopyPixMap                      ; $AA05 _CopyPixMap
+            DispAbs SETCPORTPIX                     ; $AA06 _SetPortPix
+            DispAbs NewPixPat                       ; $AA07 _NewPixPat
+            DispAbs DisposCCursor                   ; $AA08 _DisposPixPat
+            DispAbs CopyPixPat                      ; $AA09 _CopyPixPat
+            DispAbs PenPixPat                       ; $AA0A _PenPixPat
+            DispAbs BackPixPat                      ; $AA0B _BackPixPat
+            DispAbs GETPIXPAT                       ; $AA0C _GetPixPat
+            DispAbs MAKERGBPAT                      ; $AA0D _MakeRGBPat
+            DispAbs FillCRect                       ; $AA0E _FillCRect
             DispAbs FillCOval                       ; $AA0F _FillCOval
-            DispFar FillCRoundRect,FillCOval        ; $AA10 _FillCRoundRect
-            DispFar FillCArc,FillCRoundRect         ; $AA11 _FillCArc
-            DispFar FillCRgn,FillCArc               ; $AA12 _FillCRgn
-            DispFar FillCPoly,FillCRgn              ; $AA13 _FillCPoly
+            DispAbs FillCRoundRect                  ; $AA10 _FillCRoundRect
+            DispAbs FillCArc                        ; $AA11 _FillCArc
+            DispAbs FillCRgn                        ; $AA12 _FillCRgn
+            DispAbs FillCPoly                       ; $AA13 _FillCPoly
             DispAbs RGBForeColor                    ; $AA14 _RGBForeColor
-            DispNear RGBBackColor,RGBForeColor      ; $AA15 _RGBBackColor
+            DispAbs RGBBackColor                    ; $AA15 _RGBBackColor
             DispAbs SetCPixel                       ; $AA16 _SetCPixel
-            DispFar GetCPixel,SetCPixel             ; $AA17 _GetCPixel
+            DispAbs GetCPixel                       ; $AA17 _GetCPixel
             DispAbs GETCTABLE                       ; $AA18 _GetCTable
-            DispFar GetForeColor,GETCTABLE          ; $AA19 _GetForeColor
-            DispNear GetBackColor,GetForeColor      ; $AA1A _GetBackColor
+            DispAbs GetForeColor                    ; $AA19 _GetForeColor
+            DispAbs GetBackColor                    ; $AA1A _GetBackColor
             DispAbs GETCCURSOR                      ; $AA1B _GetCCursor
             DispAbs SetCCursor                      ; $AA1C _SetCCursor
-            DispFar AllocCursor,SetCCursor          ; $AA1D _AllocCursor
+            DispAbs AllocCursor                     ; $AA1D _AllocCursor
             DispAbs GetCIcon                        ; $AA1E _GetCIcon
-            DispNear PlotCIcon,GetCIcon             ; $AA1F _PlotCIcon
-            DispFar OpenCPicture,PlotCIcon          ; $AA20 _OpenCPicture
-            DispFar OPCOLOR,OpenCPicture            ; $AA21 _OpColor
-            DispFar HiliteColor,OPCOLOR             ; $AA22 _HiliteColor
-            DispFar CharExtra,HiliteColor           ; $AA23 _CharExtra
-            DispFar DisposCTable,CharExtra          ; $AA24 _DisposCTable
-            DispFar DisposCIcon,DisposCTable        ; $AA25 _DisposCIcon
-            DispFar DisposCCursor,DisposCIcon       ; $AA26 _DisposCCursor
+            DispAbs PlotCIcon                       ; $AA1F _PlotCIcon
+            DispAbs OpenCPicture                    ; $AA20 _OpenCPicture
+            DispAbs OPCOLOR                         ; $AA21 _OpColor
+            DispAbs HiliteColor                     ; $AA22 _HiliteColor
+            DispAbs CharExtra                       ; $AA23 _CharExtra
+            DispAbs DisposCTable                    ; $AA24 _DisposCTable
+            DispAbs DisposCIcon                     ; $AA25 _DisposCIcon
+            DispAbs DisposCCursor                   ; $AA26 _DisposCCursor
             DispAbs GetMaxDevice                    ; $AA27 _GetMaxDevice
             DispAbs GETCTSEED                       ; $AA28 _GetCTSeed
             DispAbs GetDeviceList                   ; $AA29 _GetDeviceList
-            DispNear GetMainDevice,GetDeviceList    ; $AA2A _GetMainDevice
-            DispNear GetNextDevice,GetMainDevice    ; $AA2B _GetNextDevice
-            DispNear TestDeviceAttribute,GetNextDevice ; $AA2C _TestDeviceAttribute
-            DispNear SetDeviceAttribute,TestDeviceAttribute ; $AA2D _SetDeviceAttribute
-            DispFar InitGDevice,SetDeviceAttribute  ; $AA2E _InitGDevice
-            DispFar NewGDevice,InitGDevice          ; $AA2F _NewGDevice
-            DispNear DisposGDevice,NewGDevice       ; $AA30 _DisposGDevice
-            DispFar SetGDevice,DisposGDevice        ; $AA31 _SetGDevice
-            DispFar GetGDevice,SetGDevice           ; $AA32 _GetGDevice
+            DispAbs GetMainDevice                   ; $AA2A _GetMainDevice
+            DispAbs GetNextDevice                   ; $AA2B _GetNextDevice
+            DispAbs TestDeviceAttribute             ; $AA2C _TestDeviceAttribute
+            DispAbs SetDeviceAttribute              ; $AA2D _SetDeviceAttribute
+            DispAbs InitGDevice                     ; $AA2E _InitGDevice
+            DispAbs NewGDevice                      ; $AA2F _NewGDevice
+            DispAbs DisposGDevice                   ; $AA30 _DisposGDevice
+            DispAbs SetGDevice                      ; $AA31 _SetGDevice
+            DispAbs GetGDevice                      ; $AA32 _GetGDevice
             DispAbs Color2Index                     ; $AA33 _Color2Index
-            DispNear Index2Color,Color2Index        ; $AA34 _Index2Color
-            DispNear InvertColor,Index2Color        ; $AA35 _InvertColor
-            DispFar RealColor,InvertColor           ; $AA36 _RealColor
-            DispFar GetSubTable,RealColor           ; $AA37 _GetSubTable
-            DispFar UpdatePixMap,GetSubTable        ; $AA38 _UpdatePixMap
-            DispNear MakeITable,UpdatePixMap        ; $AA39 _MakeITable
-            DispFar AddSearch,MakeITable            ; $AA3A _AddSearch
-            DispNear AddComp,AddSearch              ; $AA3B _AddComp
-            DispFar SetClientID,AddComp             ; $AA3C _SetClientID
-            DispFar ProtectEntry,SetClientID        ; $AA3D _ProtectEntry
-            DispNear ReserveEntry,ProtectEntry      ; $AA3E _ReserveEntry
-            DispFar SetEntries,ReserveEntry         ; $AA3F _SetEntries
-            DispFar QDError,SetEntries              ; $AA40 _QDError
+            DispAbs Index2Color                     ; $AA34 _Index2Color
+            DispAbs InvertColor                     ; $AA35 _InvertColor
+            DispAbs RealColor                       ; $AA36 _RealColor
+            DispAbs GetSubTable                     ; $AA37 _GetSubTable
+            DispAbs UpdatePixMap                    ; $AA38 _UpdatePixMap
+            DispAbs MakeITable                      ; $AA39 _MakeITable
+            DispAbs AddSearch                       ; $AA3A _AddSearch
+            DispAbs AddComp                         ; $AA3B _AddComp
+            DispAbs SetClientID                     ; $AA3C _SetClientID
+            DispAbs ProtectEntry                    ; $AA3D _ProtectEntry
+            DispAbs ReserveEntry                    ; $AA3E _ReserveEntry
+            DispAbs SetEntries                      ; $AA3F _SetEntries
+            DispAbs QDError                         ; $AA40 _QDError
             DispAbs SetWinColor                     ; $AA41 _SetWinColor
-            DispFar GetAuxWin,SetWinColor           ; $AA42 _GetAuxWin
-            DispFar SetCtlColor,GetAuxWin           ; $AA43 _SetCtlColor
-            DispNear GetAuxCtl,SetCtlColor          ; $AA44 _GetAuxCtl
-            DispFar NewCWindow,GetAuxCtl            ; $AA45 _NewCWindow
+            DispAbs GetAuxWin                       ; $AA42 _GetAuxWin
+            DispAbs SetCtlColor                     ; $AA43 _SetCtlColor
+            DispAbs GetAuxCtl                       ; $AA44 _GetAuxCtl
+            DispAbs NewCWindow                      ; $AA45 _NewCWindow
             DispAbs GetNewCWindow                   ; $AA46 _GetNewCWindow
             DispAbs SetDeskCPat                     ; $AA47 _SetDeskCPat
-            DispFar GetCWMgrPort,SetDeskCPat        ; $AA48 _GetCWMgrPort
+            DispAbs GetCWMgrPort                    ; $AA48 _GetCWMgrPort
             DispAbs SaveEntries                     ; $AA49 _SaveEntries
-            DispFar RestoreEntries,SaveEntries      ; $AA4A _RestoreEntries
+            DispAbs RestoreEntries                  ; $AA4A _RestoreEntries
             DispAbs NewCDialog                      ; $AA4B _NewCDialog
             DispAbs DelSearch                       ; $AA4C _DelSearch
-            DispNear DelComp,DelSearch              ; $AA4D _DelComp
+            DispAbs DelComp                         ; $AA4D _DelComp
             DispAbs SetStdCProcs                    ; $AA4E _SetStdCProcs
             DispAbs CALCCMASK                       ; $AA4F _CalcCMask
-            DispFar SEEDCFILL,CALCCMASK             ; $AA50 _SeedCFill
+            DispAbs SEEDCFILL                       ; $AA50 _SeedCFill
             DispBad                                 ; $AA51 _CopyDeepMask
             DispBad                                 ; $AA52 _HFSPinaforeDispatch
             DispBad                                 ; $AA53
@@ -784,12 +784,12 @@ DispTable:
             DispBad                                 ; $AA5E
             DispBad                                 ; $AA5F
             DispAbs DelMCEntries                    ; $AA60 _DelMCEntries
-            DispFar GetMCInfo,DelMCEntries          ; $AA61 _GetMCInfo
-            DispNear SetMCInfo,GetMCInfo            ; $AA62 _SetMCInfo
-            DispNear DispMCInfo,SetMCInfo           ; $AA63 _DispMCInfo
-            DispFar GetMCEntry,DispMCInfo           ; $AA64 _GetMCEntry
-            DispFar SetMCEntries,GetMCEntry         ; $AA65 _SetMCEntries
-            DispFar MenuChoice,SetMCEntries         ; $AA66 _MenuChoice
+            DispAbs GetMCInfo                       ; $AA61 _GetMCInfo
+            DispAbs SetMCInfo                       ; $AA62 _SetMCInfo
+            DispAbs DispMCInfo                      ; $AA63 _DispMCInfo
+            DispAbs GetMCEntry                      ; $AA64 _GetMCEntry
+            DispAbs SetMCEntries                    ; $AA65 _SetMCEntries
+            DispAbs MenuChoice                      ; $AA66 _MenuChoice
             DispBad                                 ; $AA67 _ModalDialogMenuSetup
             DispBad                                 ; $AA68 _DialogDispatch
             DispBad                                 ; $AA69
@@ -832,24 +832,24 @@ DispTable:
             DispBad                                 ; $AA8E
             DispBad                                 ; $AA8F
             DispAbs InitPalettes                    ; $AA90 _InitPalettes
-            DispFar NewPalette,InitPalettes         ; $AA91 _NewPalette
-            DispNear GetNewPalette,NewPalette       ; $AA92 _GetNewPalette
-            DispFar DisposePalette,GetNewPalette    ; $AA93 _DisposePalette
-            DispFar ACTIVATEPALETTE,DisposePalette  ; $AA94 _ActivatePalette
-            DispFar SetPalette,ACTIVATEPALETTE      ; $AA95 _SetPalette
-            DispNear GetPalette,SetPalette          ; $AA96 _GetPalette
-            DispFar PmForeColor,GetPalette          ; $AA97 _PmForeColor
-            DispNear PmBackColor,PmForeColor        ; $AA98 _PmBackColor
-            DispNear AnimateEntry,PmBackColor       ; $AA99 _AnimateEntry
-            DispFar AnimatePalette,AnimateEntry     ; $AA9A _AnimatePalette
-            DispFar GetEntryColor,AnimatePalette    ; $AA9B _GetEntryColor
-            DispFar SetEntryColor,GetEntryColor     ; $AA9C _SetEntryColor
-            DispNear GetEntryUsage,SetEntryColor    ; $AA9D _GetEntryUsage
-            DispNear SetEntryUsage,GetEntryUsage    ; $AA9E _SetEntryUsage
-            DispNear CTab2Palette,SetEntryUsage     ; $AA9F _CTab2Palette
-            DispNear Palette2CTab,CTab2Palette      ; $AAA0 _Palette2CTab
-            DispNear CopyPalette,Palette2CTab       ; $AAA1 _CopyPalette
-            DispFar PMgrDispatch,CopyPalette        ; $AAA2 _PaletteDispatch
+            DispAbs NewPalette                      ; $AA91 _NewPalette
+            DispAbs GetNewPalette                   ; $AA92 _GetNewPalette
+            DispAbs DisposePalette                  ; $AA93 _DisposePalette
+            DispAbs ACTIVATEPALETTE                 ; $AA94 _ActivatePalette
+            DispAbs SetPalette                      ; $AA95 _SetPalette
+            DispAbs GetPalette                      ; $AA96 _GetPalette
+            DispAbs PmForeColor                     ; $AA97 _PmForeColor
+            DispAbs PmBackColor                     ; $AA98 _PmBackColor
+            DispAbs AnimateEntry                    ; $AA99 _AnimateEntry
+            DispAbs AnimatePalette                  ; $AA9A _AnimatePalette
+            DispAbs GetEntryColor                   ; $AA9B _GetEntryColor
+            DispAbs SetEntryColor                   ; $AA9C _SetEntryColor
+            DispAbs GetEntryUsage                   ; $AA9D _GetEntryUsage
+            DispAbs SetEntryUsage                   ; $AA9E _SetEntryUsage
+            DispAbs CTab2Palette                    ; $AA9F _CTab2Palette
+            DispAbs Palette2CTab                    ; $AAA0 _Palette2CTab
+            DispAbs CopyPalette                     ; $AAA1 _CopyPalette
+            DispAbs PMgrDispatch                    ; $AAA2 _PaletteDispatch
             DispBad                                 ; $AAA3
             DispBad                                 ; $AAA4
             DispBad                                 ; $AAA5
@@ -944,196 +944,196 @@ DispTable:
             DispBad                                 ; $AAFE
             DispBad                                 ; $AAFF
             DispAbs BITBLT                          ; $AB00
-            DispFar BitsToMap,BITBLT                ; $AB01
-            DispFar BitsToPix,BitsToMap             ; $AB02
-            DispFar JACKSONPOLLOCK,BitsToPix        ; $AB03
-            DispFar ColorMap,JACKSONPOLLOCK         ; $AB04
-            DispFar CopyHandle,ColorMap             ; $AB05
+            DispAbs BitsToMap                       ; $AB01
+            DispAbs BitsToPix                       ; $AB02
+            DispAbs JACKSONPOLLOCK                  ; $AB03
+            DispAbs ColorMap                        ; $AB04
+            DispAbs CopyHandle                      ; $AB05
             DispAbs CullPoints                      ; $AB06
             DispAbs DPutPicByte                     ; $AB07
-            DispNear DPutPicOp,DPutPicByte          ; $AB08
-            DispFar DrawArc,DPutPicOp               ; $AB09
+            DispAbs DPutPicOp                       ; $AB08
+            DispAbs DrawArc                         ; $AB09
             DispAbs DrawLine                        ; $AB0A
-            DispFar DrawSlab,DrawLine               ; $AB0B
-            DispFar FASTSLABMODE,DrawSlab           ; $AB0C
+            DispAbs DrawSlab                        ; $AB0B
+            DispAbs FASTSLABMODE                    ; $AB0C
             DispAbs GetSeek                         ; $AB0D
             DispAbs MAKESCALETBL                    ; $AB0E
-            DispFar CheckPic,MAKESCALETBL           ; $AB0F
+            DispAbs CheckPic                        ; $AB0F
             DispAbs DoLine                          ; $AB10
-            DispFar OLDPATTONEW,DoLine              ; $AB11
+            DispAbs OLDPATTONEW                     ; $AB11
             DispAbs PackRgn                         ; $AB12
             DispAbs PATCONVERT                      ; $AB13
-            DispFar PATDITHER,PATCONVERT            ; $AB14
-            DispFar PATEXPAND,PATDITHER             ; $AB15
-            DispFar PINIT,PATEXPAND                 ; $AB16
-            DispFar PortToMap,PINIT                 ; $AB17
-            DispFar PUSHVERB,PortToMap              ; $AB18
-            DispFar PutLine,PUSHVERB                ; $AB19
+            DispAbs PATDITHER                       ; $AB14
+            DispAbs PATEXPAND                       ; $AB15
+            DispAbs PINIT                           ; $AB16
+            DispAbs PortToMap                       ; $AB17
+            DispAbs PUSHVERB                        ; $AB18
+            DispAbs PutLine                         ; $AB19
             DispAbs PutOval                         ; $AB1A
-            DispFar PutRgn,PutOval                  ; $AB1B
+            DispAbs PutRgn                          ; $AB1B
             DispAbs NewTempBuffer                   ; $AB1C
             DispAbs QDEXTDISPATCHER                 ; $AB1D _QDExtensions
             DispAbs DisposeTempBuffer               ; $AB1E
-            DispFar RgnBlt,DisposeTempBuffer        ; $AB1F
+            DispAbs RgnBlt                          ; $AB1F
             DispAbs RgnOp                           ; $AB20
             DispAbs RSECT                           ; $AB21
             DispAbs SeekRgn                         ; $AB22
-            DispFar SetFillPat,SeekRgn              ; $AB23
-            DispFar SETUPSTRETCH,SetFillPat         ; $AB24
+            DispAbs SetFillPat                      ; $AB23
+            DispAbs SETUPSTRETCH                    ; $AB24
             DispAbs SLABMODE                        ; $AB25
             DispAbs SortPoints                      ; $AB26
-            DispFar StretchBits,SortPoints          ; $AB27
+            DispAbs StretchBits                     ; $AB27
             DispAbs STDDEVLOOP                      ; $AB28
             DispAbs TrimRect                        ; $AB29
-            DispFar XorSlab,TrimRect                ; $AB2A
+            DispAbs XorSlab                         ; $AB2A
             DispAbs EXTBL                           ; $AB2B
             DispBad                                 ; $AB2C
-            DispFar NEWTEMPHANDLE,EXTBL             ; $AB2D
-            DispFar PATEXTBL,NEWTEMPHANDLE          ; $AB2E
+            DispAbs NEWTEMPHANDLE                   ; $AB2D
+            DispAbs PATEXTBL                        ; $AB2E
             DispBad                                 ; $AB2F
             DispAbs bMAIN0                          ; $AB30
-            DispNear bMAIN1,bMAIN0                  ; $AB31
-            DispNear bMAIN2,bMAIN1                  ; $AB32
-            DispNear bMAIN3,bMAIN2                  ; $AB33
-            DispFar bSETUP8,bMAIN3                  ; $AB34
-            DispNear bMAIN9,bSETUP8                 ; $AB35
-            DispNear bSETUP10,bMAIN9                ; $AB36
-            DispNear bMAIN11,bSETUP10               ; $AB37
-            DispNear bXMAIN8,bMAIN11                ; $AB38
-            DispNear bXMAIN9,bXMAIN8                ; $AB39
-            DispNear bXMAIN10,bXMAIN9               ; $AB3A
-            DispNear bXMAIN11,bXMAIN10              ; $AB3B
-            DispFar bcMain0,bXMAIN11                ; $AB3C
-            DispNear bcMain1,bcMain0                ; $AB3D
-            DispFar bHilite,bcMain1                 ; $AB3E
-            DispFar bcMain3,bHilite                 ; $AB3F
-            DispFar bEND0,bcMain3                   ; $AB40
-            DispNear bEND1,bEND0                    ; $AB41
-            DispNear bEND2,bEND1                    ; $AB42
-            DispNear bEND3,bEND2                    ; $AB43
-            DispNear bLONG8,bEND3                   ; $AB44
-            DispFar bEND9,bLONG8                    ; $AB45
-            DispNear bEND10,bEND9                   ; $AB46
-            DispNear bEND11,bEND10                  ; $AB47
-            DispNear bXLONG8,bEND11                 ; $AB48
-            DispNear bXEND9,bXLONG8                 ; $AB49
-            DispNear bXEND10,bXEND9                 ; $AB4A
-            DispNear bXEND11,bXEND10                ; $AB4B
-            DispFar bcEnd0,bXEND11                  ; $AB4C
-            DispNear bcEnd1,bcEnd0                  ; $AB4D
-            DispFar bSloHilite,bcEnd1               ; $AB4E
-            DispFar bcEnd3,bSloHilite               ; $AB4F
-            DispFar bAvg,bcEnd3                     ; $AB50
-            DispFar bAddPin,bAvg                    ; $AB51
-            DispFar bAddOver,bAddPin                ; $AB52
-            DispFar bSubPin,bAddOver                ; $AB53
-            DispFar bTransparent,bSubPin            ; $AB54
-            DispFar bMax,bTransparent               ; $AB55
-            DispFar bSubOver,bMax                   ; $AB56
-            DispFar bMin,bSubOver                   ; $AB57
-            DispFar bSetup0,bMin                    ; $AB58
-            DispFar bLeft0,bSetup0                  ; $AB59
-            DispFar rMASK0,bLeft0                   ; $AB5A
-            DispFar rMASK1,rMASK0                   ; $AB5B
-            DispNear rMASK2,rMASK1                  ; $AB5C
-            DispNear rMASK3,rMASK2                  ; $AB5D
-            DispFar rMASK8,rMASK3                   ; $AB5E
-            DispNear rMASK9,rMASK8                  ; $AB5F
-            DispNear rMASK10,rMASK9                 ; $AB60
-            DispNear rMASK11,rMASK10                ; $AB61
-            DispNear rXMASK8,rMASK11                ; $AB62
-            DispNear rXMASK9,rXMASK8                ; $AB63
-            DispNear rXMASK10,rXMASK9               ; $AB64
-            DispNear rXMASK11,rXMASK10              ; $AB65
-            DispFar rAvg,rXMASK11                   ; $AB66
-            DispFar rAddPin,rAvg                    ; $AB67
-            DispFar rAddOver,rAddPin                ; $AB68
-            DispFar rSubPin,rAddOver                ; $AB69
-            DispFar rTransparent,rSubPin            ; $AB6A
-            DispFar rMax,rTransparent               ; $AB6B
-            DispFar rSubOver,rMax                   ; $AB6C
-            DispFar rMin,rSubOver                   ; $AB6D
-            DispFar rcMask0,rMin                    ; $AB6E
-            DispNear rcMask1,rcMask0                ; $AB6F
-            DispFar rslowHilite,rcMask1             ; $AB70
-            DispFar rcMask3,rslowHilite             ; $AB71
-            DispFar rHilite,rcMask3                 ; $AB72
+            DispAbs bMAIN1                          ; $AB31
+            DispAbs bMAIN2                          ; $AB32
+            DispAbs bMAIN3                          ; $AB33
+            DispAbs bSETUP8                         ; $AB34
+            DispAbs bMAIN9                          ; $AB35
+            DispAbs bSETUP10                        ; $AB36
+            DispAbs bMAIN11                         ; $AB37
+            DispAbs bXMAIN8                         ; $AB38
+            DispAbs bXMAIN9                         ; $AB39
+            DispAbs bXMAIN10                        ; $AB3A
+            DispAbs bXMAIN11                        ; $AB3B
+            DispAbs bcMain0                         ; $AB3C
+            DispAbs bcMain1                         ; $AB3D
+            DispAbs bHilite                         ; $AB3E
+            DispAbs bcMain3                         ; $AB3F
+            DispAbs bEND0                           ; $AB40
+            DispAbs bEND1                           ; $AB41
+            DispAbs bEND2                           ; $AB42
+            DispAbs bEND3                           ; $AB43
+            DispAbs bLONG8                          ; $AB44
+            DispAbs bEND9                           ; $AB45
+            DispAbs bEND10                          ; $AB46
+            DispAbs bEND11                          ; $AB47
+            DispAbs bXLONG8                         ; $AB48
+            DispAbs bXEND9                          ; $AB49
+            DispAbs bXEND10                         ; $AB4A
+            DispAbs bXEND11                         ; $AB4B
+            DispAbs bcEnd0                          ; $AB4C
+            DispAbs bcEnd1                          ; $AB4D
+            DispAbs bSloHilite                      ; $AB4E
+            DispAbs bcEnd3                          ; $AB4F
+            DispAbs bAvg                            ; $AB50
+            DispAbs bAddPin                         ; $AB51
+            DispAbs bAddOver                        ; $AB52
+            DispAbs bSubPin                         ; $AB53
+            DispAbs bTransparent                    ; $AB54
+            DispAbs bMax                            ; $AB55
+            DispAbs bSubOver                        ; $AB56
+            DispAbs bMin                            ; $AB57
+            DispAbs bSetup0                         ; $AB58
+            DispAbs bLeft0                          ; $AB59
+            DispAbs rMASK0                          ; $AB5A
+            DispAbs rMASK1                          ; $AB5B
+            DispAbs rMASK2                          ; $AB5C
+            DispAbs rMASK3                          ; $AB5D
+            DispAbs rMASK8                          ; $AB5E
+            DispAbs rMASK9                          ; $AB5F
+            DispAbs rMASK10                         ; $AB60
+            DispAbs rMASK11                         ; $AB61
+            DispAbs rXMASK8                         ; $AB62
+            DispAbs rXMASK9                         ; $AB63
+            DispAbs rXMASK10                        ; $AB64
+            DispAbs rXMASK11                        ; $AB65
+            DispAbs rAvg                            ; $AB66
+            DispAbs rAddPin                         ; $AB67
+            DispAbs rAddOver                        ; $AB68
+            DispAbs rSubPin                         ; $AB69
+            DispAbs rTransparent                    ; $AB6A
+            DispAbs rMax                            ; $AB6B
+            DispAbs rSubOver                        ; $AB6C
+            DispAbs rMin                            ; $AB6D
+            DispAbs rcMask0                         ; $AB6E
+            DispAbs rcMask1                         ; $AB6F
+            DispAbs rslowHilite                     ; $AB70
+            DispAbs rcMask3                         ; $AB71
+            DispAbs rHilite                         ; $AB72
             DispAbs stMASK0                         ; $AB73
-            DispNear stMASK1,stMASK0                ; $AB74
-            DispNear stMASK2,stMASK1                ; $AB75
-            DispNear stMASK3,stMASK2                ; $AB76
-            DispFar stAvg,stMASK3                   ; $AB77
-            DispFar stAddPin,stAvg                  ; $AB78
-            DispFar stAddOver,stAddPin              ; $AB79
-            DispFar stSubPin,stAddOver              ; $AB7A
-            DispFar stTransparent,stSubPin          ; $AB7B
-            DispFar stMax,stTransparent             ; $AB7C
-            DispFar stSubOver,stMax                 ; $AB7D
-            DispFar stMin,stSubOver                 ; $AB7E
-            DispFar stHilite,stMin                  ; $AB7F
+            DispAbs stMASK1                         ; $AB74
+            DispAbs stMASK2                         ; $AB75
+            DispAbs stMASK3                         ; $AB76
+            DispAbs stAvg                           ; $AB77
+            DispAbs stAddPin                        ; $AB78
+            DispAbs stAddOver                       ; $AB79
+            DispAbs stSubPin                        ; $AB7A
+            DispAbs stTransparent                   ; $AB7B
+            DispAbs stMax                           ; $AB7C
+            DispAbs stSubOver                       ; $AB7D
+            DispAbs stMin                           ; $AB7E
+            DispAbs stHilite                        ; $AB7F
             DispAbs SLMASK8                         ; $AB80
-            DispNear SLMASK9,SLMASK8                ; $AB81
-            DispNear SLMASK10,SLMASK9               ; $AB82
-            DispNear SLMASK11,SLMASK10              ; $AB83
-            DispNear SLXMASK8,SLMASK11              ; $AB84
-            DispNear SLXMASK9,SLXMASK8              ; $AB85
-            DispNear SLXMASK10,SLXMASK9             ; $AB86
-            DispNear SLXMASK11,SLXMASK10            ; $AB87
-            DispFar SLAVG,SLXMASK11                 ; $AB88
-            DispFar SLADDPIN,SLAVG                  ; $AB89
-            DispFar SLADDOVER,SLADDPIN              ; $AB8A
-            DispFar SLSUBPIN,SLADDOVER              ; $AB8B
-            DispFar SLTRANSPARENT,SLSUBPIN          ; $AB8C
-            DispFar SLMAX,SLTRANSPARENT             ; $AB8D
-            DispFar SLSUBOVER,SLMAX                 ; $AB8E
-            DispFar SLMIN,SLSUBOVER                 ; $AB8F
-            DispFar SLHILITE,SLMIN                  ; $AB90
+            DispAbs SLMASK9                         ; $AB81
+            DispAbs SLMASK10                        ; $AB82
+            DispAbs SLMASK11                        ; $AB83
+            DispAbs SLXMASK8                        ; $AB84
+            DispAbs SLXMASK9                        ; $AB85
+            DispAbs SLXMASK10                       ; $AB86
+            DispAbs SLXMASK11                       ; $AB87
+            DispAbs SLAVG                           ; $AB88
+            DispAbs SLADDPIN                        ; $AB89
+            DispAbs SLADDOVER                       ; $AB8A
+            DispAbs SLSUBPIN                        ; $AB8B
+            DispAbs SLTRANSPARENT                   ; $AB8C
+            DispAbs SLMAX                           ; $AB8D
+            DispAbs SLSUBOVER                       ; $AB8E
+            DispAbs SLMIN                           ; $AB8F
+            DispAbs SLHILITE                        ; $AB90
             DispAbs ITabMatch                       ; $AB91
-            DispFar COLORTHING2INDEX,ITabMatch      ; $AB92
+            DispAbs COLORTHING2INDEX                ; $AB92
             DispBad                                 ; $AB93
-            DispFar ALLOCRUNBUF,COLORTHING2INDEX    ; $AB94
-            DispFar InitRgn,ALLOCRUNBUF             ; $AB95
-            DispFar SCALEBLT,InitRgn                ; $AB96
-            DispFar STNOSTACK,SCALEBLT              ; $AB97
-            DispFar BLITCASE,STNOSTACK              ; $AB98
-            DispFar STSCANLOOP,BLITCASE             ; $AB99
-            DispFar PicItem1,STSCANLOOP             ; $AB9A
+            DispAbs ALLOCRUNBUF                     ; $AB94
+            DispAbs InitRgn                         ; $AB95
+            DispAbs scaleBlt                        ; $AB96
+            DispAbs STNOSTACK                       ; $AB97
+            DispAbs BLITCASE                        ; $AB98
+            DispAbs STSCANLOOP                      ; $AB99
+            DispAbs PicItem1                        ; $AB9A
             DispAbs MAKEGRAYITAB                    ; $AB9B
             DispAbs FASTLINE                        ; $AB9C
-            DispFar FASTSLANT,FASTLINE              ; $AB9D
+            DispAbs FASTSLANT                       ; $AB9D
             DispAbs BitsDevLoop                     ; $AB9E
             DispBad                                 ; $AB9F
-            DispAbs RARITH16TAB                     ; $ABA0
-            DispNear RARITH32TAB,RARITH16TAB        ; $ABA1
-            DispNear RHILITETAB,RARITH32TAB         ; $ABA2
-            DispAbs GSRUNTBL                        ; $ABA3
-            DispNear GSEXPTBL,GSRUNTBL              ; $ABA4
-            DispNear gsSeekTbl,GSEXPTBL             ; $ABA5
-            DispFar STARITH16TAB,gsSeekTbl          ; $ABA6
-            DispNear STARITH32TAB,STARITH16TAB      ; $ABA7
-            DispFar STCOLORTAB,STARITH32TAB         ; $ABA8
-            DispNear STGRAYTAB,STCOLORTAB           ; $ABA9
-            DispNear STSEARCHTAB,STGRAYTAB          ; $ABAA
-            DispFar SCALEINDEXEDTOINDEXED,STSEARCHTAB ; $ABAB
-            DispFar SCINDTAB1,SCALEINDEXEDTOINDEXED ; $ABAC
-            DispNear SCINDTAB2,SCINDTAB1            ; $ABAD
-            DispNear SCINDTAB4,SCINDTAB2            ; $ABAE
-            DispNear SCINDTAB8,SCINDTAB4            ; $ABAF
-            DispNear SCINDTAB16,SCINDTAB8           ; $ABB0
-            DispNear SCINDTAB32,SCINDTAB16          ; $ABB1
-            DispFar SCDIRTAB1,SCINDTAB32            ; $ABB2
-            DispNear SCDIRTAB2,SCDIRTAB1            ; $ABB3
-            DispNear SCDIRTAB4,SCDIRTAB2            ; $ABB4
-            DispNear SCDIRTAB8,SCDIRTAB4            ; $ABB5
-            DispNear SCDIRTAB16,SCDIRTAB8           ; $ABB6
-            DispNear SCDIRTAB32,SCDIRTAB16          ; $ABB7
+            DispAbs rArith16Tab                     ; $ABA0
+            DispAbs RARITH32TAB                     ; $ABA1
+            DispAbs RHILITETAB                      ; $ABA2
+            DispAbs gsRunTbl                        ; $ABA3
+            DispAbs gsExpTbl                        ; $ABA4
+            DispAbs gsSeekTbl                       ; $ABA5
+            DispAbs STARITH16TAB                    ; $ABA6
+            DispAbs STARITH32TAB                    ; $ABA7
+            DispAbs STCOLORTAB                      ; $ABA8
+            DispAbs STGRAYTAB                       ; $ABA9
+            DispAbs STSEARCHTAB                     ; $ABAA
+            DispAbs SCALEINDEXEDTOINDEXED           ; $ABAB
+            DispAbs SCINDTAB1                       ; $ABAC
+            DispAbs SCINDTAB2                       ; $ABAD
+            DispAbs SCINDTAB4                       ; $ABAE
+            DispAbs SCINDTAB8                       ; $ABAF
+            DispAbs SCINDTAB16                      ; $ABB0
+            DispAbs SCINDTAB32                      ; $ABB1
+            DispAbs SCDIRTAB1                       ; $ABB2
+            DispAbs SCDIRTAB2                       ; $ABB3
+            DispAbs SCDIRTAB4                       ; $ABB4
+            DispAbs SCDIRTAB8                       ; $ABB5
+            DispAbs SCDIRTAB16                      ; $ABB6
+            DispAbs SCDIRTAB32                      ; $ABB7
             DispAbs bArith16Tab                     ; $ABB8
-            DispNear bArith32Tab,bArith16Tab        ; $ABB9
-            DispNear bHiliteTab,bArith32Tab         ; $ABBA
-            DispFar BARITH16SETUP,bHiliteTab        ; $ABBB
-            DispFar BARITH32SETUP,BARITH16SETUP     ; $ABBC
-            DispFar SLARITH16TAB,BARITH32SETUP      ; $ABBD
-            DispNear SLARITH32TAB,SLARITH16TAB      ; $ABBE
+            DispAbs bArith32Tab                     ; $ABB9
+            DispAbs bHiliteTab                      ; $ABBA
+            DispAbs BARITH16SETUP                   ; $ABBB
+            DispAbs BARITH32SETUP                   ; $ABBC
+            DispAbs SLARITH16TAB                    ; $ABBD
+            DispAbs SLARITH32TAB                    ; $ABBE
             DispBad                                 ; $ABBF
             DispBad                                 ; $ABC0
             DispBad                                 ; $ABC1
@@ -1191,7 +1191,7 @@ DispTable:
             DispBad                                 ; $ABF5
             DispBad                                 ; $ABF6
             DispBad                                 ; $ABF7 _SynchIdleTime
-            DispFar StdOpcodeProc,SLARITH32TAB      ; $ABF8 _StdOpcodeProc
+            DispAbs StdOpcodeProc                   ; $ABF8 _StdOpcodeProc
             DispBad                                 ; $ABF9
             DispBad                                 ; $ABFA
             DispBad                                 ; $ABFB
@@ -1200,142 +1200,142 @@ DispTable:
             DispBad                                 ; $ABFE
             DispBad                                 ; $ABFF _DebugStr
             DispAbs Open                            ; $A000 _Open
-            DispFar Close,Open                      ; $A001 _Close
-            DispNear Read,Close                     ; $A002 _Read
-            DispNear Write,Read                     ; $A003 _Write
-            DispNear Control,Write                  ; $A004 _Control
-            DispNear Status,Control                 ; $A005 _Status
-            DispNear KillIO,Status                  ; $A006 _KillIO
-            DispFar GetVolInfo,KillIO               ; $A007 _GetVolInfo
-            DispFar FileCreate,GetVolInfo           ; $A008 _Create
-            DispFar FileDelete,FileCreate           ; $A009 _Delete
-            DispFar OpenRF,FileDelete               ; $A00A _OpenRF
-            DispFar ReName,OpenRF                   ; $A00B _Rename
-            DispFar GetFileInfo,ReName              ; $A00C _GetFileInfo
-            DispFar SetFileInfo,GetFileInfo         ; $A00D _SetFileInfo
-            DispFar UnmountVol,SetFileInfo          ; $A00E _UnmountVol
-            DispFar MountVol,UnmountVol             ; $A00F _MountVol
-            DispFar FileAlloc,MountVol              ; $A010 _Allocate
-            DispFar GetEOF,FileAlloc                ; $A011 _GetEOF
-            DispFar SetEOF,GetEOF                   ; $A012 _SetEOF
-            DispFar FlushVol,SetEOF                 ; $A013 _FlushVol
-            DispFar GetVol,FlushVol                 ; $A014 _GetVol
-            DispNear SetVol,GetVol                  ; $A015 _SetVol
-            DispFar FInitQueue,SetVol               ; $A016 _FInitQueue
-            DispFar Eject_2,FInitQueue              ; $A017 _Eject
-            DispFar GetFPos,Eject_2                 ; $A018 _GetFPos
-            DispFar InitZone,GetFPos                ; $A019 _InitZone
-            DispFar GetZone,InitZone                ; $A01A
-            DispNear SetZone,GetZone                ; $A01B _SetZone
-            DispNear FreeMem,SetZone                ; $A01C _FreeMem
-            DispNear MaxMem,FreeMem                 ; $A01D
-            DispFar NewPtr,MaxMem                   ; $A01E
-            DispNear DisposePtr,NewPtr              ; $A01F _DisposPtr
-            DispNear SetPtrSize,DisposePtr          ; $A020 _SetPtrSize
-            DispFar GetPtrSize,SetPtrSize           ; $A021 _GetPtrSize
-            DispNear NwHandle,GetPtrSize            ; $A022
-            DispNear DsposeHandle,NwHandle          ; $A023 _DisposHandle
-            DispNear SetHandleSize,DsposeHandle     ; $A024 _SetHandleSize
-            DispFar GetHandleSize,SetHandleSize     ; $A025 _GetHandleSize
-            DispNear HandleZone,GetHandleSize       ; $A026
-            DispNear ReAllocHandle,HandleZone       ; $A027 _ReallocHandle
-            DispFar RecoverHandle,ReAllocHandle     ; $A028
-            DispFar HLock,RecoverHandle             ; $A029 _HLock
-            DispNear HUnlock,HLock                  ; $A02A _HUnlock
-            DispFar EmptyHandle,HUnlock             ; $A02B _EmptyHandle
-            DispFar InitApplZone,EmptyHandle        ; $A02C _InitApplZone
-            DispFar SetApplLimit,InitApplZone       ; $A02D _SetApplLimit
-            DispFar BlockMove68020,SetApplLimit     ; $A02E _BlockMove
-            DispFar Events,BlockMove68020           ; $A02F _PostEvent
-            DispNear OSEventAvail,Events            ; $A030 _OSEventAvail
-            DispNear GetOSEvent,OSEventAvail        ; $A031 _GetOSEvent
-            DispNear FlushEvents,GetOSEvent         ; $A032 _FlushEvents
-            DispFar VBLCore,FlushEvents             ; $A033 _VInstall
-            DispNear VRemove,VBLCore                ; $A034 _VRemove
-            DispFar Offline,VRemove                 ; $A035 _OffLine
-            DispFar MoreMasters,Offline             ; $A036 _MoreMasters
-            DispFar ReadParam,MoreMasters           ; $A037
-            DispNear WriteParam,ReadParam           ; $A038 _WriteParam
-            DispNear ReadDateTime,WriteParam        ; $A039 _ReadDateTime
-            DispNear SetDateTimeTrap,ReadDateTime   ; $A03A _SetDateTime
-            DispNear Delay,SetDateTimeTrap          ; $A03B _Delay
-            DispNear CmpString,Delay                ; $A03C _CmpString
-            DispFar DrvrInstall,CmpString           ; $A03D _DrvrInstall
-            DispNear DrvrRemove,DrvrInstall         ; $A03E _DrvrRemove
-            DispFar InitUtil,DrvrRemove             ; $A03F _InitUtil
-            DispFar ResrvMem,InitUtil               ; $A040 _ResrvMem
-            DispFar SetFilLock,ResrvMem             ; $A041 _SetFilLock
-            DispNear RstFilLock,SetFilLock          ; $A042 _RstFilLock
-            DispFar SetFilType,RstFilLock           ; $A043 _SetFilType
-            DispFar SetFPos,SetFilType              ; $A044 _SetFPos
-            DispFar FlushFile,SetFPos               ; $A045 _FlushFile
+            DispAbs Close                           ; $A001 _Close
+            DispAbs Read                            ; $A002 _Read
+            DispAbs Write                           ; $A003 _Write
+            DispAbs Control                         ; $A004 _Control
+            DispAbs Status                          ; $A005 _Status
+            DispAbs KillIO                          ; $A006 _KillIO
+            DispAbs GetVolInfo                      ; $A007 _GetVolInfo
+            DispAbs FileCreate                      ; $A008 _Create
+            DispAbs FileDelete                      ; $A009 _Delete
+            DispAbs OpenRF                          ; $A00A _OpenRF
+            DispAbs ReName                          ; $A00B _Rename
+            DispAbs GetFileInfo                     ; $A00C _GetFileInfo
+            DispAbs SetFileInfo                     ; $A00D _SetFileInfo
+            DispAbs UnmountVol                      ; $A00E _UnmountVol
+            DispAbs MountVol                        ; $A00F _MountVol
+            DispAbs FileAlloc                       ; $A010 _Allocate
+            DispAbs GetEOF                          ; $A011 _GetEOF
+            DispAbs SetEOF                          ; $A012 _SetEOF
+            DispAbs FlushVol                        ; $A013 _FlushVol
+            DispAbs GetVol                          ; $A014 _GetVol
+            DispAbs SetVol                          ; $A015 _SetVol
+            DispAbs FInitQueue                      ; $A016 _FInitQueue
+            DispAbs Eject_2                         ; $A017 _Eject
+            DispAbs GetFPos                         ; $A018 _GetFPos
+            DispAbs InitZone                        ; $A019 _InitZone
+            DispAbs GetZone                         ; $A01A
+            DispAbs SetZone                         ; $A01B _SetZone
+            DispAbs FreeMem                         ; $A01C _FreeMem
+            DispAbs MaxMem                          ; $A01D
+            DispAbs NewPtr                          ; $A01E
+            DispAbs DisposePtr                      ; $A01F _DisposPtr
+            DispAbs SetPtrSize                      ; $A020 _SetPtrSize
+            DispAbs GetPtrSize                      ; $A021 _GetPtrSize
+            DispAbs NwHandle                        ; $A022
+            DispAbs DsposeHandle                    ; $A023 _DisposHandle
+            DispAbs SetHandleSize                   ; $A024 _SetHandleSize
+            DispAbs GetHandleSize                   ; $A025 _GetHandleSize
+            DispAbs HandleZone                      ; $A026
+            DispAbs ReAllocHandle                   ; $A027 _ReallocHandle
+            DispAbs RecoverHandle                   ; $A028
+            DispAbs HLock                           ; $A029 _HLock
+            DispAbs HUnlock                         ; $A02A _HUnlock
+            DispAbs EmptyHandle                     ; $A02B _EmptyHandle
+            DispAbs InitApplZone                    ; $A02C _InitApplZone
+            DispAbs SetApplLimit                    ; $A02D _SetApplLimit
+            DispAbs BlockMove68020                  ; $A02E _BlockMove
+            DispAbs Events                          ; $A02F _PostEvent
+            DispAbs OSEventAvail                    ; $A030 _OSEventAvail
+            DispAbs GetOSEvent                      ; $A031 _GetOSEvent
+            DispAbs FlushEvents                     ; $A032 _FlushEvents
+            DispAbs VBLCore                         ; $A033 _VInstall
+            DispAbs VRemove                         ; $A034 _VRemove
+            DispAbs Offline                         ; $A035 _OffLine
+            DispAbs MoreMasters                     ; $A036 _MoreMasters
+            DispAbs ReadParam                       ; $A037
+            DispAbs WriteParam                      ; $A038 _WriteParam
+            DispAbs ReadDateTime                    ; $A039 _ReadDateTime
+            DispAbs SetDateTimeTrap                 ; $A03A _SetDateTime
+            DispAbs Delay                           ; $A03B _Delay
+            DispAbs CmpString                       ; $A03C _CmpString
+            DispAbs DrvrInstall                     ; $A03D _DrvrInstall
+            DispAbs DrvrRemove                      ; $A03E _DrvrRemove
+            DispAbs InitUtil                        ; $A03F _InitUtil
+            DispAbs ResrvMem                        ; $A040 _ResrvMem
+            DispAbs SetFilLock                      ; $A041 _SetFilLock
+            DispAbs RstFilLock                      ; $A042 _RstFilLock
+            DispAbs SetFilType                      ; $A043 _SetFilType
+            DispAbs SetFPos                         ; $A044 _SetFPos
+            DispAbs FlushFile                       ; $A045 _FlushFile
             DispAbs GetTrapAddress                  ; $A046
-            DispNear SetTrapAddress,GetTrapAddress  ; $A047 _SetTrapAddress
-            DispFar PtrZone,SetTrapAddress          ; $A048
-            DispFar HPurge,PtrZone                  ; $A049 _HPurge
-            DispNear HNoPurge,HPurge                ; $A04A _HNoPurge
-            DispFar SetGrowZone,HNoPurge            ; $A04B _SetGrowZone
-            DispFar CompactMem,SetGrowZone          ; $A04C _CompactMem
-            DispNear PurgeMem,CompactMem            ; $A04D _PurgeMem
-            DispFar AddDrive,PurgeMem               ; $A04E _AddDrive
-            DispFar InstallRDrivers,AddDrive        ; $A04F _RDrvrInstall
-            DispFar RelStringTrap,InstallRDrivers   ; $A050 _RelString
-            DispFar ReadXPRam,RelStringTrap         ; $A051 _ReadXPRam
-            DispNear WriteXPRam,ReadXPRam           ; $A052 _WriteXPRam
-            DispNear ClkNoMem,WriteXPRam            ; $A053
-            DispFar uprstring,ClkNoMem              ; $A054 _UpperString
-            DispFar StripAddress,uprstring          ; $A055 _StripAddress
-            DispFar LWRSTRING,StripAddress          ; $A056 _LowerText
-            DispFar SetApplBase,LWRSTRING           ; $A057 _SetAppBase
-            DispFar InsTime,SetApplBase             ; $A058 _InsTime
-            DispFar TimeMgr,InsTime                 ; $A059 _RmvTime
-            DispNear PrimeTime,TimeMgr              ; $A05A _PrimeTime
-            DispFar PowerOff,PrimeTime              ; $A05B _PowerOff
-            DispFar MEMORYDISPATCH,PowerOff         ; $A05C _MemoryDispatch
+            DispAbs SetTrapAddress                  ; $A047 _SetTrapAddress
+            DispAbs PtrZone                         ; $A048
+            DispAbs HPurge                          ; $A049 _HPurge
+            DispAbs HNoPurge                        ; $A04A _HNoPurge
+            DispAbs SetGrowZone                     ; $A04B _SetGrowZone
+            DispAbs CompactMem                      ; $A04C _CompactMem
+            DispAbs PurgeMem                        ; $A04D _PurgeMem
+            DispAbs AddDrive                        ; $A04E _AddDrive
+            DispAbs InstallRDrivers                 ; $A04F _RDrvrInstall
+            DispAbs RelStringTrap                   ; $A050 _RelString
+            DispAbs ReadXPRam                       ; $A051 _ReadXPRam
+            DispAbs WriteXPRam                      ; $A052 _WriteXPRam
+            DispAbs ClkNoMem                        ; $A053
+            DispAbs uprstring                       ; $A054 _UpperString
+            DispAbs StripAddress                    ; $A055 _StripAddress
+            DispAbs LWRSTRING                       ; $A056 _LowerText
+            DispAbs SetApplBase                     ; $A057 _SetAppBase
+            DispAbs InsTime                         ; $A058 _InsTime
+            DispAbs TimeMgr                         ; $A059 _RmvTime
+            DispAbs PrimeTime                       ; $A05A _PrimeTime
+            DispAbs PowerOff                        ; $A05B _PowerOff
+            DispAbs MEMORYDISPATCH                  ; $A05C _MemoryDispatch
             DispBad                                 ; $A05D _SwapMMUMode
             DispAbs __NMINSTALL                     ; $A05E _NMInstall
-            DispNear __NMREMOVE,__NMINSTALL         ; $A05F _NMRemove
+            DispAbs __NMREMOVE                      ; $A05F _NMRemove
             DispAbs TurboFS                         ; $A060 _FSDispatch
-            DispFar MaxBlock,TurboFS                ; $A061 _MaxBlock
-            DispNear PurgeSpace,MaxBlock            ; $A062
-            DispFar MaxApplZone,PurgeSpace          ; $A063 _MaxApplZone
-            DispFar MoveHHi,MaxApplZone             ; $A064 _MoveHHi
-            DispFar StackSpace,MoveHHi              ; $A065 _StackSpace
-            DispFar NewEmptyHandle,StackSpace       ; $A066
-            DispFar HRSRC,NewEmptyHandle            ; $A067 _HSetRBit
-            DispNear HNoRSRC,HRSRC                  ; $A068 _HClrRBit
-            DispNear HGetFlags,HNoRSRC              ; $A069 _HGetState
-            DispNear HSetFlags,HGetFlags            ; $A06A _HSetState
+            DispAbs MaxBlock                        ; $A061 _MaxBlock
+            DispAbs PurgeSpace                      ; $A062
+            DispAbs MaxApplZone                     ; $A063 _MaxApplZone
+            DispAbs MoveHHi                         ; $A064 _MoveHHi
+            DispAbs StackSpace                      ; $A065 _StackSpace
+            DispAbs NewEmptyHandle                  ; $A066
+            DispAbs HRSRC                           ; $A067 _HSetRBit
+            DispAbs HNoRSRC                         ; $A068 _HClrRBit
+            DispAbs HGetFlags                       ; $A069 _HGetState
+            DispAbs HSetFlags                       ; $A06A _HSetState
             DispAbs TMProc                          ; $A06B
             DispAbs InitFS                          ; $A06C _InitFS
             DispAbs InitEvents                      ; $A06D _InitEvents
-            DispFar SlotManager,InitEvents          ; $A06E _SlotManager
-            DispFar SlotVInstall,SlotManager        ; $A06F _SlotVInstall
-            DispNear SlotVRemove,SlotVInstall       ; $A070 _SlotVRemove
-            DispNear AttachVBL,SlotVRemove          ; $A071 _AttachVBL
-            DispNear DoVBLTask,AttachVBL            ; $A072 _DoVBLTask
+            DispAbs SlotManager                     ; $A06E _SlotManager
+            DispAbs SlotVInstall                    ; $A06F _SlotVInstall
+            DispAbs SlotVRemove                     ; $A070 _SlotVRemove
+            DispAbs AttachVBL                       ; $A071 _AttachVBL
+            DispAbs DoVBLTask                       ; $A072 _DoVBLTask
             DispBad                                 ; $A073
-            DispFar CacheTrap,DoVBLTask             ; $A074
-            DispFar SIntInstall,CacheTrap           ; $A075 _SIntInstall
-            DispNear SIntRemove,SIntInstall         ; $A076 _SIntRemove
-            DispFar KBDMngr,SIntRemove              ; $A077 _CountADBs
-            DispNear GetIndADB,KBDMngr              ; $A078 _GetIndADB
-            DispNear GetADBInfo,GetIndADB           ; $A079 _GetADBInfo
-            DispNear SetADBInfo,GetADBInfo          ; $A07A _SetADBInfo
-            DispFar ADBReInit,SetADBInfo            ; $A07B _ADBReInit
-            DispFar ADBOp,ADBReInit                 ; $A07C _ADBOp
+            DispAbs CacheTrap                       ; $A074
+            DispAbs SIntInstall                     ; $A075 _SIntInstall
+            DispAbs SIntRemove                      ; $A076 _SIntRemove
+            DispAbs KBDMngr                         ; $A077 _CountADBs
+            DispAbs GetIndADB                       ; $A078 _GetIndADB
+            DispAbs GetADBInfo                      ; $A079 _GetADBInfo
+            DispAbs SetADBInfo                      ; $A07A _SetADBInfo
+            DispAbs ADBReInit                       ; $A07B _ADBReInit
+            DispAbs ADBOp                           ; $A07C _ADBOp
             DispAbs GetDefaultStartup               ; $A07D _GetDefaultStartup
-            DispNear SetDefaultStartup,GetDefaultStartup ; $A07E _SetDefaultStartup
-            DispNear InternalWait,SetDefaultStartup ; $A07F _InternalWait
-            DispFar GetVideoDefault,InternalWait    ; $A080 _GetVideoDefault
-            DispNear SetVideoDefault,GetVideoDefault ; $A081 _SetVideoDefault
+            DispAbs SetDefaultStartup               ; $A07E _SetDefaultStartup
+            DispAbs InternalWait                    ; $A07F _InternalWait
+            DispAbs GetVideoDefault                 ; $A080 _GetVideoDefault
+            DispAbs SetVideoDefault                 ; $A081 _SetVideoDefault
             DispAbs DTCore                          ; $A082 _DTInstall
             DispAbs SetOSDefault                    ; $A083 _SetOSDefault
-            DispFar GetOSDefault,SetOSDefault       ; $A084 _GetOSDefault
+            DispAbs GetOSDefault                    ; $A084 _GetOSDefault
             DispAbs PmgrOp                          ; $A085 _PMgrOp
             DispAbs IOPMGR                          ; $A086 _IOPInfoAccess
-            DispFar IOPMsgRequest,IOPMGR            ; $A087 _IOPMsgRequest
-            DispNear IOPMOVEDATA,IOPMsgRequest      ; $A088 _IOPMoveData
+            DispAbs IOPMsgRequest                   ; $A087 _IOPMsgRequest
+            DispAbs IOPMOVEDATA                     ; $A088 _IOPMoveData
             DispBad                                 ; $A089
             DispAbs GoToSleep                       ; $A08A _Sleep
             DispBad                                 ; $A08B _CommToolboxDispatch
@@ -1343,7 +1343,7 @@ DispTable:
             DispAbs DebugUtil                       ; $A08D _DebugUtil
             DispBad                                 ; $A08E
             DispBad                                 ; $A08F _DeferUserFn
-            DispFar SYSENVIRONS,DebugUtil           ; $A090 _SysEnvirons
+            DispAbs SYSENVIRONS                     ; $A090 _SysEnvirons
             DispAbs Translate24To32                 ; $A091 _Translate24To32
             DispAbs EgretDispatch                   ; $A092 _EgretDispatch
             DispBad                                 ; $A093
@@ -1366,95 +1366,95 @@ DispTable:
             DispBad                                 ; $A0A4 _FigmentDispatch
             DispBad                                 ; $A0A5
             DispAbs vRMgrStdEntry                   ; $A0A6
-            DispNear VRMGRSTDEXIT,vRMgrStdEntry     ; $A0A7
+            DispAbs VRMGRSTDEXIT                    ; $A0A7
             DispBad                                 ; $A0A8
             DispBad                                 ; $A0A9
             DispBad                                 ; $A0AA
             DispBad                                 ; $A0AB
             DispBad                                 ; $A0AC
-            DispFar GestaltTrap_,VRMGRSTDEXIT       ; $A0AD
+            DispAbs GestaltTrap_                    ; $A0AD
             DispBad                                 ; $A0AE
-            DispFar VMTCHECK,GestaltTrap_           ; $A0AF
-            DispFar vCheckRemount,VMTCHECK          ; $A0B0
-            DispFar vDtrmV2,vCheckRemount           ; $A0B1
-            DispFar vFindDrive,vDtrmV2              ; $A0B2
-            DispFar vFClose,vFindDrive              ; $A0B3
-            DispFar vFlushMDB,vFClose               ; $A0B4
-            DispFar vGoDriver,vFlushMDB             ; $A0B5
-            DispFar vWaitUntil,vGoDriver            ; $A0B6
-            DispNear vSyncWait,vWaitUntil           ; $A0B7
+            DispAbs VMTCHECK                        ; $A0AF
+            DispAbs vCheckRemount                   ; $A0B0
+            DispAbs vDtrmV2                         ; $A0B1
+            DispAbs vFindDrive                      ; $A0B2
+            DispAbs vFClose                         ; $A0B3
+            DispAbs vFlushMDB                       ; $A0B4
+            DispAbs vGoDriver                       ; $A0B5
+            DispAbs vWaitUntil                      ; $A0B6
+            DispAbs vSyncWait                       ; $A0B7
             DispAbs SndAppDead                      ; $A0B8 _SndAppDead
             DispAbs vDisptch                        ; $A0B9
-            DispFar vIAZInit,vDisptch               ; $A0BA
-            DispFar vIAZPostInit,vIAZInit           ; $A0BB
-            DispFar vLaunchInit,vIAZPostInit        ; $A0BC
-            DispFar vCacheFlush,vLaunchInit         ; $A0BD
-            DispFar SYSUTIL,vCacheFlush             ; $A0BE
-            DispFar VLG2PHYS,SYSUTIL                ; $A0BF
-            DispFar vFlushCache,VLG2PHYS            ; $A0C0
-            DispNear vGetBlock,vFlushCache          ; $A0C1
-            DispFar vMarkBlock,vGetBlock            ; $A0C2
-            DispNear vRelBlock,vMarkBlock           ; $A0C3
-            DispNear vTrashBlocks,vRelBlock         ; $A0C4
-            DispFar vTrashVBlks,vTrashBlocks        ; $A0C5
-            DispNear vCacheWrIP,vTrashVBlks         ; $A0C6
-            DispFar vCacheRdIP,vCacheWrIP           ; $A0C7
-            DispNear VBASICIO,vCacheRdIP            ; $A0C8
-            DispNear VRDBLOCKS,VBASICIO             ; $A0C9
-            DispNear VWRBLOCKS,VRDBLOCKS            ; $A0CA
-            DispNear VSETUPTAGS,VWRBLOCKS           ; $A0CB
-            DispFar vBTClose,VSETUPTAGS             ; $A0CC
-            DispNear vBTDelete,vBTClose             ; $A0CD
-            DispFar VBTFLUSH,vBTDelete              ; $A0CE
-            DispNear vBTGetRecord,VBTFLUSH          ; $A0CF
-            DispNear VBTINSERT,vBTGetRecord         ; $A0D0
-            DispFar VBTOPEN,VBTINSERT               ; $A0D1
-            DispNear vBTSearch,VBTOPEN              ; $A0D2
-            DispNear vBTUpdate,vBTSearch            ; $A0D3
-            DispFar vGetNode,vBTUpdate              ; $A0D4
-            DispFar vRelNode,vGetNode               ; $A0D5
-            DispFar vAllocNode,vRelNode             ; $A0D6
-            DispFar vFreeNode,vAllocNode            ; $A0D7
-            DispFar vExtBTFile,vFreeNode            ; $A0D8
-            DispFar vDeAllocFile,vExtBTFile         ; $A0D9
-            DispNear vExtendFile,vDeAllocFile       ; $A0DA
-            DispFar vTruncateFile,vExtendFile       ; $A0DB
-            DispFar vCMSetUp,vTruncateFile          ; $A0DC
+            DispAbs vIAZInit                        ; $A0BA
+            DispAbs vIAZPostInit                    ; $A0BB
+            DispAbs vLaunchInit                     ; $A0BC
+            DispAbs vCacheFlush                     ; $A0BD
+            DispAbs SYSUTIL                         ; $A0BE
+            DispAbs VLG2PHYS                        ; $A0BF
+            DispAbs vFlushCache                     ; $A0C0
+            DispAbs vGetBlock                       ; $A0C1
+            DispAbs vMarkBlock                      ; $A0C2
+            DispAbs vRelBlock                       ; $A0C3
+            DispAbs vTrashBlocks                    ; $A0C4
+            DispAbs vTrashVBlks                     ; $A0C5
+            DispAbs vCacheWrIP                      ; $A0C6
+            DispAbs vCacheRdIP                      ; $A0C7
+            DispAbs VBASICIO                        ; $A0C8
+            DispAbs VRDBLOCKS                       ; $A0C9
+            DispAbs VWRBLOCKS                       ; $A0CA
+            DispAbs VSETUPTAGS                      ; $A0CB
+            DispAbs vBTClose                        ; $A0CC
+            DispAbs vBTDelete                       ; $A0CD
+            DispAbs VBTFLUSH                        ; $A0CE
+            DispAbs vBTGetRecord                    ; $A0CF
+            DispAbs VBTINSERT                       ; $A0D0
+            DispAbs VBTOPEN                         ; $A0D1
+            DispAbs vBTSearch                       ; $A0D2
+            DispAbs vBTUpdate                       ; $A0D3
+            DispAbs vGetNode                        ; $A0D4
+            DispAbs vRelNode                        ; $A0D5
+            DispAbs vAllocNode                      ; $A0D6
+            DispAbs vFreeNode                       ; $A0D7
+            DispAbs vExtBTFile                      ; $A0D8
+            DispAbs vDeAllocFile                    ; $A0D9
+            DispAbs vExtendFile                     ; $A0DA
+            DispAbs vTruncateFile                   ; $A0DB
+            DispAbs vCMSetUp                        ; $A0DC
             DispBad                                 ; $A0DD _PPC
-            DispFar vDtrmV1,vCMSetUp                ; $A0DE
-            DispFar vBlkAlloc,vDtrmV1               ; $A0DF
-            DispFar VBLKDEALLOC,vBlkAlloc           ; $A0E0
-            DispFar vFileOpen,VBLKDEALLOC           ; $A0E1
-            DispFar vPermssnChk,vFileOpen           ; $A0E2
-            DispFar vFndFilName,vPermssnChk         ; $A0E3
-            DispFar vRfNCall,vFndFilName            ; $A0E4
-            DispFar vAdjEOF,vRfNCall                ; $A0E5
+            DispAbs vDtrmV1                         ; $A0DE
+            DispAbs vBlkAlloc                       ; $A0DF
+            DispAbs VBLKDEALLOC                     ; $A0E0
+            DispAbs vFileOpen                       ; $A0E1
+            DispAbs vPermssnChk                     ; $A0E2
+            DispAbs vFndFilName                     ; $A0E3
+            DispAbs vRfNCall                        ; $A0E4
+            DispAbs vAdjEOF                         ; $A0E5
             DispAbs vPixel2Char                     ; $A0E6
-            DispFar vChar2Pixel,vPixel2Char         ; $A0E7
+            DispAbs vChar2Pixel                     ; $A0E7
             DispBad                                 ; $A0E8
             DispAbs vFileClose                      ; $A0E9
-            DispFar vFileRead,vFileClose            ; $A0EA
-            DispFar vFileWrite,vFileRead            ; $A0EB
+            DispAbs vFileRead                       ; $A0EA
+            DispAbs vFileWrite                      ; $A0EB
             DispBad                                 ; $A0EC
-            DispFar VUPDALTMDB,vFileWrite           ; $A0ED
-            DispFar vCkExtFS,VUPDALTMDB             ; $A0EE
-            DispNear vDtrmV3,vCkExtFS               ; $A0EF
-            DispFar vBMChk,vDtrmV3                  ; $A0F0
-            DispFar vTstMod,vBMChk                  ; $A0F1
-            DispFar VLOCCREC,vTstMod                ; $A0F2
-            DispFar vTreeSearch,VLOCCREC            ; $A0F3
-            DispFar vMapFBlock,vTreeSearch          ; $A0F4
-            DispFar vXFSearch,vMapFBlock            ; $A0F5
-            DispFar vReadBM,vXFSearch               ; $A0F6
-            DispFar DoEject,vReadBM                 ; $A0F7
-            DispFar vSegStack,DoEject               ; $A0F8
+            DispAbs VUPDALTMDB                      ; $A0ED
+            DispAbs vCkExtFS                        ; $A0EE
+            DispAbs vDtrmV3                         ; $A0EF
+            DispAbs vBMChk                          ; $A0F0
+            DispAbs vTstMod                         ; $A0F1
+            DispAbs VLOCCREC                        ; $A0F2
+            DispAbs vTreeSearch                     ; $A0F3
+            DispAbs vMapFBlock                      ; $A0F4
+            DispAbs vXFSearch                       ; $A0F5
+            DispAbs vReadBM                         ; $A0F6
+            DispAbs DoEject                         ; $A0F7
+            DispAbs vSegStack                       ; $A0F8
             DispAbs vSuperLoad                      ; $A0F9
-            DispFar vCmpFrm,vSuperLoad              ; $A0FA
-            DispFar vNewMap,vCmpFrm                 ; $A0FB
-            DispFar vCheckLoad,vNewMap              ; $A0FC
-            DispFar XTrimMeasure,vCheckLoad         ; $A0FD
-            DispFar XFINDWORD,XTrimMeasure          ; $A0FE
-            DispFar XFINDLINE,XFINDWORD             ; $A0FF
+            DispAbs vCmpFrm                         ; $A0FA
+            DispAbs vNewMap                         ; $A0FB
+            DispAbs vCheckLoad                      ; $A0FC
+            DispAbs XTrimMeasure                    ; $A0FD
+            DispAbs XFINDWORD                       ; $A0FE
+            DispAbs XFINDLINE                       ; $A0FF
             dc.w    0                               ; End of table
 
             EVEN

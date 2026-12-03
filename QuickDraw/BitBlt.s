@@ -412,17 +412,32 @@ BITBLT:
             addq.w  #4,SP
             rts
 bArith16Tab:
-            dc.w    0,$0FA0,0,$0880,0,$0730,0,$0B10
-            dc.w    0,$1250,0,$0C60,0,$09C0,0,$0D90
-            dc.w    0,$0ED0
+            dc.l    bAvg16-bArith16Tab
+            dc.l    bAddPin16-bArith16Tab
+            dc.l    bAddOver16-bArith16Tab
+            dc.l    bSubPin16-bArith16Tab
+            dc.l    bTransparent16-bArith16Tab
+            dc.l    bMax16-bArith16Tab
+            dc.l    bSubOver16-bArith16Tab
+            dc.l    bMin16-bArith16Tab
+            dc.l    bAvg16Half-bArith16Tab
 bArith32Tab:
-            dc.w    0,$0EEC,0,$07EC,0,$06BC,0,$0A7C
-            dc.w    0,$11FC,0,$0BFC,0,$094C,0,$0D2C
-            dc.w    0,$0E6C
+            dc.l    bAvg32-bArith32Tab
+            dc.l    bAddPin32-bArith32Tab
+            dc.l    bAddOver32-bArith32Tab
+            dc.l    bSubPin32-bArith32Tab
+            dc.l    bTransparent32-bArith32Tab
+            dc.l    bMax32-bArith32Tab
+            dc.l    bSubOver32-bArith32Tab
+            dc.l    bMin32-bArith32Tab
+            dc.l    bAvg32Half-bArith32Tab
 bHiliteTab:
-            dc.w    0,$1018,0,$1018,0,$1018,0,$1018
-            dc.w    0,$10A8
-            ds.b    4
+            dc.l    bHilite-bHiliteTab
+            dc.l    bHilite-bHiliteTab
+            dc.l    bHilite-bHiliteTab
+            dc.l    bHilite-bHiliteTab
+            dc.l    bHilite32-bHiliteTab
+            CNOP    0,16
 bLeft0:
             move.l  D4,D1
             move.w  (-$26E,A6),D2
@@ -545,7 +560,7 @@ bMAIN0:
             bgt.b   bMAIN0
             beq.b   bEND0
             bra.w   BITBLT.L30
-            ds.b    14
+            CNOP    0,16
 bEND1:
             and.l   D5,D1
 bMAIN1:
@@ -1133,7 +1148,7 @@ bAddOver:
             lea     bAddOver,A1
             bra.w   BITBLT.L34
             CNOP    0,16
-.L8:
+bAddOver32:
             movea.l A4,A0
             adda.w  D6,A0
             movea.l A5,A2
@@ -1160,10 +1175,10 @@ bAddOver:
             movea.l A4,A0
 .L6:
             dbra    D2,.L7
-            lea     .L8,A1
+            lea     bAddOver32,A1
             bra.w   BITBLT.L39
             CNOP    0,16
-.L11:
+bAddOver16:
             movea.l A4,A0
             adda.w  D6,A0
             movea.l A5,A2
@@ -1190,7 +1205,7 @@ bAddOver:
             movea.l A4,A0
 .L9:
             dbra    D2,.L10
-            lea     .L11,A1
+            lea     bAddOver16,A1
             bra.w   BITBLT.L39
             dc.w    0
 bAddPin:
@@ -1256,6 +1271,7 @@ bAddPin:
             lea     bAddPin,A1
             bra.w   BITBLT.L34
             CNOP    0,16
+bAddPin32:
             lea     .L12,A1
             moveq   #0,D3
             move.b  (-$F6,A6),D3
@@ -1310,6 +1326,7 @@ bAddPin:
             dbra    D2,.L19
             bra.w   BITBLT.L39
             CNOP    0,16
+bAddPin16:
             lea     .L20,A1
             moveq   #0,D3
             move.b  (-$F6,A6),D3
@@ -1411,6 +1428,7 @@ bSubOver:
             lea     bSubOver,A1
             bra.w   BITBLT.L34
             CNOP    0,16
+bSubOver32:
             movea.l A4,A0
             adda.w  D6,A0
             movea.l A5,A2
@@ -1441,6 +1459,7 @@ bSubOver:
             dbra    D2,.L7
             bra.w   BITBLT.L39
             CNOP    0,16
+bSubOver16:
             movea.l A4,A0
             adda.w  D6,A0
             movea.l A5,A2
@@ -1533,6 +1552,7 @@ bSubPin:
             lea     bSubPin,A1
             bra.w   BITBLT.L34
             CNOP    0,16
+bSubPin32:
             lea     .L12,A1
             moveq   #0,D3
             move.b  (-$F6,A6),D3
@@ -1587,6 +1607,7 @@ bSubPin:
             dbra    D2,.L19
             bra.w   BITBLT.L39
             CNOP    0,16
+bSubPin16:
             lea     .L20,A1
             moveq   #0,D3
             move.b  (-$F6,A6),D3
@@ -1702,6 +1723,7 @@ bMax:
             lea     bMax,A1
             bra.w   BITBLT.L34
             CNOP    0,16
+bMax32:
             movea.l A4,A0
             adda.w  D6,A0
             movea.l A5,A2
@@ -1736,6 +1758,7 @@ bMax:
             dbra    D2,.L13
             bra.w   BITBLT.L39
             CNOP    0,16
+bMax16:
             movea.l A4,A0
             adda.w  D6,A0
             movea.l A5,A2
@@ -1837,6 +1860,7 @@ bMin:
             lea     bMin,A1
             bra.w   BITBLT.L34
             CNOP    0,16
+bMin32:
             movea.l A4,A0
             adda.w  D6,A0
             movea.l A5,A2
@@ -1871,6 +1895,7 @@ bMin:
             dbra    D2,.L13
             bra.w   BITBLT.L39
             CNOP    0,16
+bMin16:
             movea.l A4,A0
             adda.w  D6,A0
             movea.l A5,A2
@@ -1971,6 +1996,7 @@ bAvg:
             movea.l ($1B40).w,A1
             bra.w   BITBLT.L34
             CNOP    0,16
+bAvg32Half:
             movea.l A4,A0
             adda.w  D6,A0
             movea.l A5,A2
@@ -1999,6 +2025,7 @@ bAvg:
             dbra    D2,.L8
             bra.w   BITBLT.L39
             dc.w    0
+bAvg16Half:
             movea.l A4,A0
             adda.w  D6,A0
             movea.l A5,A2
@@ -2027,7 +2054,7 @@ bAvg:
             dbra    D2,.L10
             bra.w   BITBLT.L39
             CNOP    0,16
-.L15:
+bAvg32:
             lea     (-$FA,A6),A0
             move.l  (A0)+,D1
             move.w  (A0),D0
@@ -2096,10 +2123,10 @@ bAvg:
             movea.l A4,A0
 .L13:
             dbra    D2,.L14
-            lea     .L15,A1
+            lea     bAvg32,A1
             bra.w   BITBLT.L39
             dc.w    0
-.L20:
+bAvg16:
             lea     (-$FA,A6),A0
             move.l  (A0)+,D1
             move.w  (A0),D0
@@ -2186,7 +2213,7 @@ bAvg:
             movea.l A4,A0
 .L18:
             dbra    D2,.L19
-            lea     .L20,A1
+            lea     bAvg16,A1
             bra.w   BITBLT.L39
             CNOP    0,16
 bHilite:
@@ -2265,6 +2292,7 @@ hiliteMask:
             bpl.b   .L2
             addq.w  #4,A5
             rts
+bHilite32:
             moveq   #-1,D0
             lsr.l   #8,D0
             move.w  D2,D3
@@ -2384,6 +2412,7 @@ bTransparent:
             beq.b   .L2
             bra.w   BITBLT.L34
             CNOP    0,16
+bTransparent32:
             move.l  (-$A4,A6),D3
             movea.l A4,A0
             adda.w  D6,A0
@@ -2406,6 +2435,7 @@ bTransparent:
             dbra    D2,.L11
             bra.w   BITBLT.L39
             CNOP    0,16
+bTransparent16:
             move.l  (-$A4,A6),D3
             movea.l A4,A0
             adda.w  D6,A0

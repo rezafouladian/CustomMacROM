@@ -142,18 +142,29 @@ GetSeek:
             adda.l  (0,A0,D1.w*4),A0
             move.l  A0,(-$1C,A6)
             jmp     (A1)
-GSRUNTBL:
-            dc.w    0,$03AC,0,$043C,0,$04FC,0,$059C
-            dc.w    0,$07DC,0,$091C
-GSEXPTBL:
-            dc.w    0,$02D4,0,$02E4,0,$0324,0,$0344
-            dc.w    0,$0364,0,$0384
+gsRunTbl:
+            dc.l    RUN1-gsRunTbl
+            dc.l    RUN2-gsRunTbl
+            dc.l    RUN4-gsRunTbl
+            dc.l    RUN8-gsRunTbl
+            dc.l    RUN16-gsRunTbl
+            dc.l    RUN32-gsRunTbl
+gsExpTbl:
+            dc.l    SINGLE-gsExpTbl
+            dc.l    DOUBLE-gsExpTbl
+            dc.l    QUAD-gsExpTbl
+            dc.l    EIGHT-gsExpTbl
+            dc.l    SIXTEEN-gsExpTbl
+            dc.l    THRTWO-gsExpTbl
 gsSeekTbl:
             dc.l    SEEKOK-gsSeekTbl
             dc.l    RECTMASK-gsSeekTbl
             dc.l    A-gsSeekTbl
             dc.l    AX-gsSeekTbl
-            dc.w    0,$01EC,0,$01EC,0,$010C,0,$010C
+            dc.l    ABC-gsSeekTbl
+            dc.l    ABC-gsSeekTbl
+            dc.l    AB-gsSeekTbl
+            dc.l    AB-gsSeekTbl
 SEEKOK:
             move.w  #$7FFF,D2
             rts
@@ -239,12 +250,13 @@ AX:
             moveq   #1,D2
             rts
             CNOP    0,16
+AB:
             move.w  (-4,A6),D0
             lea     (-$3C,A6),A1
-            bsr.b   .L90
+            bsr.b   SeekAny
             move.w  D2,-(SP)
             lea     (-$54,A6),A1
-            bsr.b   .L90
+            bsr.b   SeekAny
             move.w  (SP)+,D1
             cmp.w   D2,D1
             bgt.b   .L91
@@ -255,7 +267,7 @@ AX:
             move.w  (-$30,A6),D1
             movea.l (-8,A6),A0
             move.l  (-$14,A6),D0
-            bne.b   .L92
+            bne.b   SeekAny.L92
 .L94:
             move.l  (-$20,A6),D0
             bne.b   .L93
@@ -278,7 +290,7 @@ AX:
             movem.l (SP)+,D5/A6
             moveq   #1,D2
             rts
-.L90:
+SeekAny:
             cmp.w   ($10,A1),D0
             bge.w   SEEKDOWN
             cmp.w   ($E,A1),D0
@@ -325,20 +337,21 @@ AX:
             moveq   #1,D2
             rts
             CNOP    0,16
+ABC:
             move.w  (-4,A6),D0
             lea     (-$3C,A6),A1
-            bsr.w   .L90
+            bsr.w   SeekAny
             move.w  D2,-(SP)
             lea     (-$54,A6),A1
-            bsr.w   .L90
+            bsr.w   SeekAny
             move.w  D2,-(SP)
             lea     (-$6C,A6),A1
-            bsr.w   .L90
+            bsr.w   SeekAny
             move.w  (SP)+,D1
             cmp.w   D2,D1
-            bgt.b   .L95
+            bgt.b   .min1
             move.w  D1,D2
-.L95:
+.min1:
             move.w  (SP)+,D1
             cmp.w   D2,D1
             bgt.b   .L96
@@ -409,9 +422,11 @@ AX:
             movem.l (SP)+,D2-D5/A4-A6
             moveq   #1,D2
             rts
+SINGLE:
             move.l  D0,(A0)+
             RTS5
-            ds.b    12
+            CNOP    0,16
+DOUBLE:
             move.l  A5,-(SP)
             lea     TABLE2,A5
             clr.w   D2
@@ -434,7 +449,8 @@ AX:
             move.l  D4,(A0)+
             movea.l (SP)+,A5
             RTS5
-            ds.b    10
+            CNOP    0,16
+QUAD:
             moveq   #3,D3
 .L100:
             rol.l   #8,D0
@@ -442,19 +458,21 @@ AX:
             move.l  (TABLE4.w,PC,D2.w*4),(A0)+
             dbra    D3,.L100
             RTS5
-            ds.b    14
+            CNOP    0,16
+EIGHT:
             moveq   #3,D3
 .L101:
             rol.l   #8,D0
             move.b  D0,D2
             lsr.w   #4,D2
-            move.l  (.L79.w,PC,D2.w*4),(A0)+
+            move.l  (TABLE8.w,PC,D2.w*4),(A0)+
             moveq   #$F,D2
             and.w   D0,D2
-            move.l  (.L79.w,PC,D2.w*4),(A0)+
+            move.l  (TABLE8.w,PC,D2.w*4),(A0)+
             dbra    D3,.L101
             RTS5
-            dc.w    0
+            CNOP    0,16
+SIXTEEN:
             moveq   #$F,D3
 .L102:
             add.l   D0,D0
@@ -464,7 +482,8 @@ AX:
             move.l  D2,(A0)+
             dbra    D3,.L102
             RTS5
-            ds.b    14
+            CNOP    0,16
+THRTWO:
             moveq   #$1F,D3
 .L103:
             add.l   D0,D0
@@ -472,7 +491,8 @@ AX:
             move.l  D2,(A0)+
             dbra    D3,.L103
             RTS5
-            dc.w    0
+            CNOP    0,16
+RUN1:
             movea.l (-8,A6),A0
             movem.l D1/D3-D6,-(SP)
             movea.l (-$C,A6),A2
@@ -544,6 +564,7 @@ AX:
             movem.l (SP)+,D1/D3-D6
             rts
             CNOP    0,16
+RUN2:
             dc.w    $206E,$FFF8
             movem.l D1-D7/A3-A5,-(SP)
             movea.l (-$C,A6),A2
@@ -631,6 +652,7 @@ AX:
             movem.l (SP)+,D1-D7/A3-A5
             rts
             CNOP    0,16
+RUN4:
             dc.w    $206E,$FFF8
             movem.l D1-D7/A3-A4,-(SP)
             movea.l (-$C,A6),A2
@@ -708,11 +730,15 @@ AX:
             move.l  D1,(A2)
             movem.l (SP)+,D1-D7/A3-A4
             rts
-            dc.w    0,$4A6E,$FF88,$6B00,$009A,$206E,$FFF8
+            CNOP    0,16
+RUN8:
+            tst.w   (-$78,A6)
+            bmi.w   BackWards8
+            movea.l (-8,A6),A0
             movem.l D1-D6/A4,-(SP)
             movea.l (-$C,A6),A2
             move.w  (-$10,A6),D5
-            lea     .L79,A4
+            lea     TABLE8,A4
             lsr.w   #1,D5
             moveq   #-1,D1
             moveq   #2,D4
@@ -720,44 +746,44 @@ AX:
             moveq   #0,D6
             move.l  #$10000,D2
             move.b  (A0)+,D0
-.L56:
+.nxtRun:
             move.l  D2,D3
             tst.b   D0
-            beq.b   .L63
-.L57:
+            beq.b   .cntSkip
+.chkBlt:
             cmp.b   D1,D0
-            beq.b   .L65
+            beq.b   .cntBlit
             movea.l A2,A1
             addq.l  #4,A2
-            bra.b   .L59
-.L58:
+            bra.b   .cntMask
+.mask1:
             move.b  (A0)+,D0
             beq.b   .L60
             cmp.b   D1,D0
             beq.b   .L60
             add.l   D4,D3
-.L59:
+.cntMask:
             move.b  D0,D6
             lsr.w   #4,D6
             move.l  (0,A4,D6.w*4),(A2)+
             moveq   #$F,D6
             and.w   D0,D6
             move.l  (0,A4,D6.w*4),(A2)+
-            dbra    D5,.L58
+            dbra    D5,.mask1
             bset    #$1E,D3
             move.l  D3,(A1)
             bra.b   .L66
 .L60:
             bset    #$1E,D3
             move.l  D3,(A1)
-            bra.b   .L56
+            bra.b   .nxtRun
 .L61:
             move.l  D3,(A2)+
-            bra.b   .L56
+            bra.b   .nxtRun
 .L62:
             move.b  (A0)+,D0
-            bne.b   .L57
-.L63:
+            bne.b   .chkBlt
+.cntSkip:
             addq.w  #8,D3
             dbra    D5,.L62
             bra.b   .L66
@@ -766,7 +792,7 @@ AX:
             cmp.b   D1,D0
             bne.b   .L61
             add.l   D4,D3
-.L65:
+.cntBlit:
             dbra    D5,.L64
             move.l  D3,(A2)+
 .L66:
@@ -774,11 +800,12 @@ AX:
             movem.l (SP)+,D1-D6/A4
             rts
             CNOP    0,16
+BackWards8:
             dc.w    $206E,$FFF8
             movem.l D1-D6/A4,-(SP)
             movea.l (-$C,A6),A2
             move.w  (-$10,A6),D5
-            lea     .L79,A4
+            lea     TABLE8,A4
             moveq   #-1,D1
             moveq   #2,D4
             swap    D4
@@ -850,13 +877,7 @@ AX:
             move.l  D1,(A2)
             movem.l (SP)+,D1-D6/A4
             rts
-.L79:
-            ds.b    7
-            dc.b    $FF,$00,$00,$FF,$00,$00,$00,$FF,$FF,$00,$FF,$00,$00,$00,$FF,$00
-            dc.b    $FF,$00,$FF,$FF,$00,$00,$FF,$FF,$FF,$FF,$00,$00,$00,$FF,$00,$00
-            dc.b    $FF,$FF,$00,$FF,$00,$FF,$00,$FF,$FF,$FF,$FF,$00,$00,$FF,$FF,$00
-            dc.b    $FF,$FF,$FF,$FF,$00,$FF,$FF,$FF,$FF
-.L104:
+Forwards16:
             movea.l (-8,A6),A0
             movem.l D3-D5,-(SP)
             movea.l (-$C,A6),A2
@@ -954,13 +975,13 @@ endRun16:
             rts
             CNOP    0,16
 RUN16:
-            lea     AX.L104(PC),A0
+            lea     Forwards16(PC),A0
             move.l  A0,(-$18,A6)
             tst.w   (-$78,A6)
-            bpl.w   AX.L104
-            lea     .L1,A0
+            bpl.w   Forwards16
+            lea     BackWards16,A0
             move.l  A0,(-$18,A6)
-.L1:
+BackWards16:
             movea.l (-8,A6),A0
             movem.l D3-D5,-(SP)
             movea.l (-$C,A6),A2

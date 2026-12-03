@@ -2,7 +2,7 @@
 
             EXPORT  EnableExtCache,HWPRIV,MEMORYDISPATCH
 
-            IMPORT  FLUSHDCACHEPATCH,FLUSHICACHEPATCH,GETREALPROC,HWPrivPatch,NEWLOCKMEMORY,NEWLOCKMEMORYCONTIGUOUS
+            IMPORT  FLUSHDCACHEPATCH,FLUSHICACHEPATCH,GETREALPROC,HWPrivPatch,NEWLOCKMEMORY,NEWLOCKMEMORYCONTIGUOUS,EDISKPROTECT,FlushCRange,WAITFORSCSIDEVS
             IMPORT  NEWUNLOCKMEMORY,SWAPDCACHEPATCH,UNWRITEPROTECTPROC,WRITEPROTECTPROC
 
             SECTION "HwPriv",CODE,ALIGN[16]
@@ -15,7 +15,11 @@ HWPRIVPROC:
             dc.w    EnableExtCache-HWPRIVPROC
             dc.w    sub_408054F4-HWPRIVPROC
             dc.w    sub_408054F4.L2-HWPRIVPROC
-            dc.w    0,$0034,$0056,$02C4,0
+            dc.w    0                               ; 7: unused
+            dc.w    HWPRIV.EDiskProt-HWPRIVPROC     ; 8: EDiskProtect
+            dc.w    HWPRIV.FlushCRange-HWPRIVPROC   ; 9: FlushCacheRange
+            dc.w    WAITFORSCSIDEVSNUB-HWPRIVPROC   ; 10: WaitForSCSIDevs
+            dc.w    0
 HWPRIV:
             cmpi.w  #$A,D0
             bhi.b   .L1
@@ -26,12 +30,12 @@ HWPRIV:
             rts
 .L2:
             bra.l   HWPrivPatch
-            dc.w    $60FF,$0008,$1A8A
-            ds.b    18
+.EDiskProt:
+            bra.l   EDISKPROTECT
 .L3:
             bra.l   FLUSHICACHEPATCH
-            ds.b    4
-            dc.w    $60FF,$0008,$1C26
+.FlushCRange:
+            bra.l   FlushCRange
 .L4:
             bra.l   SWAPDCACHEPATCH
 .L5:

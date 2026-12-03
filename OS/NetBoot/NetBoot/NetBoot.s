@@ -2,9 +2,10 @@
 
             EXPORT  RsrcEntryDRVR_49
 
-            IMPORT  BaseOfROM,DOCLOSE,DOOPEN,DOREAD,myGrowZone,RsrcEntryPACK_5
+            IMPORT  BaseOfROM,DOCLOSE,DOOPEN,DOREAD,myGrowZone,RsrcEntryPACK_5,netBOOT_End
 
             SECTION "NetBoot",CODE,ALIGN[16]
+RsrcBase:
 
 RsrcEntryDRVR_49:
             dc.b    $18,$00,$00,$00,$00,$00,$00,$00 ; Resource 'DRVR' 49 ".netBOOT" (1988 bytes) - Combo mask
@@ -14,8 +15,8 @@ RsrcEntryDRVR_49:
             dc.w    49                              ; ID
             dc.b    $58                             ; Attributes
             dc.b    8,'.netBOOT'                    ; Name
-            ds.b    4
-            dc.l    $C0A00000,$000007D0,$000001DC   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(netBOOT_End-netBOOT+27)&-16,$000001AC   ; Block header
 netBOOT:
             dc.w    $4500                           ; drvrFlags
             dc.w    0                               ; drvrDelay

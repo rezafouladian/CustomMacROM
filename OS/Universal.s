@@ -1153,10 +1153,13 @@ CheckMoreBases:
 .L20:
             movea.l A2,A6
             bra.w   CheckFeatures
-            ds.b    5
-            dc.b    $A0,$3D,$EC,$40,$00,$3D,$EC
+; GotBusError's address in each form it can be seen at, searched backwards
+; from GotBusError (up to the zero long) by JumpIntoROM to set VBR
+            dc.l    0
+            dc.l    GotBusError-BaseOfROM+$A00000
+            dc.l    GotBusError-BaseOfROM+$40000000
             dc.l    GotBusError
-            dc.w    0,$3DEC
+            dc.l    GotBusError-BaseOfROM           ; ROM overlay at 0
 GotBusError:
             btst    #$1B,D7
             movea.l A5,SP

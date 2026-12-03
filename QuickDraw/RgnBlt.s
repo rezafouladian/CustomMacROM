@@ -469,23 +469,38 @@ RgnBlt:
             move.w  D0,(-4,A6)
             movea.l (-$218,A6),A2
             jmp     (A2)
-RARITH16TAB:
-            dc.w    0,$1134,0,$0944,0,$07E4,0,$0C14
-            dc.w    0,$1484,0,$0D84,0,$0AA4,0,$0EC4
-            dc.w    0,$1014
+rArith16Tab:
+            dc.l    rAvg16-rArith16Tab
+            dc.l    rAddPin16-rArith16Tab
+            dc.l    rAddOver16-rArith16Tab
+            dc.l    rSubPin16-rArith16Tab
+            dc.l    rTransparent16-rArith16Tab
+            dc.l    rMax16-rArith16Tab
+            dc.l    rSubOver16-rArith16Tab
+            dc.l    rMin16-rArith16Tab
+            dc.l    rAvg16Half-rArith16Tab
 RARITH32TAB:
-            dc.w    0,$1076,0,$08A0,0,$0770,0,$0B70
-            dc.w    0,$1430,0,$0D10,0,$0A30,0,$0E50
-            dc.w    0,$0FA0
+            dc.l    rAvg32-RARITH32TAB
+            dc.l    rAddPin32-RARITH32TAB
+            dc.l    rAddOver32-RARITH32TAB
+            dc.l    rSubPin32-RARITH32TAB
+            dc.l    rTransparent32-RARITH32TAB
+            dc.l    rMax32-RARITH32TAB
+            dc.l    rSubOver32-RARITH32TAB
+            dc.l    rMin32-RARITH32TAB
+            dc.l    rAvg32Half-RARITH32TAB
 RHILITETAB:
-            dc.w    0,$11EC,0,$11EC,0,$11EC,0,$11EC
-            dc.w    0,$12CC
+            dc.l    rHilite-RHILITETAB
+            dc.l    rHilite-RHILITETAB
+            dc.l    rHilite-RHILITETAB
+            dc.l    rHilite-RHILITETAB
+            dc.l    rHilite32-RHILITETAB
             ds.b    8
 rMASK0:
             tst.l   D7
-            bne.b   .L3
+            bne.b   .slow
             tst.w   D3
-            bmi.b   .L3
+            bmi.b   .slow
             neg.l   D6
             move.w  D6,D4
             andi.w  #7,D4
@@ -501,7 +516,7 @@ rMASK0:
             sub.w   D6,D3
             lea     nxtScan0.L5,A2
             bra.b   .L1
-.L3:
+.slow:
             lea     nxtScan0.L1,A2
             bra.b   .L1
 nxtScan0:
@@ -594,7 +609,7 @@ nxtScan0:
             move.l  D4,D5
             dbra    D2,.L12
             bra.b   .L11
-            ds.b    6
+            CNOP    0,16
 .L13:
             adda.l  D2,A5
             adda.l  (-$1BC,A6),A3
@@ -651,7 +666,7 @@ nxtScan0:
             move.l  (A0)+,(A2)+
             dbra    D3,.L18
             bra.b   .L16
-            ds.b    10
+            CNOP    0,16
 .L7:
             adda.l  (-$7C,A6),A5
             adda.l  (-$1BC,A6),A3
@@ -689,7 +704,7 @@ rMASK1:
             adda.w  D3,A2
             dbra    D2,.L3
             bra.b   .L1
-            ds.b    10
+            CNOP    0,16
 .L4:
             adda.l  (-$7C,A6),A5
             adda.l  (-$1BC,A6),A3
@@ -727,7 +742,7 @@ rMASK2:
             adda.w  D3,A2
             dbra    D2,.L3
             bra.b   .L1
-            ds.b    10
+            CNOP    0,16
 .L4:
             adda.l  (-$7C,A6),A5
             adda.l  (-$1BC,A6),A3
@@ -767,7 +782,7 @@ rMASK3:
             adda.w  D3,A2
             dbra    D2,.L3
             bra.b   .L1
-            ds.b    6
+            CNOP    0,16
 rcMask0:
             swap    D0
             move.w  D1,D0
@@ -828,7 +843,7 @@ rcMask0:
             adda.w  A4,A2
             dbra    D2,.L5
             bra.b   .L3
-            ds.b    10
+            CNOP    0,16
 .L6:
             adda.l  (-$7C,A6),A5
             adda.l  (-$1BC,A6),A3
@@ -874,7 +889,7 @@ rcMask1:
             adda.w  D3,A2
             dbra    D2,.L3
             bra.b   .L1
-            ds.b    10
+            CNOP    0,16
 .L4:
             adda.l  (-$7C,A6),A5
             adda.l  (-$1BC,A6),A3
@@ -920,7 +935,7 @@ rcMask3:
             adda.w  D3,A2
             dbra    D2,.L3
             bra.b   .L1
-            ds.b    10
+            CNOP    0,16
 .L4:
             addq.w  #1,D7
             andi.w  #$F,D7
@@ -956,7 +971,7 @@ rMASK8:
             and.w   D3,D4
             neg.w   D4
             lsr.w   #4,D3
-            jmp     ($4082B13E.w,PC,D4.w*2)
+            jmp     ((sub_4082B120+$1E).w,PC,D4.w*2)
 sub_4082B120:
             move.l  D6,(A2)+
             move.l  D6,(A2)+
@@ -976,7 +991,7 @@ sub_4082B120:
             move.l  D6,(A2)+
             dbra    D3,sub_4082B120
             bra.b   rMASK8.L1
-            ds.b    10
+            CNOP    0,16
 .L1:
             addq.w  #1,D7
             andi.w  #$F,D7
@@ -1022,7 +1037,7 @@ rMASK9:
             move.l  D5,D6
             not.l   D6
             bra.b   .L1
-            ds.b    14
+            CNOP    0,16
 .L5:
             addq.w  #1,D7
             andi.w  #$F,D7
@@ -1054,7 +1069,7 @@ rMASK10:
             and.w   D3,D4
             neg.w   D4
             lsr.w   #4,D3
-            jmp     ($4082B226.w,PC,D4.w*2)
+            jmp     ((sub_4082B208+$1E).w,PC,D4.w*2)
 sub_4082B208:
             eor.l   D6,(A2)+
             eor.l   D6,(A2)+
@@ -1254,6 +1269,7 @@ rAddOver:
             dbra    D2,.L1
             bra.w   RgnBlt.L38
             CNOP    0,16
+rAddOver32:
             movea.l A3,A0
             movea.l (-$C,A6),A1
             move.l  #$7F7F7F,D0
@@ -1284,6 +1300,7 @@ rAddOver:
             dbra    D2,.L6
             bra.b   .L7
             CNOP    0,16
+rAddOver16:
             movea.l A3,A0
             movea.l (-$C,A6),A1
             move.w  #$3DEF,D0
@@ -1338,7 +1355,7 @@ sub_4082B4A8:
             addq.w  #2,D6
             and.w   (-$8C,A6),D6
             dbra    D2,sub_4082B4A8
-            bra.b   rAddOver.L3
+            bra.b   rAddOver16.L3
             dc.w    0
 rAddPin:
             movea.l (-$108,A6),A0
@@ -1370,7 +1387,8 @@ rAddPin:
             add.l   D3,D4
             dbra    D2,.L1
             bra.w   RgnBlt.L38
-            ds.b    12
+            CNOP    0,16
+rAddPin32:
             lea     .L9,A0
             move.l  A0,(-$218,A6)
             moveq   #0,D3
@@ -1428,7 +1446,8 @@ rAddPin:
             adda.w  A4,A5
             dbra    D2,.L16
             bra.b   .L17
-            ds.b    10
+            CNOP    0,16
+rAddPin16:
             lea     .L10,A0
             move.l  A0,(-$218,A6)
             moveq   #0,D3
@@ -1514,8 +1533,8 @@ sub_4082B644:
             addq.w  #2,D6
             and.w   D4,D6
             dbra    D2,sub_4082B644
-            bra.w   rAddPin.L6
-            ds.b    6
+            bra.w   rAddPin16.L6
+            CNOP    0,16
 rSubOver:
             movea.l (-$108,A6),A0
             move.w  (-$8C,A6),D1
@@ -1544,7 +1563,8 @@ rSubOver:
             add.l   D3,D4
             dbra    D2,.L1
             bra.w   RgnBlt.L38
-            ds.b    4
+            CNOP    0,16
+rSubOver32:
             movea.l A3,A0
             movea.l (-$C,A6),A1
             movea.l D1,A2
@@ -1577,6 +1597,7 @@ rSubOver:
             and.w   (-$8C,A6),D6
             dbra    D2,.L6
             bra.b   .L7
+rSubOver16:
             movea.l A3,A0
             movea.l (-$C,A6),A1
             movea.l D1,A2
@@ -1634,8 +1655,8 @@ sub_4082B76E:
             addq.w  #2,D6
             and.w   (-$8C,A6),D6
             dbra    D2,sub_4082B76E
-            bra.b   rSubOver.L3
-            ds.b    12
+            bra.b   rSubOver16.L3
+            CNOP    0,16
 rSubPin:
             movea.l (-$108,A6),A0
 .L1:
@@ -1666,7 +1687,8 @@ rSubPin:
             add.l   D3,D4
             dbra    D2,.L1
             bra.w   RgnBlt.L38
-            ds.b    12
+            CNOP    0,16
+rSubPin32:
             lea     .L9,A0
             move.l  A0,(-$218,A6)
             moveq   #0,D3
@@ -1724,7 +1746,8 @@ rSubPin:
             adda.w  A4,A5
             dbra    D2,.L16
             bra.b   .L17
-            ds.b    10
+            CNOP    0,16
+rSubPin16:
             lea     .L10,A0
             move.l  A0,(-$218,A6)
             moveq   #0,D3
@@ -1812,7 +1835,7 @@ sub_4082B91A:
             addq.w  #2,D6
             and.w   D4,D6
             dbra    D2,sub_4082B91A
-            bra.w   rSubPin.L6
+            bra.w   rSubPin16.L6
 rMax:
             movea.l (-$108,A6),A0
             move.w  (-$8C,A6),D1
@@ -1852,7 +1875,8 @@ rMax:
             add.l   D3,D4
             dbra    D2,.L1
             bra.w   RgnBlt.L38
-            ds.b    4
+            CNOP    0,16
+rMax32:
             movea.l A3,A0
             movea.l (-$C,A6),A1
 .L13:
@@ -1888,7 +1912,8 @@ rMax:
             adda.w  A4,A5
             dbra    D2,.L12
             bra.b   .L13
-            ds.b    12
+            CNOP    0,16
+rMax16:
             dc.w    $204B,$226E,$FFF4
 .L6:
             move.l  (A1)+,D2
@@ -1959,7 +1984,7 @@ sub_4082BA5A:
             addq.w  #2,D6
             and.w   D4,D6
             dbra    D2,sub_4082BA5A
-            bra.w   rMax.L6
+            bra.w   rMax16.L6
 rMin:
             movea.l (-$108,A6),A0
             move.w  (-$8C,A6),D1
@@ -1999,7 +2024,8 @@ rMin:
             add.l   D3,D4
             dbra    D2,.L1
             bra.w   RgnBlt.L38
-            ds.b    4
+            CNOP    0,16
+rMin32:
             movea.l A3,A0
             movea.l (-$C,A6),A1
 .L13:
@@ -2035,7 +2061,8 @@ rMin:
             adda.w  A4,A5
             dbra    D2,.L12
             bra.b   .L13
-            ds.b    12
+            CNOP    0,16
+rMin16:
             dc.w    $204B,$226E,$FFF4
 .L6:
             move.l  (A1)+,D2
@@ -2106,7 +2133,7 @@ sub_4082BB9A:
             addq.w  #2,D6
             and.w   D4,D6
             dbra    D2,sub_4082BB9A
-            bra.w   rMin.L6
+            bra.w   rMin16.L6
 rAvg:
             movea.l D3,A0
 .L1:
@@ -2143,7 +2170,8 @@ rAvg:
             dbra    D2,.L1
             move.l  A0,D3
             bra.w   RgnBlt.L38
-            ds.b    4
+            CNOP    0,16
+rAvg32Half:
             movea.l A3,A0
             movea.l (-$C,A6),A1
             move.l  #$7F7F7F,D0
@@ -2173,7 +2201,8 @@ rAvg:
             adda.w  A4,A5
             dbra    D2,.L7
             bra.b   .L8
-            ds.b    10
+            CNOP    0,16
+rAvg16Half:
             movea.l A3,A0
             movea.l (-$C,A6),A1
             move.w  #$3DEF,D0
@@ -2228,11 +2257,12 @@ sub_4082BCD2:
             addq.w  #2,D6
             and.w   D4,D6
             dbra    D2,sub_4082BCD2
-            bra.b   rAvg.L4
-            ds.b    10
+            bra.b   rAvg16Half.L4
+            CNOP    0,16
 .L1:
             move.w  (SP)+,D1
             bra.w   RgnBlt.L42
+rAvg32:
             movea.l A3,A0
             movea.l (-$C,A6),A1
             move.w  D1,-(SP)
@@ -2244,7 +2274,7 @@ sub_4082BCD2:
             movea.l D4,A2
 .L2:
             move.l  (A1)+,D2
-            bmi.b   .L1
+            bmi.b   sub_4082BCD2.L1
             adda.w  D2,A5
             add.w   D2,D6
             and.w   (-$8C,A6),D6
@@ -2305,7 +2335,8 @@ sub_4082BCD2:
             adda.w  A4,A5
             dbra    D2,.L3
             bra.b   .L2
-            ds.b    6
+            CNOP    0,16
+rAvg16:
             movea.l A3,A0
             movea.l (-$C,A6),A1
             move.w  D1,-(SP)
@@ -2317,7 +2348,7 @@ sub_4082BCD2:
             movea.l D4,A2
 .L6:
             move.l  (A1)+,D2
-            bmi.w   .L1
+            bmi.w   sub_4082BCD2.L1
             adda.w  D2,A5
             add.w   D2,D6
             and.w   (-$8C,A6),D6
@@ -2421,8 +2452,8 @@ sub_4082BE6E:
             addq.w  #2,D6
             and.w   (-$8C,A6),D6
             dbra    D2,sub_4082BE6E
-            bra.w   sub_4082BCD2.L6
-            ds.b    6
+            bra.w   rAvg16.L6
+            CNOP    0,16
 rHilite:
             lea     .L2,A0
             move.l  A0,(-$218,A6)
@@ -2525,7 +2556,8 @@ rHilite:
             move.l  D4,(A2)+
             dbra    D2,.L11
             bra.w   .L3
-            ds.b    8
+            CNOP    0,16
+rHilite32:
             lea     .L18,A0
             move.l  A0,(-$218,A6)
             moveq   #-1,D3
@@ -2626,7 +2658,7 @@ rslowHilite:
             add.l   A0,D4
             dbra    D2,.L5
             bra.b   .L3
-            ds.b    6
+            CNOP    0,16
 rTransparent:
             move.w  (-$8C,A6),D1
             movea.w (-$286,A6),A0
@@ -2655,7 +2687,8 @@ rTransparent:
             sub.w   A0,D2
             bge.b   .L1
             bra.w   RgnBlt.L38
-            ds.b    10
+            CNOP    0,16
+rTransparent32:
             movea.l A3,A0
             movea.l (-$C,A6),A1
 .L6:
@@ -2676,7 +2709,8 @@ rTransparent:
             adda.w  A4,A5
             dbra    D2,.L5
             bra.b   .L6
-            ds.b    6
+            CNOP    0,16
+rTransparent16:
             movea.l A3,A0
             movea.l (-$C,A6),A1
 .L11:

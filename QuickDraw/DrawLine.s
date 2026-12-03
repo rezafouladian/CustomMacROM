@@ -549,13 +549,31 @@ HVSETUP:
             andi.w  #$1F,D0
             rts
 STEEPBLITTAB:
-            dc.w    0,$00F8,0,$0138,0,$0178,0,$01B8
-            dc.w    0,$01F8,0,$0238,0,$0278,0,$02B8
-            dc.w    0,$02F8,0,$0338,0,$0378,0,$03B8
+            dc.l    FASTSLANT.t_4082A110-STEEPBLITTAB
+            dc.l    FASTSLANT.t_4082A150-STEEPBLITTAB
+            dc.l    FASTSLANT.t_4082A190-STEEPBLITTAB
+            dc.l    FASTSLANT.t_4082A1D0-STEEPBLITTAB
+            dc.l    FASTSLANT.t_4082A210-STEEPBLITTAB
+            dc.l    FASTSLANT.t_4082A250-STEEPBLITTAB
+            dc.l    FASTSLANT.t_4082A290-STEEPBLITTAB
+            dc.l    FASTSLANT.t_4082A2D0-STEEPBLITTAB
+            dc.l    FASTSLANT.t_4082A310-STEEPBLITTAB
+            dc.l    FASTSLANT.t_4082A350-STEEPBLITTAB
+            dc.l    FASTSLANT.t_4082A390-STEEPBLITTAB
+            dc.l    FASTSLANT.t_4082A3D0-STEEPBLITTAB
 SHALLOWBLITTAB:
-            dc.w    0,$0478,0,$04C8,0,$0528,0,$0528
-            dc.w    0,$0528,$FFFF,$FE1E,0,$0588,0,$05D8
-            dc.w    0,$0638,0,$0638,0,$0638,$FFFF,$FE1E
+            dc.l    FASTSLANT.t_4082A4C0-SHALLOWBLITTAB
+            dc.l    FASTSLANT.t_4082A510-SHALLOWBLITTAB
+            dc.l    FASTSLANT.t_4082A570-SHALLOWBLITTAB
+            dc.l    FASTSLANT.t_4082A570-SHALLOWBLITTAB
+            dc.l    FASTSLANT.t_4082A570-SHALLOWBLITTAB
+            dc.l    DrawLine.L31-SHALLOWBLITTAB
+            dc.l    FASTSLANT.t_4082A5D0-SHALLOWBLITTAB
+            dc.l    FASTSLANT.t_4082A620-SHALLOWBLITTAB
+            dc.l    FASTSLANT.t_4082A680-SHALLOWBLITTAB
+            dc.l    FASTSLANT.t_4082A680-SHALLOWBLITTAB
+            dc.l    FASTSLANT.t_4082A680-SHALLOWBLITTAB
+            dc.l    DrawLine.L31-SHALLOWBLITTAB
             ds.b    8
 FASTSLANT:
             movea.l (-$F4,A6),A4
@@ -611,7 +629,8 @@ FASTSLANT:
             moveq   #-1,D1
             adda.l  ($18,A0,D3.w*4),A0
             jmp     (A0)
-            ds.b    6
+            CNOP    0,16
+.t_4082A110:
             tst.l   D7
             bmi.b   .L17
 .L18:
@@ -630,6 +649,7 @@ FASTSLANT:
             dbra    D6,.L17
             bra.w   DrawLine.L31
             CNOP    0,16
+.t_4082A150:
             tst.l   D7
             bmi.b   .L19
 .L20:
@@ -654,6 +674,7 @@ FASTSLANT:
             dbra    D6,.L19
             bra.w   DrawLine.L31
             CNOP    0,16
+.t_4082A190:
             tst.l   D7
             bmi.b   .L21
 .L22:
@@ -678,6 +699,7 @@ FASTSLANT:
             dbra    D6,.L21
             bra.w   DrawLine.L31
             CNOP    0,16
+.t_4082A1D0:
             lsr.l   #3,D4
             tst.l   D7
             bmi.b   .L23
@@ -697,6 +719,7 @@ FASTSLANT:
             dbra    D6,.L23
             bra.w   DrawLine.L31
             CNOP    0,16
+.t_4082A210:
             lsr.l   #4,D4
             tst.l   D7
             bmi.b   .L25
@@ -716,6 +739,7 @@ FASTSLANT:
             dbra    D6,.L25
             bra.w   DrawLine.L31
             CNOP    0,16
+.t_4082A250:
             lsr.l   #5,D4
             tst.l   D7
             bmi.b   .L27
@@ -733,6 +757,7 @@ FASTSLANT:
             dbra    D6,.L27
             bra.w   DrawLine.L31
             CNOP    0,16
+.t_4082A290:
             tst.l   D7
             bmi.b   .L28
 .L29:
@@ -751,6 +776,7 @@ FASTSLANT:
             dbra    D6,.L28
             bra.w   DrawLine.L31
             CNOP    0,16
+.t_4082A2D0:
             tst.l   D7
             bmi.b   .L30
 .L31:
@@ -775,6 +801,7 @@ FASTSLANT:
             dbra    D6,.L30
             bra.w   DrawLine.L31
             CNOP    0,16
+.t_4082A310:
             tst.l   D7
             bmi.b   .L32
 .L33:
@@ -799,6 +826,7 @@ FASTSLANT:
             dbra    D6,.L32
             bra.w   DrawLine.L31
             CNOP    0,16
+.t_4082A350:
             lsr.l   #3,D4
             tst.l   D7
             bmi.b   .L34
@@ -816,6 +844,7 @@ FASTSLANT:
             dbra    D6,.L34
             bra.w   DrawLine.L31
             CNOP    0,16
+.t_4082A390:
             lsr.l   #4,D4
             tst.l   D7
             bmi.b   .L35
@@ -835,6 +864,7 @@ FASTSLANT:
             dbra    D6,.L35
             bra.w   DrawLine.L31
             CNOP    0,16
+.t_4082A3D0:
             lsr.l   #5,D4
             tst.l   D7
             bmi.b   .L37
@@ -926,6 +956,7 @@ FASTSLANT:
 .L12:
             adda.l  ($18,A0,D3.w*4),A0
             jmp     (A0)
+.t_4082A4C0:
             tst.l   D7
             bmi.b   .L14
 .L13:
@@ -954,6 +985,7 @@ FASTSLANT:
             sub.l   D0,D4
             bfins   D1,(A4){D4:D0}
             bra.w   DrawLine.L31
+.t_4082A510:
             tst.l   D7
             bmi.b   .L16
 .L15:
@@ -987,6 +1019,7 @@ FASTSLANT:
             bfins   D1,(A4){D4:D0}
             bra.w   DrawLine.L31
             CNOP    0,16
+.t_4082A570:
             tst.l   D7
             bmi.b   .L39
 .L40:
@@ -1020,6 +1053,7 @@ FASTSLANT:
             bfins   D1,(A4){D4:D0}
             bra.w   DrawLine.L31
             CNOP    0,16
+.t_4082A5D0:
             tst.l   D7
             bmi.b   .L41
 .L42:
@@ -1048,6 +1082,7 @@ FASTSLANT:
             sub.l   D0,D4
             bfchg   (A4){D4:D0}
             bra.w   DrawLine.L31
+.t_4082A620:
             tst.l   D7
             bmi.b   .L43
 .L44:
@@ -1081,6 +1116,7 @@ FASTSLANT:
             bfchg   (A4){D4:D0}
             bra.w   DrawLine.L31
             CNOP    0,16
+.t_4082A680:
             tst.l   D7
             bmi.b   .L45
 .L46:

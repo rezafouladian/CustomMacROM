@@ -1,18 +1,18 @@
-sub_40810CA8:
+Gt1stWDCB:
             movea.l ($372).w,A1
             moveq   #2,D1
             rts
-sub_40810CB0:
+GtNxtWDCB:
             addi.w  #$10,D1
             cmp.w   (A1),D1
             rts
 sub_40810CB8:
-            bsr.b   sub_40810CA8
+            bsr.b   Gt1stWDCB
 .L1:
             cmpa.l  (0,A1,D1.w),A2
             beq.b   sub_40810CC0.L1
 sub_40810CC0:
-            bsr.b   sub_40810CB0
+            bsr.b   GtNxtWDCB
             bcs.b   sub_40810CB8.L1
             move    #0,CCR
 .L1:

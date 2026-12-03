@@ -78,8 +78,15 @@ InternalWait:
 .L1:
             rts
 .L2:
-            dc.w    $07E8,$07F8,$0818,$0828,$0848,$0868,$0888,$08A8
-            ds.b    8
+            dc.w    iGetTimeOut-InternalWait.L2
+            dc.w    iSetTimeOut-InternalWait.L2
+            dc.w    iGetWaitFlags-InternalWait.L2
+            dc.w    iSetWaitFlags-InternalWait.L2
+            dc.w    iDisableDynWait-InternalWait.L2
+            dc.w    iEnableDynWait-InternalWait.L2
+            dc.w    iDisablePermWait-InternalWait.L2
+            dc.w    iEnablePermWait-InternalWait.L2
+            dc.w    0,0,0,0
 EmbarkOnSearch:
             subq.w  #4,SP
             movea.l SP,A0
@@ -253,6 +260,7 @@ CheckMouseEject:
             bsr.w   EjectMe
 .L1:
             rts
+            CNOP    0,16
 GetStartupInfo:
             move.w  #1,($2C,A0)
             clr.l   ($2E,A0)

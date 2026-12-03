@@ -1,20 +1,20 @@
-sub_408108C6:
+Gt1stFCB:
             movea.l ($34E).w,A1
             moveq   #2,D1
             rts
-sub_408108CE:
+GtNxtFCB:
             add.w   FSFCBLen,D1
             cmp.w   (A1),D1
             rts
 Gt1stMatch:
-            bsr.b   sub_408108C6
+            bsr.b   Gt1stFCB
 .L1:
             cmp.l   (0,A1,D1.w),D2
             bne.b   GtNxtMatch
             cmpa.l  ($14,A1,D1.w),A2
             beq.b   GtNxtMatch.L1
 GtNxtMatch:
-            bsr.b   sub_408108CE
+            bsr.b   GtNxtFCB
             bcs.b   Gt1stMatch.L1
             move    #0,CCR
 .L1:
@@ -30,11 +30,11 @@ vFileOpen:
             bsr.w   FSQueue
             st      ($347).w
 .L1:
-            bsr.b   sub_408108C6
+            bsr.b   Gt1stFCB
 .L2:
             tst.l   (0,A1,D1.w)
             beq.b   .L5
-            bsr.b   sub_408108CE
+            bsr.b   GtNxtFCB
             bcs.b   .L2
             moveq   #-$2A,D0
 .L3:

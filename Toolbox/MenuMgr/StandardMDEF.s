@@ -5,6 +5,7 @@
             IMPORT  BaseOfROM,RsrcEntryWDEF_1
 
             SECTION "StandardMDEF",CODE,ALIGN[16]
+RsrcBase:
 
 RsrcEntryMDEF_0:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'MDEF' 0 (3604 bytes) - Combo mask
@@ -14,7 +15,8 @@ RsrcEntryMDEF_0:
             dc.w    0                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            dc.l    $C0A00000,$00000E20,$00000104   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(RsrcMDEF_0_End-RsrcMDEF_0+27)&-16,$00000104   ; Block header
 RsrcMDEF_0:
             bra.b   .L1
             dc.w    0,$4D44,$4546,0,$000C
@@ -1250,5 +1252,6 @@ sub_40878400:
 .L4:
             ds.b    10
             dc.w    $0200,$0700,$0F80,$1FC0,$3FE0,$7FF0
+RsrcMDEF_0_End:
 
             EVEN

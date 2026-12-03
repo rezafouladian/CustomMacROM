@@ -5,6 +5,7 @@
             IMPORT  BaseOfROM,RsrcEntrywctb_0
 
             SECTION "CQDRsrc",CODE,ALIGN[16]
+RsrcBase:
 
 RsrcEntrymitq_0:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'mitq' 0 (20 bytes) - Combo mask
@@ -14,9 +15,11 @@ RsrcEntrymitq_0:
             dc.w    0                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            dc.l    $C0A00000,$00000020,$0000015C   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(Rsrcmitq_0_End-Rsrcmitq_0+27)&-16,$0000014C   ; Block header
 Rsrcmitq_0:
             dc.l    $000012A0,$00002200,$00003C00,$00000000
+Rsrcmitq_0_End:
             CNOP    0,16
 RsrcEntrygama_0:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'gama' 0 "StdGamma" (276 bytes) - Combo mask
@@ -26,7 +29,8 @@ RsrcEntrygama_0:
             dc.w    0                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    8,'StdGamma'                    ; Name
-            dc.l    $C0A00000,$00000120,$00000154   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(Rsrcgama_0_End-Rsrcgama_0+27)&-16,$00000144   ; Block header
 Rsrcgama_0:
             dc.w    $0000,$0000,$0000,$0001,$0100,$0008,$0005,$090B
             dc.w    $0E10,$1315,$1719,$1B1D,$1E20,$2224,$2527,$282A
@@ -45,6 +49,7 @@ Rsrcgama_0:
             dc.w    $E0E1,$E1E2,$E3E4,$E4E5,$E6E7,$E7E8,$E9E9,$EAEB
             dc.w    $ECEC,$EDEE,$EEEF,$F0F1,$F1F2,$F3F3,$F4F5,$F5F6
             dc.w    $F7F8,$F8F9,$FAFA,$FBFC,$FCFD,$FEFF,$0000,$0000
+Rsrcgama_0_End:
             CNOP    0,16
 RsrcEntryclut_127:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'clut' 127 "DefQDColors" (84 bytes) - Combo mask
@@ -54,13 +59,16 @@ RsrcEntryclut_127:
             dc.w    127                             ; ID
             dc.b    $58                             ; Attributes
             dc.b    11,'DefQDColors'                ; Name
-            dc.l    $C0A00000,$00000060,$0000014C   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(Rsrcclut_127_End-Rsrcclut_127+27)&-16,$0000013C   ; Block header
 Rsrcclut_127:
             dc.w    $0000,$007F,$0000,$0007,$0000,$0000,$0000,$0000
             dc.w    $0001,$FC00,$F37D,$052F,$0002,$F2D7,$0856,$84EC
             dc.w    $0003,$DD6B,$08C2,$06A2,$0004,$0241,$AB54,$EAFF
             dc.w    $0005,$0000,$64AF,$11B0,$0006,$0000,$0000,$D400
             dc.w    $0007,$FFFF,$FFFF,$FFFF,$0000,$0000,$0000,$0000
+Rsrcclut_127_End:
+            CNOP    0,16
 RsrcEntryclut_8:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'clut' 8 "8BitStd" (2068 bytes) - Combo mask
             dc.l    RsrcEntryclut_127-BaseOfROM     ; Next entry
@@ -69,7 +77,8 @@ RsrcEntryclut_8:
             dc.w    8                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    7,'8BitStd'                     ; Name
-            dc.l    $C0A00000,$00000820,$00000144   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(Rsrcclut_8_End-Rsrcclut_8+27)&-16,$00000134   ; Block header
 Rsrcclut_8:
             dc.w    $0000,$0008,$8000,$00FF,$0000,$FFFF,$FFFF,$FFFF
             dc.w    $0000,$FFFF,$FFFF,$CCCC,$0000,$FFFF,$FFFF,$9999
@@ -200,6 +209,8 @@ Rsrcclut_8:
             dc.w    $0000,$5555,$5555,$5555,$0000,$4444,$4444,$4444
             dc.w    $0000,$2222,$2222,$2222,$0000,$1111,$1111,$1111
             dc.w    $0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+Rsrcclut_8_End:
+            CNOP    0,16
 RsrcEntryclut_4:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'clut' 4 "4BitStd" (148 bytes) - Combo mask
             dc.l    RsrcEntryclut_8-BaseOfROM       ; Next entry
@@ -208,7 +219,8 @@ RsrcEntryclut_4:
             dc.w    4                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    7,'4BitStd'                     ; Name
-            dc.l    $C0A00000,$000000A0,$0000013C   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(Rsrcclut_4_End-Rsrcclut_4+27)&-16,$0000012C   ; Block header
 Rsrcclut_4:
             dc.w    $0000,$0004,$8000,$000F,$0000,$FFFF,$FFFF,$FFFF
             dc.w    $0000,$FC00,$F37D,$052F,$0000,$FFFF,$648A,$028C
@@ -219,6 +231,8 @@ Rsrcclut_4:
             dc.w    $0000,$90D7,$7160,$3A34,$0000,$C000,$C000,$C000
             dc.w    $0000,$8000,$8000,$8000,$0000,$4000,$4000,$4000
             dc.w    $0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+Rsrcclut_4_End:
+            CNOP    0,16
 RsrcEntryclut_2:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'clut' 2 "2BitStd" (52 bytes) - Combo mask
             dc.l    RsrcEntryclut_4-BaseOfROM       ; Next entry
@@ -227,11 +241,14 @@ RsrcEntryclut_2:
             dc.w    2                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    7,'2BitStd'                     ; Name
-            dc.l    $C0A00000,$00000040,$00000134   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(Rsrcclut_2_End-Rsrcclut_2+27)&-16,$00000124   ; Block header
 Rsrcclut_2:
             dc.w    $0000,$0002,$8000,$0003,$0000,$FFFF,$FFFF,$FFFF
             dc.w    $0000,$ACAC,$ACAC,$ACAC,$0000,$5555,$5555,$5555
             dc.w    $0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+Rsrcclut_2_End:
+            CNOP    0,16
 RsrcEntryclut_1:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'clut' 1 "1BitStd" (36 bytes) - Combo mask
             dc.l    RsrcEntryclut_2-BaseOfROM       ; Next entry
@@ -240,9 +257,11 @@ RsrcEntryclut_1:
             dc.w    1                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    7,'1BitStd'                     ; Name
-            dc.l    $C0A00000,$00000030,$0000012C   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(Rsrcclut_1_End-Rsrcclut_1+27)&-16,$0000011C   ; Block header
 Rsrcclut_1:
             dc.w    $0000,$0001,$8000,$0001,$0000,$FFFF,$FFFF,$FFFF
             dc.w    $0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
 
+Rsrcclut_1_End:
             EVEN

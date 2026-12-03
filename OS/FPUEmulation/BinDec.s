@@ -118,15 +118,15 @@ sub_4088FF40:
             lsr.l   #4,D3
             tst.b   D3
             bne.b   .L16
-            lea     sub_408934EA.L8,A1
+            lea     PTENRN,A1
             bra.b   .L18
 .L16:
             lsr.b   #1,D3
             bcc.b   .L17
-            lea     sub_408934EA.L12,A1
+            lea     PTENRP,A1
             bra.b   .L18
 .L17:
-            lea     sub_408934EA.L10,A1
+            lea     PTENRM,A1
 .L18:
             moveq   #0,D3
 .L19:

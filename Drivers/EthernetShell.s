@@ -5,6 +5,7 @@
             IMPORT  BaseOfROM
 
             SECTION "EthernetShell",CODE,ALIGN[16]
+RsrcBase:
 
 RsrcEntryDRVR_127:
             dc.b    $38,$00,$00,$00,$00,$00,$00,$00 ; Resource 'DRVR' 127 ".ENET" (340 bytes) - Combo mask
@@ -14,8 +15,8 @@ RsrcEntryDRVR_127:
             dc.w    127                             ; ID
             dc.b    $58                             ; Attributes
             dc.b    5,'.ENET'                       ; Name
-            dc.b    'AAGCSLR'
-            dc.l    $C0A00000,$00000160,$0000028C   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(RsrcDRVR_127_End-RsrcDRVR_127+27)&-16,$0000025C   ; Block header
 RsrcDRVR_127:
             dc.w    $4400                           ; drvrFlags
             dc.w    0                               ; drvrDelay
@@ -117,6 +118,6 @@ ENETPrime:
 ENETClose:
             moveq   #-$18,D0
             bra.b   ENETPrime
-            dc.b    'MLPATWTO'
+RsrcDRVR_127_End:
 
             EVEN

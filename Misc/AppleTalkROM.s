@@ -4,7 +4,8 @@
 
             IMPORT  BaseOfROM,RsrcEntryDRVR_127
 
-            SECTION "AppleTalkROM",CODE
+            SECTION "AppleTalkROM",CODE,ALIGN[16]
+RsrcBase:
 
 RsrcEntryatlk_10:
             dc.b    $38,$00,$00,$00,$00,$00,$00,$00 ; Resource 'atlk' 10 "Main" (3236 bytes) - Combo mask
@@ -14,8 +15,8 @@ RsrcEntryatlk_10:
             dc.w    10                              ; ID
             dc.b    $58                             ; Attributes
             dc.b    4,'Main'                        ; Name
-            dc.b    ' Apple C'
-            dc.l    $C0A00000,$00000CB0,$00000284   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(Rsrcatlk_10_End-Rsrcatlk_10+27)&-16,$00000254   ; Block header
 Rsrcatlk_10:
             bra.b   .L1
             dc.w    $6004,0,$0078,$0C40,$0001,$6700,$00B2,$487A
@@ -1056,7 +1057,8 @@ sub_408D9DB2:
 .L8:
             movem.l (SP)+,D0/A0
             rts
-            dc.b    ' DEVAJMP>>[(c)'
+Rsrcatlk_10_End:
+            CNOP    0,16
 RsrcEntryiopc_128:
             dc.b    $38,$00,$00,$00,$00,$00,$00,$00 ; Resource 'iopc' 128 "IOPCLap A" (2676 bytes) - Combo mask
             dc.l    RsrcEntryatlk_10-BaseOfROM      ; Next entry
@@ -1065,8 +1067,8 @@ RsrcEntryiopc_128:
             dc.w    128                             ; ID
             dc.b    $58                             ; Attributes
             dc.b    9,'IOPCLap A'                   ; Name
-            dc.b    $39,$38,$39
-            dc.l    $C0A00000,$00000A80,$0000027C   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(Rsrciopc_128_End-Rsrciopc_128+27)&-16,$0000024C   ; Block header
 Rsrciopc_128:
             dc.b    $4C,$5D,$2D,$4C,$84,$2D,$09,$A6,$A0,$36,$A2,$C1,$A9,$00,$20,$69
             dc.b    $37,$A0,$2E,$A9,$97,$A2,$04,$38,$20,$48,$37,$A0,$2E,$A9,$90,$A2
@@ -1235,6 +1237,8 @@ Rsrciopc_128:
             dc.b    $00,$00,$00,$01,$00,$00,$00,$01,$00,$00,$00,$08,$EF,$92,$35,$D8
             dc.b    $7B,$1E,$C1,$64,$07,$AA,$51,$4F,$4D,$4A,$48,$46,$43,$41,$3F,$3C
             dc.b    $00,$00,$82,$00,$00,$84,$00,$00,$85,$00,$00,$81,$4C,$54,$00,$00
+Rsrciopc_128_End:
+            CNOP    0,16
 RsrcEntryatlk_3:
             dc.b    $38,$00,$00,$00,$00,$00,$00,$00 ; Resource 'atlk' 3 "ATalk" (372 bytes) - Combo mask
             dc.l    RsrcEntryiopc_128-BaseOfROM     ; Next entry
@@ -1243,8 +1247,8 @@ RsrcEntryatlk_3:
             dc.w    3                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    5,'ATalk'                       ; Name
-            dc.b    'BGMSHJM'
-            dc.l    $C0A00000,$00000180,$00000274   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(Rsrcatlk_3_End-Rsrcatlk_3+27)&-16,$00000244   ; Block header
 Rsrcatlk_3:
             bra.b   .L1
             dc.b    $60,$54,$00,$00,$00,$08,$38,$01,$80,$00,$00,$00,$08
@@ -1363,6 +1367,8 @@ sub_408DAA22:
 .L1:
             addq.w  #2,SP
             rts
+Rsrcatlk_3_End:
+            CNOP    0,16
 RsrcEntryltlk_2:
             dc.b    $38,$00,$00,$00,$00,$00,$00,$00 ; Resource 'ltlk' 2 "LTLK" (2868 bytes) - Combo mask
             dc.l    RsrcEntryatlk_3-BaseOfROM       ; Next entry
@@ -1371,8 +1377,8 @@ RsrcEntryltlk_2:
             dc.w    2                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    4,'LTLK'                        ; Name
-            dc.b    '9-1990]['
-            dc.l    $C0A00000,$00000B40,$0000026C   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(Rsrcltlk_2_End-Rsrcltlk_2+27)&-16,$0000023C   ; Block header
 Rsrcltlk_2:
             bra.b   .L1
             dc.b    $60,$54,$05,$EC,$00,$08,$38,$01,$80,$00,$00,$00,$08
@@ -2417,7 +2423,8 @@ sub_408DB4C8:
             adda.w  #$E,SP
             movem.l (SP)+,D1-D7/A1
             rts
-            dc.b    'CHDAFDJWGMRSWC'
+Rsrcltlk_2_End:
+            CNOP    0,16
 RsrcEntryltlk_3:
             dc.b    $38,$00,$00,$00,$00,$00,$00,$00 ; Resource 'ltlk' 3 "LTLK" (1716 bytes) - Combo mask
             dc.l    RsrcEntryltlk_2-BaseOfROM       ; Next entry
@@ -2426,8 +2433,8 @@ RsrcEntryltlk_3:
             dc.w    3                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    4,'LTLK'                        ; Name
-            dc.b    'GSG DEVA'
-            dc.l    $C0A00000,$000006C0,$00000264   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(Rsrcltlk_3_End-Rsrcltlk_3+27)&-16,$00000234   ; Block header
 Rsrcltlk_3:
             bra.b   .L1
             dc.b    $60,$00,$01,$1A,$00,$08,$38,$01,$80,$00,$00,$00,$08
@@ -2993,7 +3000,8 @@ sub_408DBC2E:
             unlk    A6
             addq.w  #4,SP
             rts
-            dc.w    $4141
+Rsrcltlk_3_End:
+            CNOP    0,16
 RsrcEntryiopc_127:
             dc.b    $38,$00,$00,$00,$00,$00,$00,$00 ; Resource 'iopc' 127 "IOPCLap B" (2676 bytes) - Combo mask
             dc.l    RsrcEntryltlk_3-BaseOfROM       ; Next entry
@@ -3002,8 +3010,8 @@ RsrcEntryiopc_127:
             dc.w    127                             ; ID
             dc.b    $58                             ; Attributes
             dc.b    9,'IOPCLap B'                   ; Name
-            dc.b    $43,$53,$4D
-            dc.l    $C0A00000,$00000A80,$0000025C   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(Rsrciopc_127_End-Rsrciopc_127+27)&-16,$0000022C   ; Block header
 Rsrciopc_127:
             dc.b    $4C,$B2,$56,$4C,$D9,$56,$09,$A6,$A0,$60,$A2,$16,$A9,$01,$20,$BE
             dc.b    $60,$A0,$57,$A9,$EC,$A2,$0A,$38,$20,$9D,$60,$A0,$57,$A9,$E5,$A2
@@ -3172,6 +3180,8 @@ Rsrciopc_127:
             dc.b    $00,$00,$00,$01,$00,$00,$00,$01,$00,$00,$00,$08,$34,$D7,$7A,$1D
             dc.b    $C0,$63,$06,$A9,$4C,$EF,$7B,$78,$76,$74,$71,$6F,$6D,$6A,$68,$65
             dc.b    $00,$00,$82,$00,$00,$84,$00,$00,$85,$00,$00,$81,$91,$7D,$00,$00
+Rsrciopc_127_End:
+            CNOP    0,16
 RsrcEntryatlk_1:
             dc.b    $38,$00,$00,$00,$00,$00,$00,$00 ; Resource 'atlk' 1 "ATalk" (372 bytes) - Combo mask
             dc.l    RsrcEntryiopc_127-BaseOfROM     ; Next entry
@@ -3180,8 +3190,8 @@ RsrcEntryatlk_1:
             dc.w    1                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    5,'ATalk'                       ; Name
-            dc.b    '>>[(c) '
-            dc.l    $C0A00000,$00000180,$00000254   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(Rsrcatlk_1_End-Rsrcatlk_1+27)&-16,$00000224   ; Block header
 Rsrcatlk_1:
             bra.b   .L1
             dc.b    $60,$54,$00,$00,$00,$08,$38,$01,$80,$00,$00,$00,$08
@@ -3300,7 +3310,8 @@ sub_408DC8B0:
 .L1:
             addq.w  #2,SP
             rts
-            dc.w    $5748
+Rsrcatlk_1_End:
+            CNOP    0,16
 RsrcEntryltlk_0:
             dc.b    $38,$00,$00,$00,$00,$00,$00,$00 ; Resource 'ltlk' 0 "LTLK" (2996 bytes) - Combo mask
             dc.l    RsrcEntryatlk_1-BaseOfROM       ; Next entry
@@ -3309,8 +3320,8 @@ RsrcEntryltlk_0:
             dc.w    0                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    4,'LTLK'                        ; Name
-            dc.b    'MBPKEBAL'
-            dc.l    $C0A00000,$00000BC0,$0000024C   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(Rsrcltlk_0_End-Rsrcltlk_0+27)&-16,$0000021C   ; Block header
 Rsrcltlk_0:
             bra.b   .L1
             dc.b    $60,$54,$05,$EC,$00,$08,$38,$01,$80,$00,$00,$00,$08
@@ -4390,7 +4401,8 @@ sub_408DD3D4:
             adda.w  #$E,SP
             movem.l (SP)+,D1-D7/A1
             rts
-            dc.w    $4D50
+Rsrcltlk_0_End:
+            CNOP    0,16
 RsrcEntryltlk_1:
             dc.b    $38,$00,$00,$00,$00,$00,$00,$00 ; Resource 'ltlk' 1 "LTLK" (1732 bytes) - Combo mask
             dc.l    RsrcEntryltlk_0-BaseOfROM       ; Next entry
@@ -4399,8 +4411,8 @@ RsrcEntryltlk_1:
             dc.w    1                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    4,'LTLK'                        ; Name
-            dc.b    'ter, Inc'
-            dc.l    $C0A00000,$000006D0,$00000244   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(Rsrcltlk_1_End-Rsrcltlk_1+27)&-16,$00000214   ; Block header
 Rsrcltlk_1:
             bra.b   .L1
             dc.b    $60,$00,$01,$1A,$00,$08,$38,$01,$80,$00,$00,$00,$08
@@ -4972,7 +4984,8 @@ sub_408DDB3E:
             unlk    A6
             addq.w  #4,SP
             rts
-            dc.w    $544F
+Rsrcltlk_1_End:
+            CNOP    0,16
 RsrcEntrylmgr_0:
             dc.b    $38,$00,$00,$00,$00,$00,$00,$00 ; Resource 'lmgr' 0 "Main" (2868 bytes) - Combo mask
             dc.l    RsrcEntryltlk_1-BaseOfROM       ; Next entry
@@ -4981,8 +4994,8 @@ RsrcEntrylmgr_0:
             dc.w    0                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    4,'Main'                        ; Name
-            dc.b    ' Apple C'
-            dc.l    $C0A00000,$00000B40,$0000023C   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(Rsrclmgr_0_End-Rsrclmgr_0+27)&-16,$0000020C   ; Block header
 Rsrclmgr_0:
             bra.b   .L1
             ds.b    5
@@ -5910,7 +5923,8 @@ sub_408DE6E6:
             addq.w  #2,SP
             move.w  D0,(SP)
             jmp     (A0)
-            dc.b    '1989]<'
+Rsrclmgr_0_End:
+            CNOP    0,16
 RsrcEntryINIT_18:
             dc.b    $38,$00,$00,$00,$00,$00,$00,$00 ; Resource 'INIT' 18 "INIT 18" (340 bytes) - Combo mask
             dc.l    RsrcEntrylmgr_0-BaseOfROM       ; Next entry
@@ -5919,8 +5933,8 @@ RsrcEntryINIT_18:
             dc.w    18                              ; ID
             dc.b    $58                             ; Attributes
             dc.b    7,'INIT 18'                     ; Name
-            dc.b    $46,$44,$4A,$57,$47
-            dc.l    $C0A00000,$00000160,$00000234   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(RsrcINIT_18_End-RsrcINIT_18+27)&-16,$00000204   ; Block header
 RsrcINIT_18:
             bra.b   .L1
             ds.b    5
@@ -6024,7 +6038,8 @@ sub_408DE846:
             jmp     (A0)
 .L2:
             dc.b    9,'AppleTalk'
-            dc.b    '>>[(c)'
+RsrcINIT_18_End:
+            CNOP    0,16
 RsrcEntryDRVR_40:
             dc.b    $38,$00,$00,$00,$00,$00,$00,$00 ; Resource 'DRVR' 40 ".XPP" (3364 bytes) - Combo mask
             dc.l    RsrcEntryINIT_18-BaseOfROM      ; Next entry
@@ -6033,8 +6048,8 @@ RsrcEntryDRVR_40:
             dc.w    40                              ; ID
             dc.b    $58                             ; Attributes
             dc.b    4,'.XPP'                        ; Name
-            dc.b    'nc. 1989'
-            dc.l    $C0A00000,$00000D30,$0000022C   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(RsrcDRVR_40_End-RsrcDRVR_40+27)&-16,$000001FC   ; Block header
 RsrcDRVR_40:
             dc.w    $4400                           ; drvrFlags
             dc.w    0                               ; drvrDelay
@@ -7227,8 +7242,8 @@ sub_408DF580:
 .L8:
             rts
 .L9:
-            ds.b    4
-            dc.b    'LPATWT'
+RsrcDRVR_40_End:
+            CNOP    0,16
 RsrcEntryDRVR_10:
             dc.b    $38,$00,$00,$00,$00,$00,$00,$00 ; Resource 'DRVR' 10 ".ATP" (5812 bytes) - Combo mask
             dc.l    RsrcEntryDRVR_40-BaseOfROM      ; Next entry
@@ -7237,8 +7252,8 @@ RsrcEntryDRVR_10:
             dc.w    10                              ; ID
             dc.b    $58                             ; Attributes
             dc.b    4,'.ATP'                        ; Name
-            dc.b    't Apple '
-            dc.l    $C0A00000,$000016C0,$00000224   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(RsrcDRVR_10_End-RsrcDRVR_10+27)&-16,$000001F4   ; Block header
 RsrcDRVR_10:
             dc.w    $4400                           ; drvrFlags
             dc.w    0                               ; drvrDelay
@@ -8855,7 +8870,8 @@ sub_408E054C:
             dc.w    $A9FF,$A9FF,$A9FF,$A9FF,$A9FF,$A9FF,$A9FF,$A9FF
             dc.w    $A9FF,$A9FF,$A9FF,$A9FF,$A9FF,$A9FF,$A9FF,$A9FF
             dc.w    $A9FF
-            dc.b    '. 1989-1990]'
+RsrcDRVR_10_End:
+            CNOP    0,16
 RsrcEntryDRVR_9:
             dc.b    $38,$00,$00,$00,$00,$00,$00,$00 ; Resource 'DRVR' 9 ".MPP" (19636 bytes) - Combo mask
             dc.l    RsrcEntryDRVR_10-BaseOfROM      ; Next entry
@@ -8864,8 +8880,8 @@ RsrcEntryDRVR_9:
             dc.w    9                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    4,'.MPP'                        ; Name
-            dc.b    'SHJMAAGC'
-            dc.l    $C0A00000,$00004CC0,$0000021C   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(RsrcDRVR_9_End-RsrcDRVR_9+27)&-16,$000001EC   ; Block header
 RsrcDRVR_9:
             dc.w    $5C00                           ; drvrFlags
             dc.w    0                               ; drvrDelay
@@ -15669,6 +15685,6 @@ sub_408E59AE:
             movea.l ($14,A3),A2
             lea     (0,A2,D2.w),A2
             rts
-            dc.w    $756C,$2031
+RsrcDRVR_9_End:
 
             EVEN

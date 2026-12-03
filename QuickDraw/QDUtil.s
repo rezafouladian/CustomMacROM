@@ -3,7 +3,7 @@ BitNot:
             not.l   (SP)
             move.l  (SP)+,(SP)
             jmp     (A0)
-            ds.b    8
+            CNOP    0,16
 BitAnd:
             movea.l (SP)+,A0
             move.l  (SP)+,D0
@@ -89,7 +89,7 @@ Random:
 .L2:
             move.w  D0,(4,SP)
             rts
-            ds.b    14
+            CNOP    0,16
 ForeColor:
             moveq   #$50,D0
 .L1:
@@ -137,7 +137,7 @@ PortWord:
             movea.l (A0),A0
             move.w  (SP)+,(0,A0,D0.w)
             jmp     (A1)
-            ds.b    6
+            CNOP    0,16
 GetMaskTab:
             lea     MaskTab,A0
             rts
@@ -555,7 +555,7 @@ sub_4082EF7E:
             movem.l (SP)+,D4-D5/A2-A3
             unlk    A6
             rtd     #4
-            ds.b    8
+            CNOP    0,16
 Translate24To32:
             and.l   Lo3Bytes,D0
             bclr    #$17,D0
@@ -568,7 +568,7 @@ Translate24To32:
             move.b  D0,D1
             beq.b   .L2
             lsr.l   #4,D0
-            move.b  ($4082F0C2.w,PC,D1.w),D0
+            move.b  ((.L2+$C).w,PC,D1.w),D0
             move.w  (SP)+,D1
             ror.l   #8,D0
             rts
@@ -607,7 +607,7 @@ NEXTHEX:
 .L1:
             andi.b  #$F,D0
             rts
-            ds.b    6
+            CNOP    0,16
 XorSlab:
             ext.l   D4
             ext.l   D3
@@ -646,7 +646,7 @@ XorSlab:
             dbra    D4,.L3
             eor.l   D6,(A0)
             rts
-            ds.b    6
+            CNOP    0,16
 DrawSlab:
             cmp.w   (2,A3),D1
             bge.b   .L1
@@ -683,7 +683,7 @@ DrawSlab:
             jmp     (A4)
 .L3:
             rts
-            ds.b    4
+            CNOP    0,16
 .L4:
             and.l   D1,D3
 .L5:
@@ -700,7 +700,7 @@ SLMASK8:
             bgt.b   DrawSlab.L5
             beq.b   DrawSlab.L4
             rts
-            ds.b    6
+            CNOP    0,16
 .L1:
             and.l   D1,D3
 .L2:
@@ -718,7 +718,7 @@ SLMASK9:
             bgt.b   SLMASK8.L2
             beq.b   SLMASK8.L1
             rts
-            ds.b    4
+            CNOP    0,16
 .L1:
             and.l   D1,D3
 .L2:
@@ -731,7 +731,7 @@ SLMASK10:
             bgt.b   SLMASK9.L2
             beq.b   SLMASK9.L1
             rts
-            ds.b    14
+            CNOP    0,16
 .L1:
             and.l   D1,D3
 .L2:
@@ -749,7 +749,7 @@ SLMASK11:
             bgt.b   SLMASK10.L2
             beq.b   SLMASK10.L1
             rts
-            ds.b    4
+            CNOP    0,16
 SLXMASK8:
             move.w  D7,-(SP)
             move.w  (-$8C,A6),D7
@@ -779,7 +779,7 @@ SLXMASK8:
             beq.b   .L1
             move.w  (SP)+,D7
             rts
-            ds.b    4
+            CNOP    0,16
 SLXMASK9:
             move.w  D7,-(SP)
             move.w  (-$8C,A6),D7
@@ -836,7 +836,7 @@ SLXMASK10:
             beq.b   .L1
             move.w  (SP)+,D7
             rts
-            ds.b    12
+            CNOP    0,16
 SLXMASK11:
             move.w  D7,-(SP)
             move.w  (-$8C,A6),D7
@@ -910,7 +910,7 @@ SLADDOVER:
             beq.b   .L1
             movem.l (SP)+,D7/A4-A5
             rts
-            ds.b    10
+            CNOP    0,16
 arithSetup:
             moveq   #0,D4
             move.w  (-$10E,A6),D5
@@ -930,7 +930,7 @@ arithSetup:
             sub.l   D7,D6
             movea.l (-$108,A6),A0
             rts
-            ds.b    8
+            CNOP    0,16
 SLADDPIN:
             movem.l D7/A4-A5,-(SP)
             bsr.b   arithSetup
@@ -991,7 +991,7 @@ SLADDPIN:
             beq.b   .L1
             movem.l (SP)+,D7/A4-A5
             rts
-            ds.b    6
+            CNOP    0,16
 SLSUBOVER:
             movem.l D7/A4-A5,-(SP)
             bsr.w   arithSetup
@@ -1034,7 +1034,7 @@ SLSUBOVER:
             beq.b   .L1
             movem.l (SP)+,D7/A4-A5
             rts
-            ds.b    8
+            CNOP    0,16
 SLSUBPIN:
             movem.l D7/A4-A5,-(SP)
             bsr.w   arithSetup
@@ -1095,7 +1095,7 @@ SLSUBPIN:
             beq.b   .L1
             movem.l (SP)+,D7/A4-A5
             rts
-            ds.b    4
+            CNOP    0,16
 SLMAX:
             movem.l D7/A4-A5,-(SP)
             bsr.w   arithSetup
@@ -1149,7 +1149,7 @@ SLMAX:
             beq.b   .L1
             movem.l (SP)+,D7/A4-A5
             rts
-            ds.b    8
+            CNOP    0,16
 SLMIN:
             movem.l D7/A4-A5,-(SP)
             bsr.w   arithSetup
@@ -1203,7 +1203,7 @@ SLMIN:
             beq.b   .L1
             movem.l (SP)+,D7/A4-A5
             rts
-            ds.b    8
+            CNOP    0,16
 SLAVG:
             movem.l D7/A4-A5,-(SP)
             move.l  D1,-(SP)
@@ -1270,7 +1270,7 @@ SLAVG:
             beq.w   .L1
             movem.l (SP)+,D7/A4-A5
             rts
-            ds.b    4
+            CNOP    0,16
 SLHILITE:
             movem.l D7/A4-A5,-(SP)
             bsr.w   arithSetup
@@ -1312,7 +1312,7 @@ SLHILITE:
             beq.b   .L1
             movem.l (SP)+,D7/A4-A5
             rts
-            ds.b    12
+            CNOP    0,16
 SLTRANSPARENT:
             movem.l D7/A4-A5,-(SP)
             bsr.w   arithSetup
@@ -1344,7 +1344,8 @@ SLTRANSPARENT:
             beq.b   .L1
             movem.l (SP)+,D7/A4-A5
             rts
-            ds.b    6
+            CNOP    0,16
+.t_4082F7E0:
             move.l  D7,-(SP)
             bsr.w   .L40
             move.l  #$7F7F7F,D0
@@ -1381,7 +1382,8 @@ SLTRANSPARENT:
             movea.l (-$88,A6),A3
             adda.l  (-$96,A6),A3
             rts
-            ds.b    8
+            CNOP    0,16
+.t_4082F840:
             movea.l D7,A0
             bsr.b   .L40
             moveq   #0,D3
@@ -1432,7 +1434,8 @@ SLTRANSPARENT:
             dbra    D2,.L11
             move.l  A0,D7
             rts
-            ds.b    14
+            CNOP    0,16
+.t_4082F8B0:
             movea.l D7,A0
             bsr.w   .L40
             move.l  #$7F7F7F,D0
@@ -1461,7 +1464,8 @@ SLTRANSPARENT:
             dbra    D2,.L13
             move.l  A0,D7
             rts
-            ds.b    12
+            CNOP    0,16
+.t_4082F900:
             movea.l D7,A0
             bsr.w   .L40
             moveq   #0,D3
@@ -1512,7 +1516,8 @@ SLTRANSPARENT:
             dbra    D2,.L20
             move.l  A0,D7
             rts
-            ds.b    12
+            CNOP    0,16
+.t_4082F970:
             bsr.w   .L40
 .L25:
             tst.l   (A2)+
@@ -1543,7 +1548,8 @@ SLTRANSPARENT:
             and.w   D4,D6
             dbra    D2,.L25
             rts
-            ds.b    8
+            CNOP    0,16
+.t_4082F9B0:
             bsr.w   .L40
 .L30:
             tst.l   (A2)+
@@ -1574,7 +1580,8 @@ SLTRANSPARENT:
             and.w   D4,D6
             dbra    D2,.L30
             rts
-            ds.b    8
+            CNOP    0,16
+.t_4082F9F0:
             lea     .L31,A4
             lea     (-$FA,A6),A0
             move.w  (A0)+,D3
@@ -1588,7 +1595,7 @@ SLTRANSPARENT:
             bne.b   .L31
             lea     .L32,A4
             bra.w   .L32
-            ds.b    10
+            CNOP    0,16
 .L31:
             move.l  D7,-(SP)
             bsr.w   .L40
@@ -1658,7 +1665,7 @@ SLTRANSPARENT:
             dbra    D2,.L43
             move.l  (SP)+,D7
             rts
-            ds.b    6
+            CNOP    0,16
 .L32:
             bsr.w   .L40
             move.l  #$7F7F7F,D0
@@ -1684,7 +1691,8 @@ SLTRANSPARENT:
             and.w   D4,D6
             dbra    D2,.L35
             rts
-            ds.b    6
+            CNOP    0,16
+.t_4082FAF0:
             bsr.w   .L40
             move.l  (-$114,A6),D5
 .L37:
@@ -1700,7 +1708,8 @@ SLTRANSPARENT:
             and.w   D4,D6
             dbra    D2,.L37
             rts
-            ds.b    14
+            CNOP    0,16
+.t_4082FB20:
             move.l  D7,-(SP)
             bsr.b   arithSetup16
             move.w  #$3DEF,D0
@@ -1727,7 +1736,7 @@ SLTRANSPARENT:
             dbra    D2,.L39
             move.l  (SP)+,D7
             rts
-            ds.b    8
+            CNOP    0,16
 arithSetup16:
             asl.w   #1,D2
             beq.b   sub_4082FB94
@@ -1760,6 +1769,7 @@ sub_4082FB94:
             add.w   D3,D2
             bra.b   arithSetup16.L2
             dc.w    0
+.t_4082FBA0:
             move.l  D7,-(SP)
             bsr.b   arithSetup16
             moveq   #0,D3
@@ -1812,7 +1822,8 @@ sub_4082FB94:
             dbra    D2,.L12
             move.l  (SP)+,D7
             rts
-            ds.b    8
+            CNOP    0,16
+.t_4082FC10:
             move.l  D7,-(SP)
             bsr.w   arithSetup16
             move.w  #$3DEF,D0
@@ -1841,6 +1852,7 @@ sub_4082FB94:
             dbra    D2,.L14
             move.l  (SP)+,D7
             rts
+.t_4082FC50:
             move.l  D7,-(SP)
             bsr.w   arithSetup16
             moveq   #0,D3
@@ -1896,7 +1908,8 @@ sub_4082FB94:
             dbra    D2,.L1
             move.l  (SP)+,D7
             rts
-            ds.b    12
+            CNOP    0,16
+.t_4082FCD0:
             move.l  D7,-(SP)
             bsr.w   arithSetup16
 .L19:
@@ -1940,7 +1953,8 @@ sub_4082FB94:
             dbra    D2,.L19
             move.l  (SP)+,D7
             rts
-            ds.b    14
+            CNOP    0,16
+.t_4082FD30:
             move.l  D7,-(SP)
             bsr.w   arithSetup16
 .L32:
@@ -1984,7 +1998,8 @@ sub_4082FB94:
             dbra    D2,.L32
             move.l  (SP)+,D7
             rts
-            ds.b    14
+            CNOP    0,16
+.t_4082FD90:
             lea     .L20,A4
             lea     (-$FA,A6),A0
             move.w  (A0)+,D5
@@ -1998,7 +2013,7 @@ sub_4082FB94:
             bne.b   .L20
             lea     .L21,A4
             bra.w   .L21
-            ds.b    10
+            CNOP    0,16
 .L20:
             move.l  D7,-(SP)
             bsr.w   arithSetup16
@@ -2111,7 +2126,8 @@ sub_4082FB94:
             and.w   D4,D6
             dbra    D2,.L6
             rts
-            ds.b    10
+            CNOP    0,16
+.t_4082FEB0:
             bsr.w   arithSetup16
             move.l  (-$114,A6),D5
 .L27:
@@ -2127,7 +2143,7 @@ sub_4082FB94:
             and.w   D4,D6
             dbra    D2,.L27
             rts
-            ds.b    14
+            CNOP    0,16
 SLABMODE:
             andi.w  #$37,D2
             bclr    #5,D2
@@ -2179,13 +2195,25 @@ SLABMODE:
             rts
             dc.w    0
 SLARITH16TAB:
-            dc.w    $FFFF,$FE20,$FFFF,$FC30,$FFFF,$FBB0,$FFFF,$FCE0
-            dc.w    $FFFF,$FF40,$FFFF,$FD60,$FFFF,$FCA0,$FFFF,$FDC0
-            dc.w    $FFFF,$F7B0
+            dc.l    sub_4082FB94.t_4082FD90-SLARITH16TAB
+            dc.l    sub_4082FB94.t_4082FBA0-SLARITH16TAB
+            dc.l    SLTRANSPARENT.t_4082FB20-SLARITH16TAB
+            dc.l    sub_4082FB94.t_4082FC50-SLARITH16TAB
+            dc.l    sub_4082FB94.t_4082FEB0-SLARITH16TAB
+            dc.l    sub_4082FB94.t_4082FCD0-SLARITH16TAB
+            dc.l    sub_4082FB94.t_4082FC10-SLARITH16TAB
+            dc.l    sub_4082FB94.t_4082FD30-SLARITH16TAB
+            dc.l    SLHILITE-SLARITH16TAB
 SLARITH32TAB:
-            dc.w    $FFFF,$FA5C,$FFFF,$F8AC,$FFFF,$F84C,$FFFF,$F96C
-            dc.w    $FFFF,$FB5C,$FFFF,$F9DC,$FFFF,$F91C,$FFFF,$FA1C
-            dc.w    $FFFF,$F78C
+            dc.l    SLTRANSPARENT.t_4082F9F0-SLARITH32TAB
+            dc.l    SLTRANSPARENT.t_4082F840-SLARITH32TAB
+            dc.l    SLTRANSPARENT.t_4082F7E0-SLARITH32TAB
+            dc.l    SLTRANSPARENT.t_4082F900-SLARITH32TAB
+            dc.l    SLTRANSPARENT.t_4082FAF0-SLARITH32TAB
+            dc.l    SLTRANSPARENT.t_4082F970-SLARITH32TAB
+            dc.l    SLTRANSPARENT.t_4082F8B0-SLARITH32TAB
+            dc.l    SLTRANSPARENT.t_4082F9B0-SLARITH32TAB
+            dc.l    SLHILITE-SLARITH32TAB
             ds.b    8
             beq.b   .L1
             move.l  D3,D0
@@ -2210,7 +2238,7 @@ SLARITH32TAB:
             or.l    D1,D0
             move.l  D0,(A1)+
             rts
-            ds.b    6
+            CNOP    0,16
             beq.b   .L4
             eor.l   D3,(A1)+
             subq.w  #2,D2
@@ -2224,7 +2252,7 @@ SLARITH32TAB:
 .L5:
             eor.l   D1,(A1)+
             rts
-            ds.b    10
+            CNOP    0,16
             beq.b   .L7
             move.l  D3,D0
             not.l   D0
@@ -2248,7 +2276,7 @@ SLARITH32TAB:
             or.l    D1,D0
             move.l  D0,(A1)+
             rts
-            ds.b    6
+            CNOP    0,16
 FASTSLABMODE:
             andi.w  #3,D2
             lea     .L1,A4
@@ -2283,4 +2311,4 @@ CopyHandle:
             movea.l (SP)+,A0
             addq.w  #8,SP
             jmp     (A0)
-            ds.b    12
+            CNOP    0,16

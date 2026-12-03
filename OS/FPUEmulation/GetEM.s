@@ -1,15 +1,17 @@
+sgetexp:
             move.w  (A0),D0
             bclr    #$F,D0
             subi.w  #$3FFF,D0
             fmove.w D0,FP0
             rts
+sgetexpd:
             bclr    #7,(A0)
-            bsr.w   sub_4088FCF8
+            bsr.w   nrm_set
             move.w  (A0),D0
             subi.w  #$3FFF,D0
             fmove.w D0,FP0
             rts
-sub_40891504:
+sgetman:
             move.l  (-$80,A6),D0
             andi.l  #$FFFFFF00,D0
             fmove.l D0,FPCR
@@ -19,26 +21,27 @@ sub_40891504:
             move.w  D0,(A0)
             fmove.x (A0),FP0
             rts
+sgetmand:
             move.l  (4,A0),D0
             move.l  (8,A0),D1
-            bsr.b   sub_40891538
+            bsr.b   shft
             move.l  D0,(4,A0)
             move.l  D1,(8,A0)
-            bra.b   sub_40891504
-sub_40891538:
+            bra.b   sgetman
+shft:
             tst.l   D0
-            bne.b   .L2
+            bne.b   upper
             tst.l   D1
-            bne.b   .L1
-            bra.b   .L3
-.L1:
+            bne.b   shft_cont
+            bra.b   shft_end
+shft_cont:
             move.l  D3,-(SP)
             exg     D0,D1
             bfffo   D0{0:0},D3
             lsl.l   D3,D0
             move.l  (SP)+,D3
-            bra.b   .L3
-.L2:
+            bra.b   shft_end
+upper:
             movem.l D3/D5-D6,-(SP)
             bfffo   D0{0:0},D3
             lsl.l   D3,D0
@@ -49,5 +52,5 @@ sub_40891538:
             lsr.l   D5,D6
             or.l    D6,D0
             movem.l (SP)+,D3/D5-D6
-.L3:
+shft_end:
             rts

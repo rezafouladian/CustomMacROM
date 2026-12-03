@@ -5,6 +5,7 @@
             IMPORT  BaseOfROM,RsrcEntryDRVR_51
 
             SECTION "InSANE_FP020",CODE,ALIGN[16]
+RsrcBase:
 
 ; FP020.a: PACK 4 SANE floating point (68020)
 
@@ -16,11 +17,12 @@ RsrcEntryPACK_4_2:
             dc.w    4                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            dc.b    'le Computer,'
-            dc.l    $C0A00000,$00002080,$000001FC   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(FP020_End-FP020+27)&-16,$000001CC   ; Block header
 
             include "Toolbox/InSANE/FPCTRL.s"
             include "Toolbox/InSANE/FPOPS.s"
             include "Toolbox/InSANE/FPBD.s"
 
+FP020_End:
             EVEN

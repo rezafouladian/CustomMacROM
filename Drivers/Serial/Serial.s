@@ -2,19 +2,21 @@
 
             EXPORT  RsrcEntrySERD_0
 
-            IMPORT  BaseOfROM,RsrcEntryapad_1
+            IMPORT  BaseOfROM,RsrcEntryiopc_0
 
             SECTION "Serial",CODE,ALIGN[16]
+RsrcBase:
 
 RsrcEntrySERD_0:
             dc.b    $78,$00,$00,$00,$00,$00,$00,$00 ; Resource 'SERD' 0 (6180 bytes) - Combo mask
-            dc.l    RsrcEntryapad_1-BaseOfROM       ; Next entry
+            dc.l    RsrcEntryiopc_0-BaseOfROM       ; Next entry
             dc.l    RsrcSERD_0-BaseOfROM            ; Data
             dc.b    'SERD'                          ; Type
             dc.w    0                               ; ID
             dc.b    $58                             ; Attributes
             dc.b    0                               ; Name
-            dc.l    $C0A00000,$00001830,$0000017C   ; Block header
+            RsrcHdrAlign
+            dc.l    $C0A00000,(RsrcSERD_0_End-RsrcSERD_0+27)&-16,$0000016C   ; Block header
 RsrcSERD_0:
             dc.w    $600A,$0000,$5345,$5244,$0000,$0006,$487A,$0074
             dc.w    $487A,$0058,$487A,$003C,$487A,$0020,$76FA,$3003
@@ -403,4 +405,5 @@ RsrcSERD_0:
             dc.w    $0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
             dc.w    $0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
 
+RsrcSERD_0_End:
             EVEN

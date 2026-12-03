@@ -30,7 +30,7 @@
             EXPORT  GetEntryUsage,GetFontInfo,GetForeColor,GetGDevice,GetMainDevice,GetMaskTab
             EXPORT  GetMaxDevice,GetNewPalette,GetNextDevice,GetPalette,GetPen,GetPenState
             EXPORT  GetPixel,GETPIXPAT,GetPort,GetSeek,GetSubTable,GlobalToLocal
-            EXPORT  GrafDevice,GSEXPTBL,GSRUNTBL,gsSeekTbl,HideCursor,HidePen
+            EXPORT  GrafDevice,gsExpTbl,gsRunTbl,gsSeekTbl,HideCursor,HidePen
             EXPORT  HiliteColor,Index2Color,InitCPort,InitCursor,InitGDevice,InitGraf
             EXPORT  InitPalettes,InitPort,InitRgn,InsetRect,InsetRgn,InvertArc
             EXPORT  InvertColor,InvertOval,InvertPoly,InvertRect,InvertRgn,InvertRoundRect
@@ -47,13 +47,13 @@
             EXPORT  PlotCIcon,PmBackColor,PmForeColor,PMgrDispatch,PortSize,PortToMap
             EXPORT  ProtectEntry,Pt2Rect,PtInRect,PtInRgn,PtToAngle,PUSHVERB
             EXPORT  PutLine,PutOval,PutRgn,QDError,QDEXTDISPATCHER,rAddOver
-            EXPORT  rAddPin,Random,RARITH16TAB,RARITH32TAB,rAvg,rcMask0
+            EXPORT  rAddPin,Random,rArith16Tab,RARITH32TAB,rAvg,rcMask0
             EXPORT  rcMask1,rcMask3,RealColor,RectInRgn,RectRgn,ReserveEntry
             EXPORT  RestoreEntries,RGBBackColor,RGBForeColor,RgnBlt,RgnOp,rHilite
             EXPORT  RHILITETAB,rMASK0,rMASK1,rMASK10,rMASK11,rMASK2
             EXPORT  rMASK3,rMASK8,rMASK9,rMax,rMin,RSECT
             EXPORT  rslowHilite,rSubOver,rSubPin,rTransparent,rXMASK10,rXMASK11
-            EXPORT  rXMASK8,rXMASK9,SaveEntries,SCALEBLT,SCALEINDEXEDTOINDEXED,ScalePt
+            EXPORT  rXMASK8,rXMASK9,SaveEntries,scaleBlt,SCALEINDEXEDTOINDEXED,ScalePt
             EXPORT  SCDIRTAB1,SCDIRTAB16,SCDIRTAB2,SCDIRTAB32,SCDIRTAB4,SCDIRTAB8
             EXPORT  SCINDTAB1,SCINDTAB16,SCINDTAB2,SCINDTAB32,SCINDTAB4,SCINDTAB8
             EXPORT  ScrnBitMap,ScrollRect,SectRect,SectRgn,SEEDCFILL,SeedFill

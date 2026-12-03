@@ -1,3 +1,4 @@
+setoxd:
             move.l  (A0),D0
             andi.l  #$80000000,D0
             ori.l   #$800000,D0
@@ -5,7 +6,7 @@
             fmove.s #"$3F800000",FP0
             fmove.l D1,FPCR
             fadd.s  (SP)+,FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
 setox:
             move.l  (A0),D0
             andi.l  #$7FFF0000,D0
@@ -24,7 +25,7 @@ setox:
             fmovem.x FP2-FP3,-(SP)
             clr.l   (-$50,A6)
             fmove.l FP0,D0
-            lea     sub_408934EA.L30,A1
+            lea     EXPTBL,A1
             fmove.l D0,FP0
             move.l  D0,(-$54,A6)
             andi.l  #$3F,D0
@@ -33,11 +34,11 @@ setox:
             move.l  (-$54,A6),D0
             asr.l   #6,D0
             addi.w  #$3FFF,D0
-            move.w  sub_408934EA.L15,(-$54,A6)
+            move.w  L2,(-$54,A6)
 .L3:
             fmove.x FP0,FP2
             fmul.s  #"$BC317218",FP0
-            fmul.x  sub_408934EA.L15,FP2
+            fmul.x  L2,FP2
             fadd.x  FP1,FP0
             fadd.x  FP2,FP0
             fmove.x FP0,FP1
@@ -46,8 +47,8 @@ setox:
             fmul.x  FP1,FP2
             fmove.x FP1,FP3
             fmul.s  #"$3C088895",FP3
-            fadd.d  sub_408934EA.L16,FP2
-            fadd.d  sub_408934EA.L17,FP3
+            fadd.d  EXPA3,FP2
+            fadd.d  EXPA2,FP3
             fmul.x  FP1,FP2
             move.w  D0,(-$74,A6)
             clr.w   (-$72,A6)
@@ -71,12 +72,12 @@ setox:
 .L4:
             fmove.l D1,FPCR
             fmul.x  (-$74,A6),FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
 .L5:
             fmovem.x (A0),FP0
             fmove.l D1,FPCR
             fadd.s  #"$3F800000",FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
 .L6:
             cmpi.l  #$400CB27C,D0
             bgt.b   .L7
@@ -86,7 +87,7 @@ setox:
             fmovem.x FP2-FP3,-(SP)
             move.l  #1,(-$50,A6)
             fmove.l FP0,D0
-            lea     sub_408934EA.L30,A1
+            lea     EXPTBL,A1
             fmove.l D0,FP0
             move.l  D0,(-$54,A6)
             andi.l  #$3F,D0
@@ -112,8 +113,9 @@ setox:
             tst.l   D0
             bmi.w   sub_408909D4
             bra.w   sub_40890AB4
-            bra.w   sub_40890B12.L16
-sub_408928B4:
+setoxm1d:
+            bra.w   t_extdnrm
+setoxm1:
             move.l  (A0),D0
             andi.l  #$7FFF0000,D0
             cmpi.l  #$3FFD0000,D0
@@ -130,7 +132,7 @@ sub_408928B4:
             fmul.s  #"$42B8AA3B",FP0
             fmovem.x FP2-FP3,-(SP)
             fmove.l FP0,D0
-            lea     sub_408934EA.L30,A1
+            lea     EXPTBL,A1
             fmove.l D0,FP0
             move.l  D0,(-$54,A6)
             andi.l  #$3F,D0
@@ -141,7 +143,7 @@ sub_408928B4:
             move.l  D0,(-$54,A6)
             fmove.x FP0,FP2
             fmul.s  #"$BC317218",FP0
-            fmul.x  sub_408934EA.L15,FP2
+            fmul.x  L2,FP2
             fadd.x  FP1,FP0
             fadd.x  FP2,FP0
             addi.w  #$3FFF,D0
@@ -151,8 +153,8 @@ sub_408928B4:
             fmul.x  FP1,FP2
             fmove.x FP1,FP3
             fmul.s  #"$3AB60B6A",FP3
-            fadd.d  sub_408934EA.L18,FP2
-            fadd.d  sub_408934EA.L19,FP3
+            fadd.d  EM1A4,FP2
+            fadd.d  EM1A3,FP3
             move.w  D0,(-$40,A6)
             clr.w   (-$3E,A6)
             move.l  #$80000000,(-$3C,A6)
@@ -162,7 +164,7 @@ sub_408928B4:
             neg.w   D0
             fmul.x  FP1,FP3
             addi.w  #$3FFF,D0
-            fadd.d  sub_408934EA.L20,FP2
+            fadd.d  EM1A2,FP2
             fadd.s  #"$3F000000",FP3
             fmul.x  FP1,FP2
             ori.w   #$8000,D0
@@ -199,7 +201,7 @@ sub_408928B4:
 .L5:
             fmove.l D1,FPCR
             fmul.x  (-$40,A6),FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
 .L6:
             cmpi.l  #$3FBE0000,D0
             bge.b   .L8
@@ -211,17 +213,17 @@ sub_408928B4:
             fmove.x (A0),FP0
             fmove.l D1,FPCR
             fadd.x  (-$40,A6),FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
 .L7:
             fmove.x (A0),FP0
-            fmul.d  sub_408934EA.L28,FP0
+            fmul.d  TWO140,FP0
             move.l  #$80010000,(-$40,A6)
             move.l  #$80000000,(-$3C,A6)
             clr.l   (-$38,A6)
             fadd.x  (-$40,A6),FP0
             fmove.l D1,FPCR
-            fmul.d  sub_408934EA.L29,FP0
-            bra.w   sub_40890B12
+            fmul.d  TWON140,FP0
+            bra.w   t_frcinx
 .L8:
             fmove.x (A0),FP0
             fmul.x  FP0,FP0
@@ -233,19 +235,19 @@ sub_408928B4:
             fmul.x  FP0,FP2
             fmul.x  FP0,FP1
             fadd.s  #"$3493F281",FP2
-            fadd.d  sub_408934EA.L21,FP1
+            fadd.d  EM1B8,FP1
             fmul.x  FP0,FP2
             fmul.x  FP0,FP1
-            fadd.d  sub_408934EA.L22,FP2
-            fadd.d  sub_408934EA.L23,FP1
+            fadd.d  EM1B7,FP2
+            fadd.d  EM1B6,FP1
             fmul.x  FP0,FP2
             fmul.x  FP0,FP1
-            fadd.d  sub_408934EA.L24,FP2
-            fadd.d  sub_408934EA.L25,FP1
+            fadd.d  EM1B5,FP2
+            fadd.d  EM1B4,FP1
             fmul.x  FP0,FP2
             fmul.x  FP0,FP1
-            fadd.d  sub_408934EA.L26,FP2
-            fadd.x  sub_408934EA.L27,FP1
+            fadd.d  EM1B3,FP2
+            fadd.x  EM1B2,FP1
             fmul.x  FP0,FP2
             fmul.x  FP0,FP1
             fmul.x  FP0,FP2
@@ -256,7 +258,7 @@ sub_408928B4:
             fadd.x  FP1,FP0
             fmove.l D1,FPCR
             fadd.x  (A0),FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
 .L9:
             move.l  (A0),D0
             tst.l   D0
@@ -264,13 +266,15 @@ sub_408928B4:
             fmove.s #"$BF800000",FP0
             fmove.l D1,FPCR
             fadd.s  #"$00800000",FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
+stwotoxd:
             fmove.l D1,FPCR
             fmove.s #"$3F800000",FP0
             move.l  (A0),D0
             ori.l   #$800001,D0
             fadd.s  D0,FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
+stwotox:
             fmovem.x (A0),FP0
             move.l  (A0),D0
             move.w  (4,A0),D0
@@ -316,7 +320,7 @@ sub_408928B4:
             rts
 TWOMAIN1:
             move.l  D2,-(SP)
-            lea     sub_408934EA.L41,A1
+            lea     EXP2TBL,A1
             fmove.l (-$54,A6),FP1
             move.l  (-$54,A6),D0
             move.l  D0,D2
@@ -341,15 +345,15 @@ TWOMAIN1:
             clr.w   (-$2A,A6)
             clr.l   (-$28,A6)
             add.w   D0,(-$40,A6)
-            fmul.x  sub_408934EA.L35,FP0
+            fmul.x  LOG2,FP0
             add.w   D0,(-$30,A6)
-            bra.w   sub_40892C84.L5
+            bra.w   stentox.L5
 sub_40892C84:
             cmpi.l  #$3FFF8000,D0
             bgt.b   .L1
             fmove.l D1,FPCR
             fadd.s  #"$3F800000",FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
 .L1:
             move.l  (-$74,A6),D0
             tst.l   D0
@@ -359,12 +363,14 @@ sub_40892C84:
 .L2:
             bclr    #7,(A0)
             bra.w   sub_408909D4
+stentoxd:
             fmove.l D1,FPCR
             fmove.s #"$3F800000",FP0
             move.l  (A0),D0
             ori.l   #$800001,D0
             fadd.s  D0,FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
+stentox:
             fmovem.x (A0),FP0
             move.l  (A0),D0
             move.w  (4,A0),D0
@@ -379,10 +385,10 @@ sub_40892C84:
             bra.b   sub_40892C84
 .L4:
             fmove.x FP0,FP1
-            fmul.d  sub_408934EA.L31,FP1
+            fmul.d  L2TEN64,FP1
             fmove.l FP1,(-$54,A6)
             move.l  D2,-(SP)
-            lea     sub_408934EA.L41,A1
+            lea     EXP2TBL,A1
             fmove.l (-$54,A6),FP1
             move.l  (-$54,A6),D0
             move.l  D0,D2
@@ -397,9 +403,9 @@ sub_40892C84:
             move.w  D2,(-$64,A6)
             move.l  (SP)+,D2
             fmove.x FP1,FP2
-            fmul.d  sub_408934EA.L32,FP1
+            fmul.d  L10TWO1,FP1
             move.l  (A1)+,(-$40,A6)
-            fmul.x  sub_408934EA.L33,FP2
+            fmul.x  L10TWO2,FP2
             move.l  (A1)+,(-$3C,A6)
             move.l  (A1)+,(-$38,A6)
             fsub.x  FP1,FP0
@@ -409,21 +415,21 @@ sub_40892C84:
             move.w  (A1)+,(-$2C,A6)
             clr.w   (-$2A,A6)
             clr.l   (-$28,A6)
-            fmul.x  sub_408934EA.L34,FP0
+            fmul.x  LOG10,FP0
             add.w   D0,(-$40,A6)
             add.w   D0,(-$30,A6)
 .L5:
             fmove.x FP0,FP1
             fmul.x  FP1,FP1
-            fmove.d sub_408934EA.L36,FP2
-            fmove.d sub_408934EA.L37,FP3
+            fmove.d EXPT5,FP2
+            fmove.d EXPT4,FP3
             fmul.x  FP1,FP2
             fmul.x  FP1,FP3
-            fadd.d  sub_408934EA.L38,FP2
-            fadd.d  sub_408934EA.L39,FP3
+            fadd.d  EXPT3,FP2
+            fadd.d  EXPT2,FP3
             fmul.x  FP1,FP2
             fmul.x  FP1,FP3
-            fadd.d  sub_408934EA.L40,FP2
+            fadd.d  EXPT1,FP2
             fmul.x  FP0,FP3
             fmul.x  FP1,FP2
             fadd.x  FP3,FP0
@@ -436,4 +442,4 @@ sub_40892C84:
             move.l  #$80000000,(-$60,A6)
             clr.l   (-$5C,A6)
             fmul.x  (-$64,A6),FP0
-            bra.w   sub_40890B12
+            bra.w   t_frcinx
