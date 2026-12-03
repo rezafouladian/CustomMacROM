@@ -1,5 +1,7 @@
             include "Include/ROMHeader.s"
 
+            EXPORT  SONIC_BitMarch
+
             SECTION "SONIC_BitMarch",CODE,ALIGN[16]
 
 BitWalk_a_No_By_Law_register:

@@ -1,165 +1,233 @@
 USTTests:
-            dc.w    0,$0001,0,$5490,0,$0030
-            ds.b    7
-            dc.b    $02,$00,$08,$3D,$60,$00,$00,$00,$3F
-            ds.b    4
-            dc.w    $FFFF,$FFFF
+            dc.l    1,USTMAINTEST-USTTests,.Name1-USTTests,0
+            dc.l    2,SONIC_Test-USTTests,.Name2-USTTests,0
+            dc.l    -1
             ds.b    12
-            dc.b    'ROM based test'
-            dc.w    $0053
-            dc.b    'ONIC Ethernet controller CTE Test'
-            dc.b    $00
+.Name1:
+            dc.b    'ROM based test',0
+.Name2:
+            dc.b    'SONIC Ethernet controller CTE Test',0
+
 USTSubtests:
-            dc.w    0,$0080,0,$171E,0,$02A0
-            ds.b    15
-            dc.b    $81,$00,$00,$17,$1E,$00,$00,$02,$B9
-            ds.b    15
-            dc.b    $82,$00,$00,$17,$1E,$00,$00,$02,$D8
-            ds.b    15
-            dc.b    $83,$00,$00,$17,$1E,$00,$00,$02,$EB
-            ds.b    15
-            dc.b    $84,$00,$00,$18,$FA,$00,$00,$03,$01
-            ds.b    15
-            dc.b    $85,$00,$00,$18,$46,$00,$00,$03,$2B
-            ds.b    15
-            dc.b    $86,$00,$00,$19,$D8,$00,$00,$03,$5E
-            ds.b    15
-            dc.b    $87,$00,$00,$1A,$D6,$00,$00,$03,$85
-            ds.b    15
-            dc.b    $88,$00,$00,$1C,$A4,$00,$00,$03,$A1
-            ds.b    15
-            dc.b    $89,$00,$00,$1D,$8C,$00,$00,$03,$B4
-            ds.b    15
-            dc.b    $8A,$00,$00,$20,$8E,$00,$00,$03,$C8
-            ds.b    15
-            dc.b    $8B,$00,$00,$21,$6A,$00,$00,$03,$D6
-            ds.b    15
-            dc.b    $8C,$00,$00,$22,$DA,$00,$00,$03,$FA
-            ds.b    15
-            dc.b    $8D,$00,$00,$25,$D0,$00,$00,$04,$11
-            ds.b    15
-            dc.b    $8E,$00,$00,$2D,$9C,$00,$00,$04,$25
-            ds.b    15
-            dc.b    $8F,$00,$00,$2E,$12,$00,$00,$04,$36
-            ds.b    15
-            dc.b    $90,$00,$00,$2E,$90,$00,$00,$04,$56
-            ds.b    15
-            dc.b    $91,$00,$00,$2F,$98,$00,$00,$04,$73
-            ds.b    15
-            dc.b    $92,$00,$00,$30,$42,$00,$00,$04,$9A
-            ds.b    15
-            dc.b    $93,$00,$00,$30,$B0,$00,$00,$04,$C2
-            ds.b    15
-            dc.b    $94,$00,$00,$31,$24,$00,$00,$04,$D3
-            ds.b    15
-            dc.b    $95,$00,$00,$32,$64,$00,$00,$04,$FA
-            ds.b    15
-            dc.b    $96,$00,$00,$35,$8A,$00,$00,$05,$0A
-            ds.b    15
-            dc.b    $97,$00,$00,$38,$32,$00,$00,$05,$1D
-            ds.b    15
-            dc.b    $9A,$00,$00,$38,$A8,$00,$00,$05,$27
-            ds.b    15
-            dc.b    $9B,$00,$08,$25,$0E,$00,$00,$05,$3D
-            ds.b    7
-            dc.b    $0C,$00,$00,$00,$2C,$00,$00,$00,$9C,$00,$08,$29,$DE,$00,$00,$05
-            dc.b    $5E
-            ds.b    7
-            dc.b    $1C,$00,$00,$00,$18,$00,$00,$00,$9D,$00,$08,$2C,$5E,$00,$00,$05
-            dc.b    $79
-            ds.b    7
-            dc.b    $80,$00,$00,$00,','
-            dc.b    'Portable mapper RAM data'
-            dc.b    $00
-            dc.b    'Portable mapper RAM uniqueness'
-            dc.b    $00
-            dc.b    'Portable VRAM data'
-            dc.b    $00
-            dc.b    'Portable VRAM address'
-            dc.b    $00
-            dc.b    'Serial Communications Controller register'
-            dc.b    $00
-            dc.b    'Serial Communications Controller internal loopback'
-            dc.b    $00
-            dc.b    'Serial Communications Controller timer'
-            dc.b    $00
-            dc.b    'Versatile Interface Adapter'
-            dc.b    $00
-            dc.b    'SCSI chip register'
-            dc.b    $00
-            dc.b    'Sound chip register'
-            dc.b    $00
-            dc.b    'Parameter RAM'
-            dc.b    $00
-            dc.b    'RAM Based Video controller register'
-            dc.b    $00
-            dc.b    'Floppy controller chip'
-            dc.b    $00
-            dc.b    'Floating point unit'
-            dc.b    $00
-            dc.b    'IIci type parity'
-            dc.b    $00
-            dc.b    'Fast Memory Controller register'
-            dc.b    $00
-            dc.b    'Fast Memory Controller cache'
-            dc.b    $00
-            dc.b    'Operating System Support chip register'
-            dc.b    $00
-            dc.b    'Operating System Support chip interrupt'
-            dc.b    $00
-            dc.b    'IIfx type parity'
-            dc.b    $00
-            dc.b    'Apple Desktop Bus microcontroller self'
-            dc.b    $00
-            dc.b    'Sound interrupt'
-            dc.b    $00
-            dc.b    'Color lookup table'
-            dc.b    $00
-            dc.b    'Video RAM'
-            dc.b    $00
-            dc.b    '53C96 Turbo SCSI chip'
-            dc.b    $00
-            dc.b    'SONIC Ethernet register bitmarch'
-            dc.b    $00
-            dc.b    'SONIC Ethernet on-chip DMA'
-            dc.b    $00
-            dc.b    'SONIC Ethernet protocol loopback'
-            dc.b    $00
+            dc.l    $80,MapRamDataTest-USTSubtests,.Name80-USTSubtests
+            dc.l    0,0,0
+            dc.l    $81,MapRamUniqTest-USTSubtests,.Name81-USTSubtests
+            dc.l    0,0,0
+            dc.l    $82,VramDataTest-USTSubtests,.Name82-USTSubtests
+            dc.l    0,0,0
+            dc.l    $83,VramAddrTest-USTSubtests,.Name83-USTSubtests
+            dc.l    0,0,0
+            dc.l    $84,SCCRegTest-USTSubtests,.Name84-USTSubtests
+            dc.l    0,0,0
+            dc.l    $85,SCCLoopTest-USTSubtests,.Name85-USTSubtests
+            dc.l    0,0,0
+            dc.l    $86,SCCTimerTest-USTSubtests,.Name86-USTSubtests
+            dc.l    0,0,0
+            dc.l    $87,VIATest-USTSubtests,.Name87-USTSubtests
+            dc.l    0,0,0
+            dc.l    $88,TestSCSI-USTSubtests,.Name88-USTSubtests
+            dc.l    0,0,0
+            dc.l    $89,TestASC-USTSubtests,.Name89-USTSubtests
+            dc.l    0,0,0
+            dc.l    $8A,PramTest-USTSubtests,.Name8A-USTSubtests
+            dc.l    0,0,0
+            dc.l    $8B,TestRBV-USTSubtests,.Name8B-USTSubtests
+            dc.l    0,0,0
+            dc.l    $8C,TestSWIM-USTSubtests,.Name8C-USTSubtests
+            dc.l    0,0,0
+            dc.l    $8D,Float_Test-USTSubtests,.Name8D-USTSubtests
+            dc.l    0,0,0
+            dc.l    $8E,TestPGC-USTSubtests,.Name8E-USTSubtests
+            dc.l    0,0,0
+            dc.l    $8F,FMCRegTest-USTSubtests,.Name8F-USTSubtests
+            dc.l    0,0,0
+            dc.l    $90,FMCCacheTest-USTSubtests,.Name90-USTSubtests
+            dc.l    0,0,0
+            dc.l    $91,OSSRegTest-USTSubtests,.Name91-USTSubtests
+            dc.l    0,0,0
+            dc.l    $92,OSSIntTest-USTSubtests,.Name92-USTSubtests
+            dc.l    0,0,0
+            dc.l    $93,RPUTest-USTSubtests,.Name93-USTSubtests
+            dc.l    0,0,0
+            dc.l    $94,EgretTest-USTSubtests,.Name94-USTSubtests
+            dc.l    0,0,0
+            dc.l    $95,TestSndInts-USTSubtests,.Name95-USTSubtests
+            dc.l    0,0,0
+            dc.l    $96,TestCLUT-USTSubtests,.Name96-USTSubtests
+            dc.l    0,0,0
+            dc.l    $97,TestVRAM-USTSubtests,.Name97-USTSubtests
+            dc.l    0,0,0
+            dc.l    $9A,TestC96-USTSubtests,.Name9A-USTSubtests
+            dc.l    0,0,0
+            dc.l    $9B,SONIC_BitMarch-USTSubtests,.Name9B-USTSubtests
+            dc.l    0,$C,$2C
+            dc.l    $9C,SONIC_CAMDMA-USTSubtests,.Name9C-USTSubtests
+            dc.l    0,$1C,$18
+            dc.l    $9D,SONIC_Loopback-USTSubtests,.Name9D-USTSubtests
+            dc.l    0,$80,$2C
+.Name80:
+            dc.b    'Portable mapper RAM data',0
+.Name81:
+            dc.b    'Portable mapper RAM uniqueness',0
+.Name82:
+            dc.b    'Portable VRAM data',0
+.Name83:
+            dc.b    'Portable VRAM address',0
+.Name84:
+            dc.b    'Serial Communications Controller register',0
+.Name85:
+            dc.b    'Serial Communications Controller internal loopback',0
+.Name86:
+            dc.b    'Serial Communications Controller timer',0
+.Name87:
+            dc.b    'Versatile Interface Adapter',0
+.Name88:
+            dc.b    'SCSI chip register',0
+.Name89:
+            dc.b    'Sound chip register',0
+.Name8A:
+            dc.b    'Parameter RAM',0
+.Name8B:
+            dc.b    'RAM Based Video controller register',0
+.Name8C:
+            dc.b    'Floppy controller chip',0
+.Name8D:
+            dc.b    'Floating point unit',0
+.Name8E:
+            dc.b    'IIci type parity',0
+.Name8F:
+            dc.b    'Fast Memory Controller register',0
+.Name90:
+            dc.b    'Fast Memory Controller cache',0
+.Name91:
+            dc.b    'Operating System Support chip register',0
+.Name92:
+            dc.b    'Operating System Support chip interrupt',0
+.Name93:
+            dc.b    'IIfx type parity',0
+.Name94:
+            dc.b    'Apple Desktop Bus microcontroller self',0
+.Name95:
+            dc.b    'Sound interrupt',0
+.Name96:
+            dc.b    'Color lookup table',0
+.Name97:
+            dc.b    'Video RAM',0
+.Name9A:
+            dc.b    '53C96 Turbo SCSI chip',0
+.Name9B:
+            dc.b    'SONIC Ethernet register bitmarch',0
+.Name9C:
+            dc.b    'SONIC Ethernet on-chip DMA',0
+.Name9D:
+            dc.b    'SONIC Ethernet protocol loopback',0
+
 USTCPUList:
-            dc.w    $000C,0,$0024,$000E,0,$0078,$0010,0
-            dc.w    $00CC,$000F,0,$0120,$000D,0,$0168,$00FD
-            dc.w    0,$01C2,$0001,$0084,$001D,$0001,$0085,$001D
-            dc.w    $0001,$0086,$001D,$0001,$0087,$001D,$0001,$0088
-            dc.w    $001D,$0001,$0089,$001D,$0001,$008A,$001C,$0001
-            dc.w    $008B,$001D,$0001,$008C,$001D,$0001,$008D,$001D
-            dc.w    $0001,$0094,$001C,$0001,$0095,$001C,$0001,$0096
-            dc.w    $001D,$FFFF,$FFFF,0,$0001,$0084,$001D,$0001
-            dc.w    $0085,$001D,$0001,$0086,$001D,$0001,$0087,$001D
-            dc.w    $0001,$0089,$001D,$0001,$0097,$001C,$0001,$0095
-            dc.w    $001C,$0001,$0094,$001C,$0001,$008A,$001C,$0001
-            dc.w    $009A,$001C,$0002,$009B,$001C,$0002,$009C,$001C
-            dc.w    $0002,$009D,$001C,$FFFF,$FFFF,0,$0001,$0084
-            dc.w    $001D,$0001,$0085,$001D,$0001,$0086,$001D,$0001
-            dc.w    $0087,$001D,$0001,$0089,$001D,$0001,$008C,$001D
-            dc.w    $0001,$0097,$001C,$0001,$0095,$001C,$0001,$008A
-            dc.w    $001C,$0001,$009A,$001C,$0002,$009B,$001C,$0002
-            dc.w    $009C,$001C,$0002,$009D,$001C,$FFFF,$FFFF,0
-            dc.w    $0001,$0084,$001D,$0001,$0085,$001D,$0001,$0086
-            dc.w    $001D,$0001,$0087,$001D,$0001,$0088,$001C,$0001
-            dc.w    $0089,$001D,$0001,$008D,$001D,$0001,$008C,$001D
-            dc.w    $0001,$0097,$001D,$0001,$0095,$001C,$0001,$008A
-            dc.w    $001C,$FFFF,$FFFF,0,$0001,$0084,$001D,$0001
-            dc.w    $0085,$001D,$0001,$0086,$001D,$0001,$0087,$001D
-            dc.w    $0001,$0088,$001D,$0001,$0089,$001D,$0001,$008A
-            dc.w    $001C,$0001,$008B,$001D,$0001,$008C,$001D,$0001
-            dc.w    $008D,$001D,$0001,$0094,$001C,$0001,$0095,$001C
-            dc.w    $0001,$0096,$001D,$0001,$0097,$001F,$FFFF,$FFFF
-            dc.w    0,$0001,$0084,$001D,$0001,$0086,$001D,$0001
-            dc.w    $0085,$001D,$0001,$0087,$001D,$0001,$0088,$001D
-            dc.w    $0001,$0089,$001D,$0001,$008B,$001D,$0001,$008C
-            dc.w    $001D,$0001,$008D,$001D,$0001,$008E,$001D,$0001
-            dc.w    $0080,$001C,$0001,$0081,$001C,$0001,$0082,$001C
-            dc.w    $0001,$0082,$001C,$0001,$008A,$001C,$0001,$0094
-            dc.w    $001C,$0001,$0095,$001C,$0001,$0096,$001C,$0001
-            dc.w    $0097,$001C,$FFFF,$FFFF
-            ds.b    12
+            dc.w    $C
+            dc.l    .CPUC-USTCPUList
+            dc.w    $E
+            dc.l    .CPUE-USTCPUList
+            dc.w    $10
+            dc.l    .CPU10-USTCPUList
+            dc.w    $F
+            dc.l    .CPUF-USTCPUList
+            dc.w    $D
+            dc.l    .CPUD-USTCPUList
+            dc.w    $FD
+            dc.l    .CPUFD-USTCPUList
+.CPUC:
+            dc.w    1,$84,$1D
+            dc.w    1,$85,$1D
+            dc.w    1,$86,$1D
+            dc.w    1,$87,$1D
+            dc.w    1,$88,$1D
+            dc.w    1,$89,$1D
+            dc.w    1,$8A,$1C
+            dc.w    1,$8B,$1D
+            dc.w    1,$8C,$1D
+            dc.w    1,$8D,$1D
+            dc.w    1,$94,$1C
+            dc.w    1,$95,$1C
+            dc.w    1,$96,$1D
+            dc.w    $FFFF,$FFFF,0
+.CPUE:
+            dc.w    1,$84,$1D
+            dc.w    1,$85,$1D
+            dc.w    1,$86,$1D
+            dc.w    1,$87,$1D
+            dc.w    1,$89,$1D
+            dc.w    1,$97,$1C
+            dc.w    1,$95,$1C
+            dc.w    1,$94,$1C
+            dc.w    1,$8A,$1C
+            dc.w    1,$9A,$1C
+            dc.w    2,$9B,$1C
+            dc.w    2,$9C,$1C
+            dc.w    2,$9D,$1C
+            dc.w    $FFFF,$FFFF,0
+.CPU10:
+            dc.w    1,$84,$1D
+            dc.w    1,$85,$1D
+            dc.w    1,$86,$1D
+            dc.w    1,$87,$1D
+            dc.w    1,$89,$1D
+            dc.w    1,$8C,$1D
+            dc.w    1,$97,$1C
+            dc.w    1,$95,$1C
+            dc.w    1,$8A,$1C
+            dc.w    1,$9A,$1C
+            dc.w    2,$9B,$1C
+            dc.w    2,$9C,$1C
+            dc.w    2,$9D,$1C
+            dc.w    $FFFF,$FFFF,0
+.CPUF:
+            dc.w    1,$84,$1D
+            dc.w    1,$85,$1D
+            dc.w    1,$86,$1D
+            dc.w    1,$87,$1D
+            dc.w    1,$88,$1C
+            dc.w    1,$89,$1D
+            dc.w    1,$8D,$1D
+            dc.w    1,$8C,$1D
+            dc.w    1,$97,$1D
+            dc.w    1,$95,$1C
+            dc.w    1,$8A,$1C
+            dc.w    $FFFF,$FFFF,0
+.CPUD:
+            dc.w    1,$84,$1D
+            dc.w    1,$85,$1D
+            dc.w    1,$86,$1D
+            dc.w    1,$87,$1D
+            dc.w    1,$88,$1D
+            dc.w    1,$89,$1D
+            dc.w    1,$8A,$1C
+            dc.w    1,$8B,$1D
+            dc.w    1,$8C,$1D
+            dc.w    1,$8D,$1D
+            dc.w    1,$94,$1C
+            dc.w    1,$95,$1C
+            dc.w    1,$96,$1D
+            dc.w    1,$97,$1F
+            dc.w    $FFFF,$FFFF,0
+.CPUFD:
+            dc.w    1,$84,$1D
+            dc.w    1,$86,$1D
+            dc.w    1,$85,$1D
+            dc.w    1,$87,$1D
+            dc.w    1,$88,$1D
+            dc.w    1,$89,$1D
+            dc.w    1,$8B,$1D
+            dc.w    1,$8C,$1D
+            dc.w    1,$8D,$1D
+            dc.w    1,$8E,$1D
+            dc.w    1,$80,$1C
+            dc.w    1,$81,$1C
+            dc.w    1,$82,$1C
+            dc.w    1,$82,$1C
+            dc.w    1,$8A,$1C
+            dc.w    1,$94,$1C
+            dc.w    1,$95,$1C
+            dc.w    1,$96,$1C
+            dc.w    1,$97,$1C
+            dc.w    $FFFF,$FFFF,0
+            ds.b    10

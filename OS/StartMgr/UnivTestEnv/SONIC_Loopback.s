@@ -1,5 +1,7 @@
             include "Include/ROMHeader.s"
 
+            EXPORT  SONIC_Loopback
+
             SECTION "SONIC_Loopback",CODE,ALIGN[16]
 
 SONIC_Loopback:

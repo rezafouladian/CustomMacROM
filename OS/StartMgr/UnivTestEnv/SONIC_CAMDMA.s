@@ -1,5 +1,7 @@
             include "Include/ROMHeader.s"
 
+            EXPORT  SONIC_CAMDMA
+
             SECTION "SONIC_CAMDMA",CODE,ALIGN[16]
 
 SONIC_CAMDMA:

@@ -1,9 +1,183 @@
 NonCritProc:
 VramDataTest:
+            ; TODO: Only run on Portable hardware
+            movea.l A6,A3
+            lea     $FA8000,A0                      ; Video_Base - TODO save to equates
+            lea     $FB0000,A1                      ; End of Video_Base - TODO save to equates
+            BSR6    Mod3Test
+.L1:
+            tst.l   D6
+            bne.b   .vidramfail
+            BSR6    RevMod3Test
+.vidramfail:
+            move.l  D6,D0
+            asr.w   #8,D0
+            or.b    D0,D6
+            movea.l A3,A6
+            jmp     (A6)
 VramAddrTest:
+            ; TODO: Only run on Portable hardware
+            moveq   #0,D0
+            lea     $FA8000,A0                      ; Video Base
+            move.w  #$4000,D0
+            moveq   #$1E,D1
+            move.w  #$E0,D2
+.wloop:
+            move.b  D1,(A0,D0.w)
+            eori.w  #$7FFF,D0
+            move.b  D2,(A0,D0.w)
+            subq.b  #1,D1
+            ror.w   #4,D2
+            subq.b  #1,D2
+            rol.w   #4,D2
+            eori.w  #$7FFF,D0
+            lsr.w   #1,D0
+            bne.b   .wloop
+            move.w  #$4000,D0
+            moveq   #$1E,D1
+            move.w  #$E0,D2
+.rdloop:
+            move.b  (A0,D0.w),D3
+            cmp.b   D1,D3
+            bne.b   .failones
+            eori.w  #$7FFF,D0
+            move.b  (A0,D0.w),D3
+            cmp.b   D2,D3
+            bne.b   .failzeroes
+            subq.b  #1,D1
+            ror.w   #4,D2
+            subq.b  #1,D2
+            rol.w   #4,D2
+            eori.w  #$7FFF,D0
+            lsr.w   #1,D0
+            bne.b   .rdloop
+            bra.b   .done
+.failones:
+            move.w  D0,D6
+            moveq   #$10,D2
+            asl.l   D2,D6
+            move.b  D1,D6
+            asl.w   #8,D6
+            move.b  D3,D6
+            bra.b   .done
+.failzeroes:
+            move.w  D0,D6
+            moveq   #$10,D1
+            asl.l   D1,D6
+            move.b  D2,D6
+            asl.w   #8,D6
+            move.b  D3,D6
+.done:
+            RTS6
 MapRamUniqTest:
+            ; TODO: Only run on Portable hardware
+            lea     $FC0000,A0                      ; MapperBase - TODO save to equates
+            lea     MapTestTable2,A1
+            movea.l A1,A2
+            moveq   #1,D1
+.wlpf:
+            move.b  (A1)+,(A0,D1.w)
+            addq.l  #2,D1
+            cmpi.b  #$1F,D1
+            ble.b   .wlpf
+            lea     .L1,A3
+            bra.b   .rdfwd1
+.L1:
+            tst.l   D6
+            bne.b   .Exit
+            lea     MapRamUniqTestEnd,A1
+            moveq   #$1F,D1
+.L2:
+            move.b  -(A1),(A0,D1.w)
+            subq.l  #2,D1
+            bpl.b   .L2
+            lea     .Exit,A3
+            bra.b   .rdfwd1
+.Exit:
+            RTS6
+.rdfwd1:
+            moveq   #1,D1
+            movea.l A2,A1
+.rdfwd2:
+            move.b  (A0,D1.w),D3
+            andi.b  #7,D3
+            cmp.b   (A1)+,D3
+            bne.b   .failrd
+            addq.l  #$2,D1
+            cmpi.b  #$1F,D1
+            ble.b   .rdfwd2
+            bra.b   .passrd
+.failrd:
+            move.b  #$10,D0
+            move.b  D1,D6
+            asl.l   D0,D6
+            move.b  -(A1),D6
+            asl.w   #8,D6
+            move.b  D3,D6
+.passrd:
+            jmp     (A3)
+MapTestTable:
+            dc.b    %111
+            dc.b    %000
+            dc.b    %001
+            dc.b    %010
+            dc.b    %100
+            dc.b    %110
+            dc.b    %101
+            dc.b    %011
+MapTestTableSize:
+            dc.w    @-MapTestTable-1
+MapTestTable2:
+            dc.b    0
+            dc.b    1
+            dc.b    2
+            dc.b    3
+            dc.b    4
+            dc.b    5
+            dc.b    6
+            dc.b    7
+            dc.b    7
+            dc.b    6
+            dc.b    5
+            dc.b    4
+            dc.b    3
+            dc.b    2
+            dc.b    1
+.L1:
+            dc.b    0
+MapRamUniqTestEnd:
 MapRamDataTest:
-            moveq   #-1,D6
+            ; TODO: Only run on Portable hardware
+            lea     $FC0000,A0                      ; MapperBase - TODO save to equates
+            lea     MapTestTable,A1
+            move.w  MapTestTableSize,D0
+.mwlp2:
+            moveq   #1,D1
+            move.b  (A1,D0.w),D2
+.mwlp1:
+            move.b  D2,(A0,D1.w)
+            addq.l  #2,D1
+            cmpi.b  #$1F,D1
+            ble.b   .mwlp1
+            moveq   #1,D1
+.mrdlp1:
+            move.b  (A0,D1.w),D3
+            andi.b  #%111,D3
+            cmp.b   D2,D3
+            bne.b   .failmapram
+            addq.l  #2,D1
+            cmpi.b  #$1F,D1
+            ble.b   .mrdlp1
+            dbf     D0,.mwlp2
+            bra.b   .Exit
+.failmapram:
+            move.b  #$10,D0
+            move.b  D1,D6
+            asl.l   D0,D6
+            move.b  D2,D6
+            asl.w   #8,D6
+            move.b  D3,D6
+.Exit:
             RTS6
 SetSCCIOPBypass:
             move.b  #$32,(-$1C,A3)
@@ -47,13 +221,13 @@ GetSCCVIABases:
             bset    #3,($600,A2)
             addq.w  #2,A3
             rts
-Restore_USTNonCritTsts:
-            lea     LocalSCCInt.L3,A0
+Restore:
+            lea     ResetTbl,A0
             bsr.b   writescc
-            lea     LocalSCCInt.L4,A0
+            lea     DefaultTbl,A0
             bsr.b   writescc
             subq.w  #2,A3
-            lea     LocalSCCInt.L4,A0
+            lea     DefaultTbl,A0
             bsr.b   writescc
             rts
 writescc:
@@ -128,23 +302,23 @@ SCCLoopTest:
             bclr    #$F,D3
             movec   D3,CACR
             bsr.w   GetSCCVIABases
-            lea     LocalSCCInt.L2,A0
+            lea     MainTbl,A0
             bsr.w   writescc
-            lea     LocalSCCInt.L5,A0
+            lea     LoopTbl,A0
             bsr.w   writescc
             bsr.w   scclp
             bne.b   .L1
             bsr.w   writescc
-            lea     LocalSCCInt.L2,A0
+            lea     MainTbl,A0
             bsr.w   writescc
-            lea     LocalSCCInt.L5,A0
+            lea     LoopTbl,A0
             bsr.w   writescc
             bsr.w   scclp
             addq.w  #2,A3
             beq.b   .L1
             addi.w  #$10,D6
 .L1:
-            bsr.w   Restore_USTNonCritTsts
+            bsr.w   Restore
             move.l  (SP)+,D3
             movec   D3,CACR
             move    (SP)+,SR
@@ -190,9 +364,9 @@ regLoop:
             rts
 SCCRegTest:
             bsr.w   GetSCCVIABases
-            lea     LocalSCCInt.L3,A0
+            lea     ResetTbl,A0
             bsr.w   writescc
-            lea     LocalSCCInt.L7,A4
+            lea     regtests,A4
 .L1:
             move.b  (A4)+,D2
             bmi.b   .L2
@@ -202,7 +376,7 @@ SCCRegTest:
             bra.b   .L5
 .L2:
             subq.w  #2,A3
-            lea     LocalSCCInt.L8,A4
+            lea     bregtests,A4
 .L3:
             move.b  (A4)+,D2
             bmi.b   .L4
@@ -212,7 +386,7 @@ SCCRegTest:
 .L4:
             addq.w  #2,A3
 .L5:
-            bsr.w   Restore_USTNonCritTsts
+            bsr.w   Restore
             RTS6
 DisableInts:
             movea.l (SP)+,A1
@@ -221,23 +395,23 @@ DisableInts:
             beq.b   .L2
             movea.l ($48,A0),A2
             moveq   #$E,D1
-.L1:
+.loop:
             move.b  (0,A2,D1.w),-(SP)
             clr.b   (0,A2,D1.w)
-            dbra    D1,.L1
+            dbra    D1,.loop
 .L2:
             btst    #$B,D0
-            beq.b   .L3
+            beq.b   .rbv
             movea.l ($2C,A0),A2
             move.b  ($1C00,A2),-(SP)
             move.b  #$7F,($1C00,A2)
-.L3:
+.rbv:
             btst    #$D,D0
-            beq.b   .L4
+            beq.b   .exit
             movea.l ($34,A0),A2
             move.b  ($13,A2),-(SP)
             move.b  #$7F,($13,A2)
-.L4:
+.exit:
             movea.l (8,A0),A2
             move.b  ($1C00,A2),-(SP)
             move.b  #$7F,($1C00,A2)
@@ -285,7 +459,7 @@ SCCTimerTest:
             move.l  (A5),-(SP)
             lea     LocalSCCInt,A1
             move.l  A1,(A5)
-            lea     LocalSCCInt.L6,A0
+            lea     TimerTbl,A0
             bsr.w   writescc
             moveq   #1,D6
             moveq   #-1,D1
@@ -315,7 +489,7 @@ SCCTimerTest:
             blt.b   .L5
             moveq   #0,D6
 .L5:
-            lea     LocalSCCInt.L3,A0
+            lea     ResetTbl,A0
             bsr.w   writescc
             ori     #$700,SR
             movec   VBR,A5
@@ -333,24 +507,24 @@ LocalSCCInt:
             move.l  D2,D5
 .L1:
             addq.w  #1,D1
-            tst.b   ($1C00,A2)
-            tst.b   ($1A00,A2)
+            tst.b   (vIER,A2)
+            tst.b   (vIFR,A2)
             rte
-.L2:
+MainTbl:
             dc.w    $0011,$09C0,$044C,$0B50,$0F00,$0C00,$0D00,$0E01
             dc.w    $03C1,$056A
-.L3:
+ResetTbl:
             dc.w    $0001,$09C0
-.L4:
+DefaultTbl:
             dc.w    $0007,$0F08,$0010,$0101,$0908
-.L5:
+LoopTbl:
             dc.w    $0003,$0E11,$0568
-.L6:
+TimerTbl:
             dc.w    $0011,$09C0,$0CFF,$0DFF,$0E00,$0E03,$0F02,$0010
             dc.w    $0101,$090A
-.L7:
+regtests:
             dc.w    $02FF,$0CFF,$0DFF,$0FFA,$FFFF
-.L8:
+bregtests:
             dc.w    $0200,$0CFF,$0DFF,$0FFA,$FFFF
 VIATest:
             bsr.w   DisableInts
@@ -368,19 +542,19 @@ VIATest:
             moveq   #0,D6
             move.l  D0,D1
             movea.l (8,A0),A2
-            andi.b  #$1F,($1600,A2)
-            ori.b   #$40,($1600,A2)
-            move.b  #$62,($1A00,A2)
-            move.b  #$E2,($1C00,A2)
+            andi.b  #$1F,(vACR,A2)
+            ori.b   #$40,(vACR,A2)
+            move.b  #$62,(vIFR,A2)
+            move.b  #$E2,(vIER,A2)
             moveq   #0,D3
             moveq   #0,D4
             moveq   #0,D5
-            move.b  #$FF,($A00,A2)
-            move.b  #$FF,($1200,A2)
-            move.b  #$FF,($800,A2)
-            move.b  #$FF,($1000,A2)
-            move.b  #2,($A00,A2)
-            move.b  #$3F,($1200,A2)
+            move.b  #$FF,(vT1CH,A2)
+            move.b  #$FF,(vT2CH,A2)
+            move.b  #$FF,(vT1C,A2)
+            move.b  #$FF,(vT2C,A2)
+            move.b  #2,(vT1CH,A2)
+            move.b  #$3F,(vT2CH,A2)
             move.l  #$F0000,D0
             move    #$2000,SR
 .L2:
@@ -575,7 +749,7 @@ TestSCSI:
             RTS6
 TestASC:
             btst    #$C,D0
-            beq.w   sub_40847FC4.L12
+            beq.w   noASC
             movem.l D0-D5/A0-A4,-(SP)
             move    SR,-(SP)
             ori     #$700,SR
@@ -584,40 +758,40 @@ TestASC:
             moveq   #0,D4
             movea.l (8,A0),A2
             movea.l ($30,A0),A1
-            move.b  ($800,A1),D3
+            move.b  (ascVersion,A1),D3
             andi.b  #$F0,D3
-            cmpi.b  #$E0,D3
-            bne.b   .L1
-            lea     sub_40847FC4.L8,A4
-            lea     sub_40847FC4.L9,A3
-            bra.b   .L5
-.L1:
-            cmpi.b  #$B0,D3
-            bne.b   .L2
-            lea     sub_40847FC4.L6,A4
-            lea     sub_40847FC4.L7,A3
-            bra.b   .L5
-.L2:
+            cmpi.b  #elsieSound,D3
+            bne.b   .NotElsie
+            lea     sndrnVISA,A4
+            lea     sndrdVISA,A3
+            bra.b   .GoTest
+.NotElsie:
+            cmpi.b  #batmanSound,D3
+            bne.b   .NotOrigBatman
+            lea     sndrnBatman,A4
+            lea     sndrdBatman,A3
+            bra.b   .GoTest
+.NotOrigBatman:
             move.w  D2,D3
             lsr.w   #8,D3
             cmpi.b  #$C,D3
             bne.b   .L3
-            lea     sub_40847FC4.L2,A4
-            lea     sub_40847FC4.L4,A3
-            bra.b   .L5
+            lea     sndrnio,A4
+            lea     sndrdio,A3
+            bra.b   .GoTest
 .L3:
-            lea     sub_40847FC4.L10,A4
-            lea     sub_40847FC4.L11,A3
+            lea     sndrnold,A4
+            lea     sndrdold,A3
             move.b  #$1C,($806,A1)
             move.b  ($806,A1),D3
             andi.b  #$1C,D3
-            bne.b   .L5
-            lea     sub_40847FC4.L3,A4
-            lea     sub_40847FC4.L5,A3
-            bra.b   .L5
-.L4:
+            bne.b   .GoTest
+            lea     sndrnnew,A4
+            lea     sndrdnew,A3
+            bra.b   .GoTest
+.NextReg:
             addq.l  #2,A4
-.L5:
+.GoTest:
             move.l  (A4)+,D3
             bmi.b   .L7
             subq.w  #1,D3
@@ -631,7 +805,7 @@ TestASC:
             swap    D3
             cmp.b   D4,D5
             dbne    D3,.L6
-            beq.b   .L4
+            beq.b   .NextReg
             swap    D3
             move.l  #$10000,D6
             move.w  D3,D6
@@ -708,7 +882,7 @@ TestASC:
             move.w  A2,D6
             andi.w  #$3FF,D6
 .L17:
-            bsr.b   sub_40847FC4
+            bsr.b   snd_reg_init
             btst    #$B,D0
             beq.b   .L18
             movea.l ($2C,A0),A2
@@ -722,58 +896,58 @@ TestASC:
             move    (SP)+,SR
             movem.l (SP)+,D0-D5/A0-A4
             RTS6
-sub_40847FC4:
+snd_reg_init:
             move.w  D2,D3
             lsr.w   #8,D3
             cmpi.b  #$C,D3
-            bne.b   .L1
-            move.b  #1,($80A,A1)
-            tst.b   ($804,A1)
-            clr.b   ($80A,A1)
-.L1:
-            move.b  #1,($801,A1)
-            clr.b   ($802,A1)
-            move.b  #$80,($803,A1)
-            clr.b   ($803,A1)
-            tst.b   ($804,A1)
-            clr.b   ($805,A1)
-            clr.b   ($806,A1)
-            clr.b   ($807,A1)
-            clr.b   ($80F,A1)
+            bne.b   .ASC
+            move.b  #1,(ascPlayRecA,A1)
+            tst.b   (ascFifoInt,A1)
+            clr.b   (ascPlayRecA,A1)
+.ASC:
+            move.b  #1,(ascMode,A1)
+            clr.b   (ascChipControl,A1)
+            move.b  #$80,(ascFifoControl,A1)
+            clr.b   (ascFifoControl,A1)
+            tst.b   (ascFifoInt,A1)
+            clr.b   (ascWaveOneShot,A1)
+            clr.b   (ascVolControl,A1)
+            clr.b   (ascClockRate,A1)
+            clr.b   (ascTestReg,A1)
             rts
-.L2:
+sndrnio:
             dc.w    $080A,$0008,$0083
-.L3:
+sndrnnew:
             dc.w    $0801,$0004,$00FF,$0802,$000D,$007F,$0803,$0003
             dc.w    $00FF,$0804,$0006,$00FF,$0805,$000C,$00FF,$0807
             dc.w    $0004,$00FF,$FFFF,$FFFF,$FFFF
-.L4:
+sndrdio:
             dc.w    $0001,$0203,$8182,$8300
-.L5:
+sndrdnew:
             dc.w    $0001,$0200,$0001,$0204,$0810,$1E1D,$1B17,$0F1F
             dc.w    0,$8000,$0001,$0204,$0800,$0080,$0102,$0408
             dc.w    $070B,$0D0E,$0F00,$0002,$0300
-.L6:
+sndrnBatman:
             dc.w    $0801,$0003,$0003,$0806,$0008,$00E0,$080A,$0003
             dc.w    $0001,$0F08,$0009,$00FF,$0F28,$0009,$00FF,$FFFF
             dc.w    $FFFF,$FFFF
-.L7:
+sndrdBatman:
             dc.w    $0001,0,$2040,$6080,$A0C0,$E000,$0100,$0001
             dc.w    $0203,$8081,$8283,0,$0102,$0380,$8182,$8300
-.L8:
+sndrnVISA:
             dc.w    $0801,$0001,$00FF,$0802,$0001,$007F,$0806,$0008
             dc.w    $00FF,$080A,$0005,$00FF,$FFFF,$FFFF,$FFFF
-.L9:
+sndrdVISA:
             dc.w    $0101,$0020,$4060,$80A0,$C0E0,$0001,$0203,0
-.L10:
+sndrnold:
             dc.w    $0801,$0004,$00FF,$0802,$0005,$007F,$0803,$0009
             dc.w    $00FF,$0804,$0006,$00FF,$0805,$000C,$00FF,$0807
             dc.w    $0004,$00FF,$FFFF,$FFFF,$FFFF
-.L11:
+sndrdold:
             dc.w    $0001,$0200,$0001,$0203,0,$0102,$8003,$8182
             dc.w    $8300,$0001,$0204,$0800,$0080,$0102,$0408,$070B
             dc.w    $0D0E,$0F00,$0002,$0300
-.L12:
+noASC:
             moveq   #-1,D6
             RTS6
 PramTest:

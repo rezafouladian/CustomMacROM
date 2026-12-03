@@ -5,7 +5,7 @@
             IMPORT  BadDisk_L1,BaseOfROM,BOOTBEEP6,CritErr,EgretInit,ErrorBeep1
             IMPORT  ErrorBeep2,ErrorBeep3,ErrorBeep4,GetHardwareInfo,GI_AllocPermMem,GI_ExecuteTest
             IMPORT  GI_FindSubtest,GI_InitInterface,GI_InstallSubtest,GI_InstallTest,ROMVersion,SendEgretCmd
-            IMPORT  SizeMemory,StartInit1,StBoot
+            IMPORT  SizeMemory,SONIC_BitMarch,SONIC_CAMDMA,SONIC_Loopback,SONIC_Test,StartInit1,StBoot
 
             SECTION "USTStartTest",CODE,ALIGN[16]
 

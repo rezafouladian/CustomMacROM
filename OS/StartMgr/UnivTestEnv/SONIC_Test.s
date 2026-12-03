@@ -2,6 +2,8 @@
 
             IMPORT  SONIC_InterruptHandler
 
+            EXPORT  SONIC_Test
+
             SECTION "SONIC_Test",CODE,ALIGN[16]
 
 Timeout:
