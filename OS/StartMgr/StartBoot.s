@@ -1,6 +1,6 @@
             include "Include/ROMHeader.s"
 
-            EXPORT  InitEvents,MyBoot,CenterRect
+            EXPORT  InitEvents,MyBoot,CenterRect,InitSys7Toolbox
 
             IMPORT  InitADBDrvr,AddVidDevice,CLOSENETBOOTPATCH,OpensDrvr,EraseMyIcon,FindStartupDevice,LateLoad
 
@@ -570,6 +570,8 @@ InitEvents:
             bne.b   .L1
             move.w  #$FFEF,-(A1)
             clr.w   KeyLast
+            rts
+InitSys7Toolbox:
             rts
 
             EVEN

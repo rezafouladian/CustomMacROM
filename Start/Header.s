@@ -3,7 +3,7 @@
             EXPORT  BadDisk_L1,BaseOfROM,Critical,ROMVersion,StBoot
 
             IMPORT  CritErr,DispTable,GOOFYDoEject,RomRsrcHead,InitDispatcher,EMT1010,BadTrap,StartSDeclMgr,InitMemVect,SwitchMMU
-            IMPORT  StartBoot
+            IMPORT  StartBoot,EraseMyIcon,InitSys7Toolbox
 
             SECTION "Header",CODE[$40800000]
 
@@ -12,8 +12,8 @@ BaseOfROM:
 StartPC:
             dc.l    ResetEntry-BaseOfROM
 ROMVersion:
-            dc.b    $6
-            dc.b    $7C
+            dc.b    $7
+            dc.b    $7D
 StBoot:
             jmp     StartBoot(PC)
 BadDisk:
@@ -39,6 +39,12 @@ RomLoc:
             dc.b    $0
             dc.l    0,0,0,0                         ; Byte lane checksums
             dc.l    1024*1024                       ; Size of ROM
+EraseIconOff:
+            dc.l    EraseMyIcon-BaseOfROM
+InitSys7ToolboxOff:
+            dc.l    InitSys7Toolbox-BaseOfROM
+SubVers:
+            dc.w    2
 ForeignOS:
             dc.l    InitDispatcher-BaseOfROM
             dc.l    EMT1010-BaseOfROM
