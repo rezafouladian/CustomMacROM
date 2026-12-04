@@ -2967,6 +2967,152 @@ TestVRAM:
 .L7:
             moveq   #-1,D6
             rts
+
+; TestPWM 
+; (Macintosh Classic II only)
+TestPWM:
+            move.b  ($13,A1),D3                     ; Decoder kind
+            cmpi.b  #7,D3                           ; Apollo decoder?
+            bne.w   .NA
+            moveq   #0,D6
+            moveq   #0,D3
+            lea     .PWMTable(PC),A3
+            lea     $50F18000,A2                    ; PWM register
+            move.b  (A2),D4                         ; Save the current value
+.Loop:
+            move.b  (A3,D3.w),D1
+            beq.w   .Done                           ; End of table
+            move.b  D1,(A2)
+            move.b  (A2),D2
+            cmp.b   D1,D2
+            bne.w   .Fail
+            move.b  D4,(A2)                         ; Restore value
+            addq.w  #1,D3
+            bra.b   .Loop
+.Fail:
+            move.b  #$16,(A2)
+            move.b  D1,D6                           ; D6 = written/read
+            rol.w   #8,D6
+            move.b  D2,D6
+            bra.b   .Done
+.NA:
+            moveq   #-1,D6
+.Done:
+            RTS6
+.PWMTable:
+            dc.b    $1E,$2F,$17,$0B,$05,$22,$31,$38,$1C,$0E,$27,$13,$09,$24,$12,$29
+            dc.b    $34,$1A,$2D,$36,$3B,$1D,$2E,$37,$1B,$0D,$26,$33,$19,$2C,$16,$2B
+            dc.b    $15,$2A,$35,$3A,$3D,$3E,$3F,$1F,$0F,$07,$03,$01,$20,$10,$08,$04
+            dc.b    $02,$21,$30,$18,$0C,$06,$23,$11,$28,$14,$0A,$25,$32,$39,$3C,$00
+
+; TimeSoundInts
+; (Macintosh Classic II only)
+TimeSoundInts:
+            btst    #$C,D0                          ; Have an ASC?
+            beq.b   .noASC
+            movea.l ($30,A0),A1                     ; ASC base
+            move.b  (ascVersion,A1),D3
+            andi.b  #$F0,D3
+            cmpi.b  #elsieSound,D3
+            beq.b   .Start
+.noASC:
+            moveq   #-1,D6
+            bra.l   .Return
+.Start:
+            movem.l D0-D5/A0-A6,-(SP)
+            move    SR,-(SP)
+            movea.l (8,A0),A2                       ; VIA1 base
+            move.b  (vIER,A2),-(SP)
+            ori     #$700,SR
+            lea     .Counts(PC),A3
+            lea     .Modes(PC),A4
+            lea     .TimerHi(PC),A5
+            lea     .TimerLo(PC),A6
+            moveq   #0,D6
+.NextRate:
+            moveq   #0,D5
+            andi.b  #$1F,(vACR,A2)                  ; Timer 1 one-shot
+            move.b  #$7F,(vIER,A2)                  ; Disable VIA1 interrupts
+            move.b  (A4,D6.w),(ascPlayRecA,A1)
+            bne.l   .Running
+            moveq   #0,D6
+            bra.l   .Exit
+.Running:
+            move.b  #$80,(ascFifoControl,A1)        ; Clear FIFO
+            clr.b   (ascFifoControl,A1)
+            btst    #0,(ascPlayRecA,A1)
+            bne.b   .Restart
+            bsr.w   .FillFIFO
+.Restart:
+            move.b  #$FF,(vT1CH,A2)
+            move.b  (A6,D6.w),(vT1C,A2)
+            move.b  (A5,D6.w),(vT1CH,A2)            ; Start timer 1
+.Poll:
+            move.b  (vIFR,A2),D0
+            btst    #6,D0                           ; Timer 1 expired?
+            bne.b   .Timeout
+            move.b  (A3,D6.w),D3
+            cmp.b   (ascFifoInt,A1),D3
+            beq.w   .GotInt
+            tst.b   (vBufA,A2)
+            bra.b   .Poll
+.Timeout:
+            addq.l  #1,D6
+            cmpi.b  #6,D6
+            beq.b   .Restart
+            cmpi.b  #7,D6
+            beq.b   .L1
+            bra.b   .L2
+.L1:
+            addi.l  #-1,D6
+.L2:
+            moveq   #$18,D5
+            rol.l   D5,D6
+            andi.l  #$FF000000,D6
+            bra.l   .Exit
+.GotInt:
+            move.b  (vT1CH,A2),D5
+            rol.w   #8,D5
+            move.b  (vT1C,A2),D5
+            cmpi.l  #$200,D5
+            bgt.b   .Error
+            addq.l  #1,D6
+            bra.w   .NextRate
+.Error:
+            cmpi.b  #6,D6
+            beq.b   .L3
+            addq.l  #1,D6
+.L3:
+            moveq   #$18,D3
+            rol.l   D3,D6
+            andi.l  #$FF000000,D6
+            or.l    D5,D6
+.Exit:
+            move.b  #2,(ascPlayRecA,A1)
+            move.b  #$7F,(vIER,A2)
+            move.b  (SP)+,D1
+            ori.b   #$80,D1
+            move.b  D1,(vIER,A2)                    ; Restore VIA1 interrupts
+            move    (SP)+,SR
+            movem.l (SP)+,D0-D5/A0-A6
+.Return:
+            RTS6
+.Counts:
+            dc.b    $01,$03,$01,$03,$01,$03,$03,$00
+.Modes:
+            dc.b    $02,$02,$03,$03,$01,$01,$00,$00
+.TimerHi:
+            dc.b    $44,$8A,$46,$8D,$8D,$19,$FF,$00
+.TimerLo:
+            dc.b    $CD,$E8,$CD,$E8,$E8,$82,$FF,$00
+.FillFIFO:
+            move.w  #$3FE,D3
+            move.b  #$16,D4
+.FillLoop:
+            move.b  D4,(A1)
+            dbra    D3,.FillLoop
+            rts
+; TestC96
 TestC96:
             move.l  A6,-(SP)
             btst    #$18,D0

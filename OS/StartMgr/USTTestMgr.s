@@ -59,9 +59,9 @@ cmd4:
             bge.b   TestMgrExit
             movea.l UnivInfoPtr,A2
             move.l  A2,USP
-            add.w   D1,D1
+            lsl.w   #2,D1
             lea     TJump,A5
-            adda.w  (A5,D1.w),A5
+            adda.l  (A5,D1.w),A5
 .loop:
             lea     .L1,A6
             RTS5
@@ -105,10 +105,9 @@ cmd6:
             bgt.b   .cntPass
             btst    D1,D7
             beq.b   .next
-            add.w   D1,D1
+            lsl.w   #2,D1                           ; (test num + 8)*4
             lea     TJump,A5
-            adda.w  (-$10,A5,D1.w),A5
-            add.w   D1,D1
+            adda.l  (-32,A5,D1.w),A5
             lea     .return-32(PC,D1.w),A6
             RTS5
 .return:
@@ -149,9 +148,9 @@ cmd8:
             subi.w  #$80,D1
             cmp.w   MaxNTest,D1
             bge.b   .exit
-            add.w   D1,D1
+            lsl.w   #2,D1
             lea     NJump,A5
-            adda.w  (0,A5,D1.w),A5
+            adda.l  (0,A5,D1.w),A5
 .test:
             movea.l UnivInfoPtr,A1
             movea.l A1,A0
@@ -331,51 +330,51 @@ TestName:
 .L11:
             bra.w   TestMgrExit
 TJump:
-            dc.w    SizeMem-TJump
-            dc.w    DataBusTest-TJump
-            dc.w    Mod3Test-TJump
-            dc.w    AddrLineTest-TJump
-            dc.w    RomTest-TJump
-            dc.w    RevMod3Test-TJump
-            dc.w    ExtRAMTest-TJump
-            dc.w    MovInvTest-TJump
-            dc.w    SizeV8VRAMShell-TJump
-            dc.w    NoTest-TJump
+            dc.l    SizeMem-TJump
+            dc.l    DataBusTest-TJump
+            dc.l    Mod3Test-TJump
+            dc.l    AddrLineTest-TJump
+            dc.l    RomTest-TJump
+            dc.l    RevMod3Test-TJump
+            dc.l    ExtRAMTest-TJump
+            dc.l    MovInvTest-TJump
+            dc.l    SizeV8VRAMShell-TJump
+            dc.l    NoTest-TJump
 MaxTest:
-            dc.w    10
+            dc.w    (MaxTest-TJump)>>2
 NJump:
-            dc.w    MapRamDataTest-NJump
-            dc.w    MapRamUniqTest-NJump
-            dc.w    VramDataTest-NJump
-            dc.w    VramAddrTest-NJump
-            dc.w    SCCRegTest-NJump
-            dc.w    SCCLoopTest-NJump
-            dc.w    SCCTimerTest-NJump
-            dc.w    VIATest-NJump
-            dc.w    TestSCSI-NJump
-            dc.w    TestASC-NJump
-            dc.w    PramTest-NJump
-            dc.w    TestRBV-NJump
-            dc.w    TestSWIM-NJump
-            dc.w    Float_Test-NJump
-            dc.w    TestPGC-NJump
-            dc.w    FMCRegTest-NJump
-            dc.w    FMCCacheTest-NJump
-            dc.w    OSSRegTest-NJump
-            dc.w    OSSIntTest-NJump
-            dc.w    RPUTest-NJump
-            dc.w    EgretTest-NJump
-            dc.w    TestSndInts-NJump
-            dc.w    TestCLUT-NJump
-            dc.w    TestVRAM-NJump
-            dc.w    NoTest2-NJump
-            dc.w    NoTest2-NJump
-            dc.w    TestC96-NJump
+            dc.l    MapRamDataTest-NJump
+            dc.l    MapRamUniqTest-NJump
+            dc.l    VramDataTest-NJump
+            dc.l    VramAddrTest-NJump
+            dc.l    SCCRegTest-NJump
+            dc.l    SCCLoopTest-NJump
+            dc.l    SCCTimerTest-NJump
+            dc.l    VIATest-NJump
+            dc.l    TestSCSI-NJump
+            dc.l    TestASC-NJump
+            dc.l    PramTest-NJump
+            dc.l    TestRBV-NJump
+            dc.l    TestSWIM-NJump
+            dc.l    Float_Test-NJump
+            dc.l    TestPGC-NJump
+            dc.l    FMCRegTest-NJump
+            dc.l    FMCCacheTest-NJump
+            dc.l    OSSRegTest-NJump
+            dc.l    OSSIntTest-NJump
+            dc.l    RPUTest-NJump
+            dc.l    EgretTest-NJump
+            dc.l    TestSndInts-NJump
+            dc.l    TestCLUT-NJump
+            dc.l    TestVRAM-NJump
+            dc.l    TestPWM-NJump                   ; $98 (Classic II)
+            dc.l    TimeSoundInts-NJump             ; $99 (Classic II)
+            dc.l    TestC96-NJump
+            dc.l    SONIC_BitMarch-NJump
+            dc.l    SONIC_CAMDMA-NJump
+            dc.l    SONIC_Loopback-NJump
 MaxNTest:
-            dc.w    27
-NoTest2:
-            moveq   #-1,D6
-            jmp     (A6)
+            dc.w    (MaxNTest-NJump)>>2
 TMRestart:
             lea     (-$100,SP),SP
             movea.l SP,A1
@@ -767,10 +766,10 @@ DoCritTest:
             move.b  #$3F,D0
             cmp.w   MaxTest,D1
             bge.w   Invalid
-            asl.w   #1,D1
+            asl.w   #2,D1
             lea     TJump,A5
-            move.w  (0,A5,D1.w),D1
-            lea     (0,A5,D1.w),A5
+            move.l  (0,A5,D1.w),D1
+            lea     (0,A5,D1.l),A5
             lea     .L1,A6
             RTS5
 .L1:
@@ -839,10 +838,10 @@ DoNonCritTest:
             move.b  #$3F,D0
             bra.w   Invalid
 .table:
-            asl.w   #1,D1
+            asl.w   #2,D1
             lea     NJump,A5
-            move.w  (0,A5,D1.w),D1
-            lea     (0,A5,D1.w),A5
+            move.l  (0,A5,D1.w),D1
+            lea     (0,A5,D1.l),A5
             move.w  A4,-(SP)
             move.l  A5,-(SP)
             moveq   #0,D2
