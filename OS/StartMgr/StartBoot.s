@@ -2,7 +2,7 @@
 
             EXPORT  InitEvents,MyBoot,CenterRect
 
-            IMPORT  InitADBDrvr,AddVidDevice,CLOSENETBOOTPATCH,OpensDrvr,EraseMyIcon,FindStartupDevice
+            IMPORT  InitADBDrvr,AddVidDevice,CLOSENETBOOTPATCH,OpensDrvr,EraseMyIcon,FindStartupDevice,LateLoad
 
             SECTION "StartBoot",CODE,ALIGN[16]
 
@@ -73,7 +73,7 @@ BootMe:
             clr.w   -(SP)
             _GetPicture
             move.l  (SP)+,D0
-            beq.b   .L8
+            beq.b   .noPICTResource
             movea.l D0,A2
             movea.l D0,A0
             _HLock
@@ -95,17 +95,17 @@ BootMe:
             _DrawPicture
             addq.w  #8,SP
             moveq   #0,D7
-.L8:
+.noPICTResource:
             move.w  D3,-(SP)
             _CloseResFile
             tst.b   D7
-            beq.b   .L11
+            beq.b   .done
 .L9:
             lea     ($4A,A6),A1
             moveq   #1,D3
             bsr.w   sub_408020D2
             sne     D7
-            bne.b   .L11
+            bne.b   .done
             lea     (-$1FE,A6),A2
             tst.w   (4,A2)
             bpl.b   .L10
@@ -127,7 +127,7 @@ BootMe:
             clr.l   -(SP)
             _CopyBits
             lea     ($E,SP),SP
-.L11:
+.done:
             tst.b   D7
             beq.b   .L12
             bsr.w   EraseMyIcon
@@ -184,6 +184,7 @@ BootMe:
             _Control
             _InitApplZone
             _RDrvrInstall
+            bsr.l   LateLoad
             moveq   #0,D6
 .L17:
             movem.l A5-A6,($B36).w

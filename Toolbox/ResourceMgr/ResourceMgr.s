@@ -24,7 +24,7 @@ InitResources:
             clr.l   ($B84).w
             bsr.w   StdZEntry
             tst.l   TopMapHndl
-            bgt.b   .L1
+            bgt.b   .skipROM
             clr.l   ResErrProc
             bsr.w   ROZInit
             move.l  A0,TopMapHndl
@@ -32,17 +32,17 @@ InitResources:
             move.l  OneOne,SysMap
             bsr.w   ReDoMap
             clr.l   ($10,A1)
-            bra.b   .L3
-.L1:
+            bra.b   .exit
+.skipROM:
             lea     TheZone,A3
             move.l  (A3),-(SP)
             move.l  SysZone,(A3)
             lea     SysResName,A1
-            bsr.w   sub_4081ADCE
+            bsr.w   NewMap
             move.l  (SP)+,(A3)
             move.w  D6,(8,A6)
             tst.l   D0
-            ble.b   .L3
+            ble.b   .exit
             move.l  A4,TopMapHndl
             move.l  A4,SysMapHndl
             move.w  D6,CurMap
@@ -58,10 +58,10 @@ InitResources:
             addq.w  #1,D0
             bne.b   .L2
             bsr.w   SmgrInitialize
-            bra.b   .L3
+            bra.b   .exit
 .L2:
             bsr.w   FIXSMGRWORLD
-.L3:
+.exit:
             bra.w   StdZeroExit
 RomOverRide:
             subq.w  #4,SP
@@ -75,6 +75,7 @@ RomOverRide:
             jsr     (A0)
 .L1:
             rts
+; ROZInit
 ROZInit:
             bsr.w   CountCombos
             move.l  D0,D5
@@ -106,6 +107,7 @@ ROZInit:
             move.l  A0,ROMMapHndl
             move.l  (SP)+,TheZone
             rts
+; ReDoMap
 ReDoMap:
             bsr.w   CountCombos
             move.l  D1,D0
@@ -374,7 +376,7 @@ SizeFits:
             cmp.l   D0,D7
 .L1:
             rts
-sub_4081ADCE:
+NewMap:
             movea.l ($7EC).w,A0
             jmp     (A0)
 vNewMap:
@@ -554,7 +556,7 @@ OpenResFile:
 .L1:
             move.l  MinusOne,LastSPExtra
             movea.l (A0),A1
-            bsr.w   sub_4081ADCE
+            bsr.w   NewMap
             move.w  D6,($C,A6)
             bmi.b   .L2
             move.w  D6,CurMap

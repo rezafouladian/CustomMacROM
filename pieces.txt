@@ -20,6 +20,7 @@ OS/SCSIMgr/SCSIMgrNew
 OS/SCSIMgr/SCSIMgrHW
 OS/SCSIMgr/SCSIMgrInit
 OS/SCSIMgr/SCSIMgrInitFlags
+OS/SCSIMgr/scsiLateLoad
 OS/HFS/Cache/CacheControl
 OS/Queue
 OS/TrapDispatcher/Dispatch
